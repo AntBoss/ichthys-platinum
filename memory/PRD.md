@@ -53,6 +53,8 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 ## 2026-12-04 updates
 - Homepage: Creation = 5 renderings (half-width wrist/box pair), image labels removed per owner, Story of Two Lines controls reduced to Restart only, copy edits (Sex and the City inscription homage, "a person"), marquee "CT · Ichthys", Materials glyph "PT" centred with "D", footer symbol/tagline removed.
 - Underwater ornament system: /app/frontend/src/components/Ornament.jsx + /public/ornaments/*.webp (12 transparent sepia line-art pieces: from the owner's 2 reference illustrations + 6 generated matching variations). Placed in Creation, Intro, Origins, Craft, Packaging, Closing, Footer, Ichthys description, Making Of header, Presentation header, Maison header/statement, Story page closing. Unadorned: hero, Materials, Two Lines, marquee, Contact, Legal.
+- Story of Two Lines emblem: tail (start) of her-line rebuilt as a clean anti-aliased mitre along the corner bisector; stray fringe pixels and his-line's vertical tick removed; his-line extends slightly under her-line to stop a hairline seam at the joint. Union identical to original emblem; assets cache-busted to ?v=7.
+
 
 ## Backlog
 - P0: Owner supplies real photography/video, verified specs and legal details; final domain.

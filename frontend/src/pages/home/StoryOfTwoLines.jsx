@@ -101,8 +101,8 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
 
           <div className="relative" style={{ aspectRatio: `${W} / ${H}` }}>
             <motion.svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" role="img" aria-label="The Maison Zair Ichthys emblem: the upper arc drawn by her, the lower arc drawn by its creator" initial={false} animate={{ opacity: stage >= 4 ? 0 : 1 }} transition={{ duration: 1.8, ease: EASE }}>
-              <Arc id={`her-${uid}`} d={HER} src="/emblem/her-line.png?v=5" length={herLen} />
-              <Arc id={`his-${uid}`} d={HIS} src="/emblem/his-line.png?v=5" length={hisLen} />
+              <Arc id={`her-${uid}`} d={HER} src="/emblem/her-line.png?v=7" length={herLen} />
+              <Arc id={`his-${uid}`} d={HIS} src="/emblem/his-line.png?v=7" length={hisLen} />
             </motion.svg>
             <AnimatePresence>
               {stage >= 4 && (
