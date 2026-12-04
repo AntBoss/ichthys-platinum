@@ -9,12 +9,24 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['"Cormorant Garamond"', 'Didot', 'Georgia', 'serif'],
+        sans: ['Jost', 'system-ui', 'sans-serif'],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
+        ivory: '#FAF8F4',
+        porcelain: '#F2EEE7',
+        linen: '#EBE6DD',
+        ink: '#292624',
+        stone: '#6E6760',
+        platinum: '#C5C6C8',
+        hairline: '#D8D6D2',
+        bordeaux: { DEFAULT: '#651C32', deep: '#42101F' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

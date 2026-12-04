@@ -1,0 +1,184 @@
+{
+  "project_name": "MAISON ZAIR — The Ichthys Bracelet, Pièce Unique",
+  "archetype": "High-End Haute Joaillerie Exhibition & Digital Salon (Inspired by Cartier, Van Cleef & Arpels, Boucheron, Chaumet)",
+  "app_type": "marketing_site_and_admin_cms",
+  "theme": "light_luxury_editorial",
+  "color_palette": {
+    "background_base": "#FAF8F4",
+    "background_paper": "#F2EEE7",
+    "background_subtle": "#EBE6DD",
+    "foreground_primary": "#292624",
+    "foreground_secondary": "#827A73",
+    "platinum_accent": "#C5C6C8",
+    "platinum_border": "#D8D6D2",
+    "burgundy_brand": "#651C32",
+    "burgundy_deep": "#42101F",
+    "burgundy_light_tint": "#F8EFF2",
+    "status_available": "#3D6E54",
+    "status_reserved": "#8C6A32",
+    "status_private_collection": "#651C32"
+  },
+  "typography": {
+    "heading_font": "Cormorant Garamond, Bodoni Moda, Didot, serif",
+    "secondary_font": "Cinzel, Garamond, serif",
+    "body_font": "Plus Jakarta Sans, -apple-system, sans-serif",
+    "monospace_code": "JetBrains Mono, Courier New, monospace",
+    "hierarchy": {
+      "hero_title": "text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight leading-[1.08]",
+      "section_title": "text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#292624]",
+      "eyebrow_label": "text-xs uppercase tracking-[0.25em] text-[#651C32] font-medium",
+      "body_editorial": "text-base sm:text-lg font-light leading-relaxed text-[#292624]/80",
+      "caption": "text-xs tracking-wider text-[#827A73]"
+    }
+  },
+  "visual_enhancers": {
+    "atmosphere": "Museum-grade negative space, hairline platinum dividers (1px solid #D8D6D2/80), paper-white warm porcelain canvases, zero cartoonish drop-shadows, zero rounded pills for cards, razor-sharp architectural layout.",
+    "forbidden_elements": [
+      "NO yellow gold tones or brassy gradients",
+      "NO high-contrast full-screen dark mode by default",
+      "NO custom mouse cursors or laggy cursor trailers",
+      "NO fake spinning loading screens",
+      "NO discount badges or aggressive ecommerce popups",
+      "NO rounded cards or heavy drop shadows (use 1px crisp borders only)",
+      "NO emojis for technical icons"
+    ],
+    "ichthys_symbol": "Hand-drawn clean geometric line stroke SVG depicting the sacred Ichthys silhouette with 32 sparkling diamond pavé points."
+  },
+  "navigation_structure": {
+    "desktop_header": "Centered high-contrast serif logo 'ZAIR' (tracking-[0.4em]). Surrounding nav items: Left: [The Ichthys, The Making Of, The Presentation] | Right: [The Maison, Private Enquiry, Exhibition Status]",
+    "mobile_menu": "Sleek full-screen editorial drawer with smooth staggering links and burgundy hairline accents.",
+    "header_background": "Solid/Semi-solid warm ivory with backdrop blur: bg-[#FAF8F4]/90 backdrop-blur-md border-b border-[#D8D6D2]/60"
+  },
+  "pages_and_components": {
+    "Home": {
+      "path": "/",
+      "sections": [
+        "Cinematic Hero with interactive 3D/canvas light glint rendering of The Ichthys Bracelet (platinum marquise diamonds + pavé fish)",
+        "Masked line-by-line editorial reveal: 'One creation. Singular in its expression.'",
+        "Materials & Geometry: 4 characteristics presented with noble typography and vertical fine lines (Lab-grown HPHT D-Color FL–VVS2 Marquise, 32 Natural Pavé Diamonds, 950 Solid Platinum, Hand-Engineered Cable Chain)",
+        "Editorial Ribbon / Slow Marquee: 'PIÈCE UNIQUE — GENEVA & PARIS ATELIERS — THE ICHTHYS BRACELET — EDITION 1 OF 1'",
+        "Craftsmanship Preview ('The Art of Its Creation' - Chapters preview)",
+        "The Presentation & Inscription box preview ('i couldn't help but wonder…')",
+        "Acquisition & Private Salon prompt"
+      ]
+    },
+    "Product_The_Ichthys": {
+      "path": "/the-ichthys",
+      "sections": [
+        "Pièce Unique Status Badge (Live sync with CMS: Available / In Private Viewing / Acquired)",
+        "High-definition Gallery with Lightbox zoom and platinum CAD wireframe toggle",
+        "Technical Specifications Accordion (Carat Weight, Color Grade, Metal Assay, Clasp Mechanism, Certificate Dossier)",
+        "Private Viewing Request button (opens dedicated enquiry modal/form)",
+        "FAQ Section (Provenance, Valuation, Worldwide Hand-Delivery by White-Glove Courier)"
+      ]
+    },
+    "The_Making_Of": {
+      "path": "/making-of",
+      "sections": [
+        "Documentary Chapters I–VII with bespoke video/rich image placeholders and artisan quotes",
+        "Chapter I: The Genesis & Symbolic Geometry",
+        "Chapter II: Diamond Selection (D/FL-VVS2 HPHT Lab Grown)",
+        "Chapter III: Platinum Alloy & Micro-casting",
+        "Chapter IV: Pavé Setting under 40x Microscope",
+        "Chapter V: Articulation & Movement Engineering",
+        "Chapter VI: Hand Polishing & Inspection",
+        "Chapter VII: The Inscribed Presentation Box"
+      ]
+    },
+    "The_Presentation": {
+      "path": "/presentation",
+      "sections": [
+        "Custom handmade burgundy leather and linen presentation case",
+        "The Inscription Reveal: 'i couldn't help but wonder…' debossed in silver foil",
+        "GIA/IGI Certificate leather folder and archival provenance ledger"
+      ]
+    },
+    "The_Maison": {
+      "path": "/the-maison",
+      "sections": [
+        "Brand Statement on modern high jewelry",
+        "Philosophy of Lab-Grown Optical Perfection + Natural Historical Earth Pavé",
+        "Ethics, Architecture, and Private Client Confidentiality"
+      ]
+    },
+    "Private_Enquiry": {
+      "path": "/contact",
+      "sections": [
+        "Concierge Private Enquiry Form with discreet fields (Title, Name, Location, Appointment Format, Private Phone, Secure Timeframe)",
+        "Direct Maison WhatsApp and Encrypted Email Protocol indicators"
+      ]
+    },
+    "Admin_CMS": {
+      "path": "/admin",
+      "sections": [
+        "Protected admin dashboard (password/PIN authentication)",
+        "Exhibition Status Editor (Available / Under Offer / In Safe Deposit / Private Collection)",
+        "Inquiries Inbox (view, filter, export, mark responded)",
+        "Exhibition Copy & Price/Viewing note editor"
+      ]
+    },
+    "Legal": {
+      "paths": ["/privacy", "/terms", "/cookies"],
+      "sections": ["Swiss/EU compliant luxury privacy guarantees, cookie consent manager with local storage preference"]
+    }
+  },
+  "curated_media_assets": {
+    "bracelet_hero_cad": {
+      "url": "https://images.unsplash.com/photo-1619119069152-a2b331eb392a?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Crisp platinum diamond bracelet on clean light backdrop, representing CAD and finished platinum links"
+    },
+    "bracelet_pavé_detail": {
+      "url": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "High jewelry platinum and diamond micro-pave reflection showing diamond fire and precision prongs"
+    },
+    "bracelet_reflection": {
+      "url": "https://images.unsplash.com/photo-1639065643006-e217c4fee12e?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Pure diamond articulation and sparkle showcase for gallery zoom lightbox"
+    },
+    "artisan_workbench_flame": {
+      "url": "https://images.unsplash.com/photo-1609619742069-f5e18afeef17?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Master jeweler at workbench with flame soldering platinum components"
+    },
+    "artisan_setting_stones": {
+      "url": "https://images.unsplash.com/photo-1624588057318-5f1b2eb81012?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Close-up of artisan fingers mounting brilliant diamonds into platinum bezels"
+    },
+    "artisan_bench_peg": {
+      "url": "https://images.unsplash.com/photo-1599071338288-49173359e0fd?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Artisan hands shaping platinum bracelet structure on wooden jewelers bench peg"
+    },
+    "packaging_leather_case": {
+      "url": "https://images.unsplash.com/photo-1780744871777-fec13139d281?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Handcrafted luxury jewelry presentation case with polished clasp"
+    },
+    "packaging_open_velvet": {
+      "url": "https://images.unsplash.com/photo-1680200256120-8ac04eb6f01d?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Interior satin-velvet jewelry presentation nest illuminated with soft museum light"
+    }
+  },
+  "interactive_motion_and_ux": {
+    "framermotion_rules": "Use gentle opacity transitions (0.6s–1.0s), subtle 12px Y-axis reveals, staggerChildren: 0.15. Never use bouncy springs.",
+    "hover_states": "Hover on links/buttons: text-[#651C32] with 1px border slide or fine underline expansion. Focus rings: ring-1 ring-[#651C32]/40.",
+    "buttons": "Sharp architectural corners or subtle 2px radius (no rounded-full pills for high luxury). Text in uppercase 11px tracking-[0.2em].",
+    "data_testid_compliance": "Every interactive button, tab, accordion trigger, input, and modal close must have explicit kebab-case data-testid attributes."
+  },
+  "backend_and_storage_guidelines": {
+    "api_endpoints": [
+      "GET /api/exhibition/status - Returns status of Pièce Unique (availability, price on application, viewing location)",
+      "PUT /api/exhibition/status - Admin only update of piece availability and exhibition notes",
+      "POST /api/enquiries - Submit private viewing or salon request",
+      "GET /api/enquiries - Admin only list of VIP requests with timestamp, status, and client details",
+      "POST /api/admin/login - Simple secure token/session authentication"
+    ],
+    "storage": "Persistent storage in memory or lightweight SQLite/JSON storage for client enquiries and exhibition status"
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Retain the high-contrast airy porcelain ivory atmosphere (#FAF8F4). Never convert this into a dark neon cyberpunk site.",
+    "Burgundy (#651C32) must be applied with surgical restraint (monogram, hairline accents, primary CTAs, active states, key headings).",
+    "In the hero section, provide an interactive 3D canvas or high-fidelity rendered visual of the Ichthys fish symbol and Marquise diamond constellation.",
+    "The Ichthys fish symbol must be rendered cleanly as an SVG with natural pavé diamond nodes and platinum wireframe.",
+    "Ensure all forms and modals have full feedback states (sonner toast notifications, confirmation dossier numbers).",
+    "Include responsive desktop/mobile navigation with centered Maison ZAIR typography.",
+    "Ensure all clickable elements have testable data-testid properties."
+  ]
+}

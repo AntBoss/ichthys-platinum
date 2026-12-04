@@ -1,57 +1,62 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { ContentProvider } from "@/lib/content";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { CookieConsent } from "@/components/CookieConsent";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { MarquiseClipDef } from "@/components/Media";
+import { Toaster } from "@/components/ui/sonner";
+import Home from "@/pages/Home";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const Ichthys = lazy(() => import("@/pages/Ichthys"));
+const MakingOf = lazy(() => import("@/pages/MakingOf"));
+const Presentation = lazy(() => import("@/pages/Presentation"));
+const Maison = lazy(() => import("@/pages/Maison"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const Legal = lazy(() => import("@/pages/Legal"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const AdminLogin = lazy(() => import("@/pages/admin/Login"));
+const Admin = lazy(() => import("@/pages/admin/Admin"));
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function PublicLayout() {
   return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ivory focus:px-4 focus:py-2" data-testid="skip-link">Skip to content</a>
+      <Header />
+      <main id="main" className="min-h-screen">
+        <Suspense fallback={<div className="min-h-screen" />}><Outlet /></Suspense>
+      </main>
+      <Footer />
+      <CookieConsent />
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ContentProvider>
+      <BrowserRouter>
+        <MarquiseClipDef />
+        <SmoothScroll />
+        <Routes>
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/the-ichthys" element={<Ichthys />} />
+            <Route path="/the-making-of" element={<MakingOf />} />
+            <Route path="/the-presentation" element={<Presentation />} />
+            <Route path="/the-maison" element={<Maison />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<Legal doc="privacy" />} />
+            <Route path="/terms-of-service" element={<Legal doc="terms" />} />
+            <Route path="/cookie-policy" element={<Legal doc="cookies" />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+          <Route path="/admin/login" element={<Suspense fallback={null}><AdminLogin /></Suspense>} />
+          <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
+        </Routes>
+        <Toaster position="bottom-left" />
+      </BrowserRouter>
+    </ContentProvider>
+  );
+}

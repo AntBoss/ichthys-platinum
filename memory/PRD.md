@@ -1,0 +1,36 @@
+# MAISON ZAIR — PRD
+
+## Original problem statement
+Design and develop a fully functional, exceptionally refined, high-end luxury jewelry website for MAISON ZAIR, exclusively showcasing one piece: The Ichthys Bracelet — Pièce Unique (platinum; ~2.1 ct total D, FL–VVS2 HPHT laboratory-grown marquise diamonds; 32 natural pavé diamonds ~1.1–1.3 mm tracing the Ichthys symbol; platinum cable chain). A private-exhibition feel (Cartier / VCA / Boucheron / Chaumet editorial refinement, original identity), palette 85% ivory / 10% charcoal-platinum / 5% burgundy, high-contrast serif. Pages: Home, The Ichthys, The Making Of, The Presentation, The Maison, Contact, Privacy, Terms, Cookies. Private Enquiry instead of cart, editable availability, no fabricated claims, placeholders for unverified data. PWA, advanced SEO + AI discoverability, WCAG 2.2 AA, performance targets, legal drafts, secure admin CMS, deployment docs and pre-launch checklist. (Full brief supplied by the user in the first message.)
+
+## User choices
+- Admin: single owner email + password login
+- Enquiries: saved to private admin inbox only (no email)
+- Missing imagery: uploaded CAD rendering where it fits + clearly labelled placeholders
+- Domain: not yet chosen, "something like zair.com" → configured as https://zair.com placeholder
+
+## Architecture
+React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastAPI + MongoDB; Emergent object storage for media. Content defaults in `frontend/src/lib/defaults.js`, owner overrides in Mongo `site_content` (history in `content_history`). PWA via `public/sw.js` (versioned caches, network-first pages, never caches enquiries/admin, offline content flagged so availability is hidden).
+
+## User personas
+- Discerning private client / collector viewing the piece and enquiring.
+- The owner managing content, media, availability and enquiries.
+- Search engines and AI assistants extracting accurate facts.
+
+## Implemented (2026-12-04)
+- Editorial site: kinetic hero (masked line reveal, marquise-clipped CAD render, pointer 3D tilt + scroll parallax, drawn burgundy outline), slow marquee, intro, materials, craft preview, packaging preview with inscription, closing.
+- The Ichthys page: hero + key facts, availability badge, enquiry CTA, gallery (10 slots + 360 placeholder) with lightbox, specs accordion with "Pending verification" markers, FAQ (8 Q&As), in-brief summary.
+- Making Of (7 chapters with video/caption/transcript support), Presentation, Maison, Contact (validated enquiry form, consent checkbox, honeypot, reference number), Privacy/Terms/Cookie drafts with review notice, 404.
+- Admin CMS (/admin): login, generic editor for every section, uploads (images/video/vtt), enquiries inbox (status, delete, CSV), password change, IndexNow ping.
+- SEO: per-page titles/descriptions/canonicals/OG/Twitter, JSON-LD (Organization, WebSite, Product without Offer, FAQPage, BreadcrumbList, ImageObject, VideoObject when videos exist), robots.txt (search + AI-search allowed, training crawlers configurable), sitemap.xml, llms.txt, noscript factual HTML.
+- PWA: manifest, icons (192/512/maskable/apple), offline page, service worker.
+- Security: bcrypt + JWT httpOnly cookies, lockout, rate limiting, origin checks, security headers, noindex on API/admin.
+- Docs: /app/DEPLOYMENT.md, /app/PRELAUNCH_CHECKLIST.md.
+
+## Backlog
+- P0: Owner supplies real photography/video, verified specs and legal details; final domain.
+- P1: Build-time prerendering for full SSR-equivalent HTML; self-host fonts; responsive image variants (AVIF/WebP srcset) generated on upload.
+- P2: 360° turntable viewer once image sequence exists; optional email notification for enquiries; optional consented analytics.
+
+## Next tasks
+- Collect real assets & verified data from owner; set domain; run pre-launch checklist.
