@@ -25,11 +25,6 @@ function Full({ it, i }) {
   return (
     <div className="py-6 lg:py-10" data-testid={`creation-item-${i}`}>
       <ClipReveal><Shot it={it} ratio="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" /></ClipReveal>
-      {it.title && (
-        <div className="shell mt-5 flex items-baseline justify-end gap-6">
-          <span className="text-[0.62rem] uppercase tracking-[0.26em] text-stone">{String(i + 1).padStart(2, "0")}</span>
-        </div>
-      )}
     </div>
   );
 }
@@ -42,8 +37,7 @@ function Split({ it, i, reverse }) {
         <Shot it={it} ratio="aspect-[4/5] lg:aspect-square" />
       </ClipReveal>
       <div className={wide ? "lg:col-span-7 lg:col-start-6" : `lg:col-span-4 ${reverse ? "lg:order-1 lg:col-start-2" : "lg:col-start-8"}`}>
-        <p className="text-[0.62rem] uppercase tracking-[0.3em] text-stone">{String(i + 1).padStart(2, "0")}</p>
-        <h3 className="mt-5 font-display text-4xl font-light leading-tight sm:text-5xl"><MaskLine inView>{it.title}</MaskLine></h3>
+        <h3 className="font-display text-4xl font-light leading-tight sm:text-5xl"><MaskLine inView>{it.title}</MaskLine></h3>
         <div className={it.notes ? "xl:flex xl:items-start xl:gap-12" : ""}>
           {it.text && (
             <div className="mt-6 max-w-sm space-y-4">
@@ -63,9 +57,8 @@ function Pair({ items, start }) {
       {items.map((it, k) => (
         <div key={k} className={k === 1 ? "sm:mt-24 lg:mt-40" : ""} data-testid={`creation-item-${start + k}`}>
           <ClipReveal><Shot it={it} ratio="aspect-[4/5]" /></ClipReveal>
-          <div className="mt-5 flex items-baseline justify-between gap-6">
+          <div className="mt-5">
             <p className="font-display text-xl italic text-ink">{it.title}</p>
-            <span className="text-[0.62rem] uppercase tracking-[0.26em] text-stone">{String(start + k + 1).padStart(2, "0")}</span>
           </div>
         </div>
       ))}
