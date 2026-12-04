@@ -1,6 +1,7 @@
 import { mediaUrl } from "@/lib/site";
 import { ClipReveal, MaskLine, Reveal } from "@/components/Motion";
 import { Ornament } from "@/components/Ornament";
+import { DiamondNotes } from "@/pages/home/DiamondNotes";
 
 function Shot({ it, ratio, priority = false }) {
   const zoom = Number(it.zoom) || 1;
@@ -34,15 +35,23 @@ function Full({ it, i }) {
 }
 
 function Split({ it, i, reverse }) {
+  const wide = it.notes && !reverse;
   return (
     <div className="shell grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-24" data-testid={`creation-item-${i}`}>
-      <ClipReveal className={`lg:col-span-6 ${reverse ? "lg:order-2 lg:col-start-7" : ""}`}>
+      <ClipReveal className={`${wide ? "lg:col-span-5" : "lg:col-span-6"} ${reverse ? "lg:order-2 lg:col-start-7" : ""}`}>
         <Shot it={it} ratio="aspect-[4/5] lg:aspect-square" />
       </ClipReveal>
-      <div className={`lg:col-span-4 ${reverse ? "lg:order-1 lg:col-start-2" : "lg:col-start-8"}`}>
+      <div className={wide ? "lg:col-span-7 lg:col-start-6" : `lg:col-span-4 ${reverse ? "lg:order-1 lg:col-start-2" : "lg:col-start-8"}`}>
         <p className="text-[0.62rem] uppercase tracking-[0.3em] text-stone">{String(i + 1).padStart(2, "0")}</p>
         <h3 className="mt-5 font-display text-4xl font-light leading-tight sm:text-5xl"><MaskLine inView>{it.title}</MaskLine></h3>
-        {it.text && <Reveal delay={0.15}><p className="body-copy mt-6 max-w-sm">{it.text}</p></Reveal>}
+        <div className={it.notes ? "xl:flex xl:items-start xl:gap-12" : ""}>
+          {it.text && (
+            <div className="mt-6 max-w-sm space-y-4">
+              {it.text.split(/\n\s*\n/).map((t, k) => <Reveal key={k} delay={0.15 + k * 0.06}><p className="body-copy">{t}</p></Reveal>)}
+            </div>
+          )}
+          {it.notes && <DiamondNotes />}
+        </div>
       </div>
     </div>
   );
