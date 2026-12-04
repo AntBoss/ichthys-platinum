@@ -38,7 +38,7 @@ export function HeroBracelet({ c, product, tagline }) {
           <motion.img
             src={mediaUrl(c.heroImage)}
             alt={c.heroImageAlt}
-            fetchpriority="high"
+            fetchPriority="high"
             decoding="async"
             className="h-full w-full object-cover object-[60%_45%] lg:object-[58%_50%]"
             initial={reduce ? false : { scale: 1.14, opacity: 0 }}

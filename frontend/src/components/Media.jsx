@@ -46,7 +46,7 @@ export function Frame({ src, alt = "", kind, label, ratio = "aspect-[4/5]", clas
         src={url}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
-        fetchpriority={priority ? "high" : "auto"}
+        fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         className={`h-full w-full object-cover mix-blend-multiply transition-transform duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] ${imgClass}`}
       />

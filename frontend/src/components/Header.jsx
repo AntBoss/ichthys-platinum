@@ -92,7 +92,7 @@ export function Header() {
             {open ? "Close" : "Menu"}
           </button>
           <Link to="/" aria-label="Maison Zair — Home" data-testid="header-logo" className="block px-4">
-            <img src={mediaUrl(content.brand.logo)} alt="Zair" className="h-[18px] w-auto lg:h-[22px]" width="81" height="22" fetchpriority="high" />
+            <img src={mediaUrl(content.brand.logo)} alt="Zair" className="h-[18px] w-auto lg:h-[22px]" width="81" height="22" fetchPriority="high" />
           </Link>
           <nav aria-label="Primary right" className="hidden items-center justify-end gap-9 lg:flex">
             {NAV_RIGHT.map((it) => (
