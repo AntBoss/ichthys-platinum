@@ -39,7 +39,7 @@ export const DEFAULT_CONTENT = {
     unionLabel: "One symbol",
     paveLabel: "In diamonds",
     signature: "Two lines. Two hands. One faith. One creation.",
-    paveImage: PV,
+    paveImage: "https://customer-assets-eiarnc6j.emergentagent.net/job_ichthys-platinum--39qb730y/artifacts/3c6792734f9a42fb_Platinum%20Marquise%20Diamond%20Leaf%20Pendant.png",
     paveImageKind: "Conceptual rendering",
     paveCaption: "Within the bracelet, the emblem is traced in 32 natural pavé diamonds.",
     paveConceptualNote: "Conceptual illustration · not the actual setting",

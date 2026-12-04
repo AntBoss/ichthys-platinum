@@ -8,8 +8,8 @@ import { PaveIllustration } from "@/pages/home/PaveIllustration";
 
 const W = 1125;
 const H = 511;
-const HER = "M24,297 L36,286 L48,278 L60,271 L72,263 L84,251 L96,236 L108,224 L120,210 L132,198 L144,186 L156,174 L168,164 L180,154 L192,144 L204,135 L216,126 L228,118 L240,110 L252,103 L264,96 L276,90 L288,84 L300,78 L312,74 L324,70 L336,66 L348,62 L360,58 L372,56 L384,53 L396,51 L408,49 L420,48 L432,47 L444,46 L456,46 L468,47 L480,47 L492,48 L504,50 L516,52 L528,54 L540,57 L552,60 L564,63 L576,66 L588,71 L600,75 L612,80 L624,85 L636,90 L648,96 L660,102 L672,109 L684,116 L696,124 L708,132 L720,140 L732,148 L744,158 L756,168 L768,178 L780,190 L792,201 L804,212 L816,224 L828,237 L840,250 L852,262 L923,340 L935,351 L947,362 L959,372 L971,382 L983,392 L995,400 L1007,408 L1019,414 L1031,421 L1043,426 L1055,432 L1067,436 L1079,438 L1091,438 L1101,438";
-const HIS = "M24,302 L36,312 L48,319 L60,324 L72,329 L84,340 L96,350 L108,360 L120,369 L132,378 L144,386 L156,393 L168,400 L180,406 L192,412 L204,418 L216,422 L228,427 L240,432 L252,436 L264,440 L276,443 L288,446 L300,449 L312,452 L324,454 L336,456 L348,458 L360,460 L372,461 L384,462 L396,463 L408,464 L420,464 L432,464 L444,464 L456,464 L468,464 L480,462 L492,462 L504,460 L516,460 L528,458 L540,456 L552,454 L564,452 L576,450 L588,447 L600,444 L612,441 L624,438 L636,434 L648,431 L660,427 L672,422 L684,418 L696,414 L708,408 L720,404 L732,398 L744,393 L756,387 L768,380 L780,374 L792,368 L804,360 L816,353 L828,344 L840,336 L852,328 L923,268 L935,258 L947,246 L959,236 L971,224 L983,212 L995,200 L1007,188 L1019,175 L1031,162 L1043,150 L1055,138 L1067,131 L1079,127 L1088,126";
+const HER = "M6,314 L24,297 L36,286 L48,278 L60,271 L72,263 L84,251 L96,236 L108,224 L120,210 L132,198 L144,186 L156,174 L168,164 L180,154 L192,144 L204,135 L216,126 L228,118 L240,110 L252,103 L264,96 L276,90 L288,84 L300,78 L312,74 L324,70 L336,66 L348,62 L360,58 L372,56 L384,53 L396,51 L408,49 L420,48 L432,47 L444,46 L456,46 L468,47 L480,47 L492,48 L504,50 L516,52 L528,54 L540,57 L552,60 L564,63 L576,66 L588,71 L600,75 L612,80 L624,85 L636,90 L648,96 L660,102 L672,109 L684,116 L696,124 L708,132 L720,140 L732,148 L744,158 L756,168 L768,178 L780,190 L792,201 L804,212 L816,224 L828,237 L840,250 L852,262 L923,340 L935,351 L947,362 L959,372 L971,382 L983,392 L995,400 L1007,408 L1019,414 L1031,421 L1043,426 L1055,432 L1067,436 L1079,438 L1091,438 L1101,438 L1121,438";
+const HIS = "M6,287 L24,302 L36,312 L48,319 L60,324 L72,329 L84,340 L96,350 L108,360 L120,369 L132,378 L144,386 L156,393 L168,400 L180,406 L192,412 L204,418 L216,422 L228,427 L240,432 L252,436 L264,440 L276,443 L288,446 L300,449 L312,452 L324,454 L336,456 L348,458 L360,460 L372,461 L384,462 L396,463 L408,464 L420,464 L432,464 L444,464 L456,464 L468,464 L480,462 L492,462 L504,460 L516,460 L528,458 L540,456 L552,454 L564,452 L576,450 L588,447 L600,444 L612,441 L624,438 L636,434 L648,431 L660,427 L672,422 L684,418 L696,414 L708,408 L720,404 L732,398 L744,393 L756,387 L768,380 L780,374 L792,368 L804,360 L816,353 L828,344 L840,336 L852,328 L923,268 L935,258 L947,246 L959,236 L971,224 L983,212 L995,200 L1007,188 L1019,175 L1031,162 L1043,150 L1055,138 L1067,131 L1079,127 L1088,126 L1110,124";
 
 const DRAW = 2.8;
 const HIS_START = 3.4;
@@ -25,7 +25,8 @@ function Arc({ id, d, src, length }) {
     <>
       <defs>
         <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-          <motion.path d={d} fill="none" stroke="#fff" strokeWidth="78" strokeLinecap="round" strokeLinejoin="round" style={{ pathLength: length }} />
+          {/* Butt caps: no dot before the line begins and no rounded blob racing ahead of the stroke. */}
+          <motion.path d={d} fill="none" stroke="#fff" strokeWidth="78" strokeLinecap="butt" strokeLinejoin="round" style={{ pathLength: length }} />
         </mask>
       </defs>
       <image href={src} width={W} height={H} mask={`url(#${id})`} />
@@ -100,13 +101,13 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
 
           <div className="relative" style={{ aspectRatio: `${W} / ${H}` }}>
             <motion.svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" role="img" aria-label="The Maison Zair Ichthys emblem: the upper arc drawn by her, the lower arc drawn by its creator" initial={false} animate={{ opacity: stage >= 4 ? 0 : 1 }} transition={{ duration: 1.8, ease: EASE }}>
-              <Arc id={`her-${uid}`} d={HER} src="/emblem/her-line.png" length={herLen} />
-              <Arc id={`his-${uid}`} d={HIS} src="/emblem/his-line.png" length={hisLen} />
+              <Arc id={`her-${uid}`} d={HER} src="/emblem/her-line.png?v=2" length={herLen} />
+              <Arc id={`his-${uid}`} d={HIS} src="/emblem/his-line.png?v=2" length={hisLen} />
             </motion.svg>
             <AnimatePresence>
               {stage >= 4 && (
                 <motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 2, ease: EASE }} data-testid="two-lines-pave">
-                  {pave ? <img src={pave} alt="The natural diamond pavé Ichthys within the bracelet" className="h-full w-full object-cover object-[50%_48%]" /> : <PaveIllustration width={W} height={H} />}
+                  {pave ? <img src={pave} alt="The Ichthys in platinum: the marquise body framed by natural pavé diamonds, with its two-leaf tail" className="h-full w-full object-contain" /> : <PaveIllustration width={W} height={H} />}
                 </motion.div>
               )}
             </AnimatePresence>
