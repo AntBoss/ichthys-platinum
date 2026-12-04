@@ -55,6 +55,8 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 - Underwater ornament system: /app/frontend/src/components/Ornament.jsx + /public/ornaments/*.webp (12 transparent sepia line-art pieces: from the owner's 2 reference illustrations + 6 generated matching variations). Placed in Creation, Intro, Origins, Craft, Packaging, Closing, Footer, Ichthys description, Making Of header, Presentation header, Maison header/statement, Story page closing. Unadorned: hero, Materials, Two Lines, marquee, Contact, Legal.
 - Story of Two Lines emblem: tail (start) of her-line rebuilt as a clean anti-aliased mitre along the corner bisector; stray fringe pixels and his-line's vertical tick removed; his-line extends slightly under her-line to stop a hairline seam at the joint. Union identical to original emblem; assets cache-busted to ?v=7.
 - Story ending pendant replaced with owner's new pavé pendant photo, background removed (cutout at /public/emblem/pendant-pave.webp). Added slow glint: a light band clipped to the pendant silhouette sweeps left→right every 9 s, with small four-point sparkles blooming on diamonds as it passes (off under reduced motion).
+- Home "I couldn't help but wonder": the two box photos became one scroll-driven frame (/pages/home/BoxOpening.jsx). The closed box slowly crossfades into the open box as you scroll, with a thin Closed → Open progress line. Reduced motion shows both photos side by side.
+
 
 
 

@@ -12,6 +12,7 @@ import { HeroBracelet } from "@/pages/home/HeroBracelet";
 import { Creation } from "@/pages/home/Creation";
 import { Origins } from "@/pages/home/Origins";
 import { StoryOfTwoLines } from "@/pages/home/StoryOfTwoLines";
+import { BoxOpening } from "@/pages/home/BoxOpening";
 
 const MATERIALS = [
   { n: "I", glyph: "PT", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
@@ -102,13 +103,8 @@ function Packaging({ c, inscription }) {
     <section className="relative isolate overflow-x-clip bg-porcelain py-28 lg:py-40" data-testid="home-packaging">
       <Ornament name="coral-left" from="bottom" opacity={0.55} className="bottom-0 left-0 hidden w-[10%] max-w-[170px] lg:block" />
       <div className="shell grid items-center gap-14 lg:grid-cols-12">
-        <div className="grid grid-cols-5 items-end gap-3 sm:gap-5 lg:col-span-6 lg:col-start-1 lg:items-start">
-          <ClipReveal className="col-span-3">
-            <Frame src={c.packagingImage} alt="The Maison Zair presentation box open, the bracelet resting on its burgundy velvet cushion beneath the inscription I couldn't help but wonder" label="The presentation box, lid open" ratio="aspect-[4/5]" />
-          </ClipReveal>
-          <ClipReveal className="col-span-2 lg:mt-40">
-            <Frame src={c.packagingImageClosed} alt="The Maison Zair presentation box closed, burgundy velvet with the Ichthys symbol on its lid" label="The presentation box, closed" ratio="aspect-[4/5]" />
-          </ClipReveal>
+        <div className="lg:col-span-6 lg:col-start-1">
+          <BoxOpening open={c.packagingImage} closed={c.packagingImageClosed} />
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
           <Reveal><p className="eyebrow mb-8">{c.packagingTitle}</p></Reveal>
