@@ -188,7 +188,7 @@ export function FooterSchool({ logoSrc }) {
             tx = cur.x + Math.cos(a) * ring - x;
             ty = cur.y + Math.sin(a) * ring * 0.75 - y;
           }
-          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * (startled ? 9 : 3));
+          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * (startled ? 9 : w > (f.pull ?? 0) ? 2.4 : 1.2));
           const k = f.pull;
           const home = startled ? 0 : 1;
           // Only fish keep a sliver of space from each other (never from the cursor).
@@ -207,16 +207,20 @@ export function FooterSchool({ logoSrc }) {
               }
             });
           }
-          const fx = (1 - k) * -9 * home * f.ox + k * 22 * (tx - f.ox) - (startled ? 2.2 : 5 + k * 3) * f.vx + sx * k;
-          const fy = (1 - k) * -9 * home * f.oy + k * 22 * (ty - f.oy) - (startled ? 2.2 : 5 + k * 3) * f.vy + sy * k;
+          // Relaxed return: a soft, well-damped spring; graceful pursuit: a moderate one.
+          const fx = (1 - k) * -1.6 * home * f.ox + k * 12 * (tx - f.ox) - (startled ? 2.2 : 2.6 + k * 3) * f.vx + sx * k;
+          const fy = (1 - k) * -1.6 * home * f.oy + k * 12 * (ty - f.oy) - (startled ? 2.2 : 2.6 + k * 3) * f.vy + sy * k;
           f.vx += fx * dt;
           f.vy += fy * dt;
-          // Speed limit keeps every rush fluid (no jumps or teleporting).
+          // Speed hierarchy: relaxed (orbit pace) < pursuit < startled. Speeds above the current
+          // limit are eased down rather than clipped, so nothing ever lurches.
           const sp = Math.hypot(f.vx, f.vy);
-          const vmax = fishW * (startled ? 24 : 11);
+          const relaxed = R * 0.2;
+          const vmax = startled ? fishW * 18 : w ? fishW * 7 : relaxed * 0.7;
           if (sp > vmax) {
-            f.vx *= vmax / sp;
-            f.vy *= vmax / sp;
+            const s = 1 + (vmax / sp - 1) * Math.min(1, dt * (startled ? 20 : 3));
+            f.vx *= s;
+            f.vy *= s;
           }
           f.ox += f.vx * dt;
           f.oy += f.vy * dt;
@@ -267,7 +271,7 @@ export function FooterSchool({ logoSrc }) {
             f.startleEnd = f.startleAt + 0.75 + Math.random() * 0.5;
             f.spx = c.x;
             f.spy = c.y;
-            f.burst = fishW * (8 + Math.random() * 6);
+            f.burst = fishW * (6 + Math.random() * 4);
             f.spin = (Math.random() - 0.5) * 1.6;
             f.kicked = false;
           });
