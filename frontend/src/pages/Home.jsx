@@ -170,12 +170,6 @@ export default function Home() {
       <Marquee />
       <Craft c={home} />
       <Packaging c={home} inscription={presentation.showInscription ? presentation.inscription : ""} />
-      <section className="border-t border-hairline">
-        <div className="shell grid gap-6 py-16 lg:grid-cols-12">
-          <p className="eyebrow-muted lg:col-span-3">In brief</p>
-          <p className="body-copy lg:col-span-8" data-testid="home-summary">{brand.summary}</p>
-        </div>
-      </section>
       <Closing symbol={brand.symbol} signature={story.signature} />
     </PageFade>
   );
