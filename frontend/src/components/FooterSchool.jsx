@@ -72,7 +72,11 @@ export function FooterSchool({ logoSrc }) {
   const pointer = useRef(null);
   const track = (e) => {
     const r = wrap.current.getBoundingClientRect();
-    pointer.current = { x: e.clientX - r.left, y: e.clientY - r.top };
+    pointer.current = { ...pointer.current, x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  const scatter = (e) => {
+    track(e);
+    pointer.current.click = performance.now();
   };
 
   useEffect(() => {
@@ -139,23 +143,39 @@ export function FooterSchool({ logoSrc }) {
           const y = cy + rr * tilt * 0.5 * z + lh * (f.lift + 0.12 * Math.sin(t * 0.45 + f.seed));
           const dx = -Math.sin(th);
           const dy = tilt * 0.5 * Math.cos(th);
-          // Curious: near the cursor each fish is drawn toward its own little loop around it,
-          // swimming up to the surface to investigate; away from it, a damped spring returns it
-          // to the circle.
+          // Drawn to the cursor like food: nearby fish gather in close and circle it tightly,
+          // each on its own quick, slightly wobbling loop; away from it, a damped spring returns
+          // them to the circle. A click scatters them for a moment before curiosity wins again.
           const cur = pointer.current;
+          if (cur?.click && cur.click !== f.clicked) {
+            f.clicked = cur.click;
+            const ex = x + f.ox - cur.x;
+            const ey = y + f.oy - cur.y;
+            const d = Math.hypot(ex, ey) || 1;
+            if (d < fishW * 8) {
+              const spin = (Math.random() - 0.5) * 1.2;
+              const ux = ex / d;
+              const uy = ey / d;
+              const burst = 520 + Math.random() * 380;
+              f.vx += (ux * Math.cos(spin) - uy * Math.sin(spin)) * burst;
+              f.vy += (ux * Math.sin(spin) + uy * Math.cos(spin)) * burst * 0.8;
+              f.calm = t + 0.7 + Math.random() * 0.7;
+              f.pull = 0;
+            }
+          }
           let w = 0;
           let tx = 0;
           let ty = 0;
-          if (cur) {
+          if (cur && !(f.calm > t)) {
             const d = Math.hypot(x + f.ox - cur.x, y + f.oy - cur.y);
-            const reach = fishW * 5;
-            w = d < reach ? (1 - d / reach) ** 0.7 : 0;
-            const a = t * (0.9 + f.beat * 0.4) + f.seed;
-            const ring = fishW * (0.7 + f.rad * 0.9);
+            const reach = fishW * 7;
+            w = d < reach ? (1 - d / reach) ** 0.35 : 0;
+            const a = t * (1.6 + f.beat * 0.6) * (f.seed > Math.PI ? 1 : -1) + f.seed;
+            const ring = fishW * (0.32 + f.rad * 0.3 + 0.1 * Math.sin(t * 1.7 + f.seed));
             tx = cur.x + Math.cos(a) * ring - x;
-            ty = cur.y + Math.sin(a) * ring * 0.55 - y;
+            ty = cur.y + Math.sin(a) * ring * 0.7 - y;
           }
-          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * 2.5);
+          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * 4);
           const k = f.pull;
           // Gentle personal space so curious fish never pile on top of one another.
           let sx = 0;
@@ -166,15 +186,15 @@ export function FooterSchool({ logoSrc }) {
               const ex = f.lx - o.lx;
               const ey = (f.ly - o.ly) * 1.6;
               const d = Math.hypot(ex, ey) || 1;
-              const room = fishW * 0.9;
+              const room = fishW * 0.5;
               if (d < room) {
-                sx += (ex / d) * (1 - d / room) * 900;
-                sy += (ey / d) * (1 - d / room) * 600;
+                sx += (ex / d) * (1 - d / room) * 700;
+                sy += (ey / d) * (1 - d / room) * 500;
               }
             });
           }
-          const fx = (1 - k) * -9 * f.ox + k * 6 * (tx - f.ox) - 5 * f.vx + sx * k;
-          const fy = (1 - k) * -9 * f.oy + k * 6 * (ty - f.oy) - 5 * f.vy + sy * k;
+          const fx = (1 - k) * -9 * f.ox + k * 16 * (tx - f.ox) - (5 + k * 2) * f.vx + sx * k;
+          const fy = (1 - k) * -9 * f.oy + k * 16 * (ty - f.oy) - (5 + k * 2) * f.vy + sy * k;
           f.vx += fx * dt;
           f.vy += fy * dt;
           f.ox += f.vx * dt;
@@ -263,7 +283,7 @@ export function FooterSchool({ logoSrc }) {
   }, [reduce, logoSrc]);
 
   return (
-    <div ref={wrap} onPointerMove={track} onPointerLeave={() => { pointer.current = null; }} className="relative translate-y-6 py-16 sm:translate-y-12 sm:py-20" data-testid="footer-school">
+    <div ref={wrap} onPointerMove={track} onPointerDown={scatter} onPointerLeave={() => { pointer.current = null; }} className="relative translate-y-6 py-16 sm:translate-y-12 sm:py-20" data-testid="footer-school">
       {!reduce && <canvas ref={back} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-testid="footer-school-back" />}
       <img ref={logoRef} src={logoSrc} alt="" aria-hidden="true" className="relative z-10 mx-auto w-full max-w-[1100px] opacity-[0.07]" loading="lazy" decoding="async" />
       {!reduce && <canvas ref={front} className="pointer-events-none absolute inset-0 z-20 h-full w-full" aria-hidden="true" data-testid="footer-school-front" />}
