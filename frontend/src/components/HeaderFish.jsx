@@ -30,22 +30,25 @@ function wave(w, amp, k, ph) {
 // to the fish (smaller wake offset, nearer its lane) than the one before, then stays, gently
 // flowing, until the fish has left the header.
 const MIN_SPACING = 90;
-function makeCurrents() {
+function makeCurrents(vw) {
   const r = Math.random;
+  // Narrow headers (phones) get proportionally shorter lines, wake offsets and spacing.
+  const s = Math.min(1, vw / 1200);
+  const ws = Math.max(0.55, s);
   const count = 5 + Math.floor(r() * 4);
   const span = 0.78 / count;
   let upper = r() < 0.5;
   return Array.from({ length: count }, (_, i) => {
     const t = count > 1 ? i / (count - 1) : 1;
     upper = r() < 0.8 ? !upper : upper;
-    const w = 100 + r() * 110;
+    const w = (100 + r() * 110) * ws;
     const k = 0.7 + r() * 0.8;
     const ph = r() * Math.PI * 2;
     const a = 3 + r() * 3.5;
     const band = 12 * t + (r() - 0.5) * 5;
     return {
       at: 0.1 + span * i + r() * span * 0.5,
-      behind: 170 - 140 * t + (r() - 0.5) * 30,
+      behind: (170 - 140 * t + (r() - 0.5) * 30) * s,
       w,
       top: `${upper ? 14 + band : 86 - band}%`,
       gap: 0.35 + r() * 0.5,
@@ -154,13 +157,14 @@ function Swim({ vw, rtl }) {
   const p = useMotionValue(0);
   const x = useTransform(p, (v) => (rtl ? vw - v * (vw + fishW * 2) : -fishW + v * (vw + fishW * 2)));
   const opacity = useTransform(p, [0, 0.08, 0.9, 1], [0, 0.85, 0.85, 0]);
-  const [currents] = useState(makeCurrents);
+  const [currents] = useState(() => makeCurrents(vw));
+  const spacing = MIN_SPACING * Math.min(1, vw / 1200);
   const [spawns, setSpawns] = useState(() => currents.map(() => null));
   const [gone, setGone] = useState(false);
   const sched = useRef({ next: 0, last: null });
   // Distance the fish's head has travelled into the header, whichever way it swims; a line waits
   // until its wake position (behind the fish) is inside the header.
-  const reached = (c) => (rtl ? vw - x.get() : x.get() + fishW) >= Math.max(c.at * vw, c.behind + fishW + 20);
+  const reached = (c) => (rtl ? vw - x.get() : x.get() + fishW) >= Math.max(c.at * vw, c.behind + fishW * 0.6 + 10);
 
   // Lines appear in order as the fish progresses, each born in its wake a little closer to it
   // than the last, with irregular pauses and a minimum spacing between them. They stay until
@@ -178,7 +182,7 @@ function Swim({ vw, rtl }) {
     const s = sched.current;
     const c = currents[i];
     const at = centre - (rtl ? -1 : 1) * c.behind;
-    if (now < s.next || (s.last != null && Math.abs(at - s.last) < MIN_SPACING)) return;
+    if (now < s.next || (s.last != null && Math.abs(at - s.last) < spacing)) return;
     s.next = now + c.gap;
     s.last = at;
     setSpawns((prev) => prev.map((v, k) => (k === i ? at : v)));

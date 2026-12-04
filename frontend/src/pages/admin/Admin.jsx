@@ -33,6 +33,10 @@ export default function Admin() {
         });
         setUser(me.data);
         const res = await fetch(`${API}/content`, { cache: "no-store" });
+        if (!res.ok) {
+          toast.error("Could not load the published content. Please reload before editing.");
+          return;
+        }
         const json = await res.json();
         setData(deepMerge(DEFAULT_CONTENT, json?.content || {}));
       } catch {

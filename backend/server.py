@@ -315,7 +315,7 @@ async def create_enquiry(body: EnquiryIn, request: Request):
     if not body.consent:
         raise HTTPException(422, "Please acknowledge the Privacy Policy to send your enquiry.")
     reference = "MZ-" + secrets.token_hex(3).upper()
-    if body.website or body.elapsed_ms < 2500:
+    if body.website:
         logger.info("Enquiry dropped by spam filter")
         return {"ok": True, "reference": reference}
     ts = now_iso()
