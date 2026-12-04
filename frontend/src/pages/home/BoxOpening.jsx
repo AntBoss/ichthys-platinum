@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useState } from "react";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { mediaUrl } from "@/lib/site";
 import { Frame } from "@/components/Media";
 
@@ -18,31 +18,21 @@ const TapHint = ({ label }) => (
   </motion.span>
 );
 
-// Scrolling slowly opens the box; once open, a tap closes it and a second tap opens it again.
+// The box rests open; a tap closes it and a second tap opens it again.
 export function BoxOpening({ open, closed }) {
-  const ref = useRef(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scrollOpen = useSpring(useTransform(scrollYProgress, [0.18, 0.46], [0, 1], { clamp: true }), { stiffness: 60, damping: 24, mass: 0.6 });
   const shut = useMotionValue(0);
-  const p = useTransform([scrollOpen, shut], ([s, c]) => Math.min(s, 1 - c));
+  const p = useTransform(shut, (c) => 1 - c);
   const openOpacity = useTransform(p, [0, 1], [0, 1]);
   const openScale = useTransform(p, [0, 1], [1.05, 1]);
   const closedScale = useTransform(p, [0, 1], [1, 1.03]);
   const closedBlur = useTransform(p, (v) => `blur(${(v * 3).toFixed(2)}px)`);
   const bar = useTransform(p, [0, 1], ["0%", "100%"]);
-  const [opened, setOpened] = useState(false);
   const [tapClosed, setTapClosed] = useState(false);
   const openUrl = mediaUrl(open);
   const closedUrl = mediaUrl(closed);
 
-  useMotionValueEvent(scrollOpen, "change", (v) => {
-    setOpened(v > 0.92);
-    if (v < 0.4 && shut.get() > 0) { shut.set(0); setTapClosed(false); }
-  });
-
   const toggle = () => {
-    if (!opened) return;
     const next = !tapClosed;
     setTapClosed(next);
     animate(shut, next ? 1 : 0, { duration: 1.6, ease: [0.65, 0, 0.35, 1] });
@@ -58,11 +48,11 @@ export function BoxOpening({ open, closed }) {
   }
 
   return (
-    <div ref={ref} className="mx-auto w-full max-w-xl" data-testid="box-opening">
-      <button type="button" onClick={toggle} disabled={!opened} aria-label={tapClosed ? "Open the presentation box" : "Close the presentation box"} className="relative block aspect-[4/5] w-full overflow-hidden bg-porcelain focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bordeaux enabled:cursor-pointer disabled:cursor-default" data-testid="box-opening-toggle">
+    <div className="mx-auto w-full max-w-xl" data-testid="box-opening">
+      <button type="button" onClick={toggle} aria-label={tapClosed ? "Open the presentation box" : "Close the presentation box"} className="relative block aspect-[4/5] w-full overflow-hidden bg-porcelain focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bordeaux cursor-pointer" data-testid="box-opening-toggle">
         <motion.img src={closedUrl} alt={CLOSED_ALT} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ scale: closedScale, filter: closedBlur }} data-testid="box-opening-closed" />
         <motion.img src={openUrl} alt={OPEN_ALT} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: openOpacity, scale: openScale }} data-testid="box-opening-open" />
-        {opened && <TapHint key={tapClosed ? "open" : "close"} label={tapClosed ? "Tap to open" : "Tap to close"} />}
+        <TapHint key={tapClosed ? "open" : "close"} label={tapClosed ? "Tap to open" : "Tap to close"} />
       </button>
       <div className="mt-5 flex items-center gap-4 text-[0.66rem] uppercase tracking-[0.26em] text-stone" aria-hidden="true">
         <span>Closed</span>
