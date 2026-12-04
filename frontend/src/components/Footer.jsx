@@ -37,7 +37,7 @@ export function Footer() {
             <p className="mt-8 max-w-sm font-display text-2xl italic leading-snug text-ink">{content.brand.tagline}</p>
           </div>
           <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 lg:col-span-7">
-            <Col title="The Creation">{NAV_LEFT.map((n) => <Item key={n.to} {...n} />)}</Col>
+            <Col title="The Creation">{[NAV_LEFT[0], { to: "/the-story-of-two-lines", label: "The Story of Two Lines" }, ...NAV_LEFT.slice(1)].map((n) => <Item key={n.to} {...n} />)}</Col>
             <Col title="The Maison">
               {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}
               {email && !email.startsWith("[") && (

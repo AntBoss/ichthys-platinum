@@ -19,7 +19,7 @@ export function Seo({ page, path, image, jsonLd = [], noindex = false, title: fa
   const title = meta.title || fallbackTitle || "Maison Zair";
   const description = meta.description || "";
   const url = abs(path);
-  const img = mediaUrl(image) || abs("/og-image.jpg");
+  const img = image?.startsWith("/") && !image.startsWith("/api/") ? abs(image) : mediaUrl(image) || abs("/og-image.jpg");
   return (
     <Helmet>
       <title>{title}</title>

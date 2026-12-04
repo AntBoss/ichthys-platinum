@@ -10,6 +10,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Home from "@/pages/Home";
 
 const Ichthys = lazy(() => import("@/pages/Ichthys"));
+const StoryPage = lazy(() => import("@/pages/StoryPage"));
 const MakingOf = lazy(() => import("@/pages/MakingOf"));
 const Presentation = lazy(() => import("@/pages/Presentation"));
 const Maison = lazy(() => import("@/pages/Maison"));
@@ -43,6 +44,7 @@ export default function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/the-ichthys" element={<Ichthys />} />
+            <Route path="/the-story-of-two-lines" element={<StoryPage />} />
             <Route path="/the-making-of" element={<MakingOf />} />
             <Route path="/the-presentation" element={<Presentation />} />
             <Route path="/the-maison" element={<Maison />} />

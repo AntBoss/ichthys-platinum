@@ -168,7 +168,7 @@ export default function Ichthys() {
             </h2>
             <Reveal delay={0.2}><p className="body-copy mt-8 max-w-lg text-lg">Its emblem continues an early Christian tradition, in which one person drew a curved line and another completed the fish. The upper arc was drawn by her, the lower by its creator.</p></Reveal>
             <Reveal delay={0.3} className="mt-10">
-              <Link to="/#the-story-of-two-lines" className="link-line" data-testid="product-story-link">The Story of Two Lines <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
+              <Link to="/the-story-of-two-lines" className="link-line" data-testid="product-story-link">The Story of Two Lines <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
             </Reveal>
           </div>
         </div>

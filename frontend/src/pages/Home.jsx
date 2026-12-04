@@ -9,7 +9,7 @@ import { Frame } from "@/components/Media";
 import { Marquee } from "@/components/Marquee";
 import { Hero } from "@/pages/home/Hero";
 import { Origins } from "@/pages/home/Origins";
-import { TwoLines } from "@/pages/home/TwoLines";
+import { StoryOfTwoLines } from "@/pages/home/StoryOfTwoLines";
 
 const MATERIALS = [
   { n: "I", glyph: "Pt", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
@@ -157,7 +157,7 @@ export default function Home() {
       <Marquee />
       <Intro c={home} />
       <Origins s={story} />
-      <TwoLines s={story} />
+      <StoryOfTwoLines s={story} showPageLink />
       <Materials image={home.introImage} />
       <Craft c={home} />
       <Packaging c={home} inscription={presentation.showInscription ? presentation.inscription : ""} />

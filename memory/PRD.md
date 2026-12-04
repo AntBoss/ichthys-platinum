@@ -17,6 +17,11 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 - The owner managing content, media, availability and enquiries.
 - Search engines and AI assistants extracting accurate facts.
 
+## Implemented (2026-12-04, iteration 3)
+- Pavé stage: conceptual SVG illustration of 32 stones placed along the exact emblem centrelines on a platinum version of the original strokes, labelled "Conceptual illustration · not the actual setting"; replaced automatically by Admin → Story → Pavé Image upload.
+- Dedicated page /the-story-of-two-lines (Article + Breadcrumb JSON-LD, own share image story-og.jpg, Web Share / copy-link button, in sitemap and footer; product page links to it).
+- Viewing controls: pause/continue mid-draw, Slow viewing (×2.4), jump to each moment (Her line / His line / One symbol / In diamonds), replay; reduced-motion shows final state.
+
 ## Implemented (2026-12-04, iteration 2: personal & Christian storytelling)
 - Emblem split pixel-exactly into "Her line" (upper arc) and "His line" (lower arc) → /public/emblem/*.png (union == original; no redrawing).
 - Home: new ἸΧΘΥΣ origins section (acrostic, Roman-era persecution context, "line in the sand" presented as tradition with disclaimer) and "The Story of Two Lines" animated sequence (her line → his line → union + signature → pavé stage; uploadable pavé macro image, replay, reduced-motion static).

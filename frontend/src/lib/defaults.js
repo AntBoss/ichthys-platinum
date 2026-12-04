@@ -36,6 +36,7 @@ export const DEFAULT_CONTENT = {
     signature: "Two lines. Two hands. One faith. One creation.",
     paveImage: "",
     paveCaption: "Within the bracelet, the emblem is traced in 32 natural pavé diamonds.",
+    paveConceptualNote: "Conceptual illustration · not the actual setting",
   },
   home: {
     heroImage: R,
@@ -166,6 +167,7 @@ export const DEFAULT_CONTENT = {
   seo: {
     home: { title: "Maison Zair — The Ichthys, Pièce Unique Platinum Diamond Bracelet", description: "The Ichthys by Maison Zair: a one-of-a-kind platinum bracelet created for one person, drawn from the early Christian ἸΧΘΥΣ symbol, with ≈2.1 ct D-colour HPHT laboratory-grown marquise diamonds and 32 natural pavé diamonds." },
     ichthys: { title: "The Ichthys Bracelet — Platinum, Marquise Diamonds & Natural Pavé | Maison Zair", description: "The Ichthys by Maison Zair: a Pièce Unique platinum bracelet with ≈2.1 ct D, FL–VVS2 HPHT laboratory-grown marquise-cut diamonds and 32 natural diamond pavé. Specifications, gallery and private enquiry." },
+    story: { title: "The Story of Two Lines — The Ichthys Emblem | Maison Zair", description: "Two lines, drawn by two hands: the story behind the Maison Zair Ichthys emblem, a personal continuation of the early Christian ἸΧΘΥΣ tradition, traced in natural diamond pavé." },
     making: { title: "The Making Of The Ichthys — Seven Chapters | Maison Zair", description: "A documentary record of the creation of The Ichthys platinum diamond bracelet, from inspiration and design to setting, finishing and presentation." },
     presentation: { title: "The Presentation — The Ichthys Jewelry Box | Maison Zair", description: "The presentation box of The Ichthys by Maison Zair, conceived as an extension of the bracelet's artistic identity." },
     maison: { title: "The Maison — Maison Zair, Independent Jewelry Design House", description: "Maison Zair explores the relationship between fine jewelry, personal meaning and artistic expression through singular creations." },
