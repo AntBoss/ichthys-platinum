@@ -125,7 +125,7 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
             <AnimatePresence>
               {stage >= 4 && (
                 <motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 2, ease: EASE }} data-testid="two-lines-pave">
-                  {pave ? <img src={pave} alt="Macro rendering of the natural diamond pavé Ichthys within the bracelet" className="h-full w-full object-cover" /> : <PaveIllustration width={W} height={H} />}
+                  {pave ? <img src={pave} alt="The natural diamond pavé Ichthys within the bracelet" className="h-full w-full object-cover object-[50%_48%]" /> : <PaveIllustration width={W} height={H} />}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -135,7 +135,7 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
             <motion.p className="font-display text-xl italic text-ink sm:text-3xl" initial={false} animate={{ opacity: stage >= 3 ? 1 : 0 }} transition={{ duration: 1.4, ease: EASE }} data-testid="two-lines-signature">
               {stage >= 4 ? s.paveCaption : s.signature}
             </motion.p>
-            {stage >= 4 && !pave && <p className="mt-2 text-[0.62rem] uppercase tracking-[0.24em] text-stone" data-testid="pave-conceptual-label">{s.paveConceptualNote}</p>}
+            {stage >= 4 && <p className="mt-2 text-[0.62rem] uppercase tracking-[0.24em] text-stone" data-testid="pave-conceptual-label">{pave ? s.paveImageKind : s.paveConceptualNote}</p>}
           </div>
         </div>
 

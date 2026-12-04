@@ -17,6 +17,9 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 - The owner managing content, media, availability and enquiries.
 - Search engines and AI assistants extracting accurate facts.
 
+## Implemented (2026-12-04, iteration 5)
+- Added two owner-supplied images (AI-generated per filenames, labelled "Conceptual rendering"): slate view (Creation full-bleed #2, product gallery #2) and suede pavé-Ichthys view (Creation split "The Pavé Ichthys", product gallery pavé slot, final stage of The Story of Two Lines).
+
 ## Implemented (2026-12-04, iteration 4: bracelet-first homepage)
 - New studio rendering (owner upload, public asset) as full-bleed hero with masked typography (Maison Zair / The Ichthys / Pièce Unique), slow scale-in, scroll + pointer parallax.
 - Homepage order: Hero → The Creation (5 editable full-width/split shots, crops of the two owner renderings, labelled) → Materials & Details → The Story Behind the Creation (typographic) → ἸΧΘΥΣ origins → The Story of Two Lines → marquee → The Making Of → The Presentation → In brief → Closing.

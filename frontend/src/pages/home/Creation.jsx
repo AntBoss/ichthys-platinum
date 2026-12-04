@@ -4,7 +4,7 @@ import { ClipReveal, MaskLine, Reveal } from "@/components/Motion";
 function Shot({ it, ratio, priority = false }) {
   const zoom = Number(it.zoom) || 1;
   return (
-    <figure className={`group relative w-full overflow-hidden ${it.contain ? "bg-porcelain" : "bg-[#F4EBEB]"} ${ratio}`}>
+    <figure className={`group relative w-full overflow-hidden ${it.contain ? "bg-porcelain" : it.dark ? "bg-ink" : "bg-[#F4EBEB]"} ${ratio}`}>
       <div className="absolute inset-0 transition-transform duration-[2200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
         <img
           src={mediaUrl(it.src)}
