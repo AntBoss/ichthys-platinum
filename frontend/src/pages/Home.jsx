@@ -13,7 +13,7 @@ import { Origins } from "@/pages/home/Origins";
 import { StoryOfTwoLines } from "@/pages/home/StoryOfTwoLines";
 
 const MATERIALS = [
-  { n: "I", glyph: "PT950", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
+  { n: "I", glyph: "PT", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
   { n: "II", glyph: "D", title: "D Colour Marquise Diamonds", text: "Approximately 2.1 carats total of HPHT laboratory-grown marquise-cut diamonds, FL to VVS2." },
   { n: "III", glyph: "32", title: "Natural Pavé Diamonds", text: "Thirty-two natural diamonds of approximately 1.1–1.3 mm trace the Ichthys symbol." },
   { n: "IV", glyph: "1/1", title: "Pièce Unique", text: "A single creation, conceived for one person and existing as a piece entirely its own." },

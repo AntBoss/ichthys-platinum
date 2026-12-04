@@ -24,8 +24,7 @@ function Full({ it, i }) {
     <div className="py-6 lg:py-10" data-testid={`creation-item-${i}`}>
       <ClipReveal><Shot it={it} ratio="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" /></ClipReveal>
       {it.title && (
-        <div className="shell mt-5 flex items-baseline justify-between gap-6">
-          <p className="font-display text-xl italic text-ink">{it.title}</p>
+        <div className="shell mt-5 flex items-baseline justify-end gap-6">
           <span className="text-[0.62rem] uppercase tracking-[0.26em] text-stone">{String(i + 1).padStart(2, "0")}</span>
         </div>
       )}
