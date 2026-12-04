@@ -5,6 +5,7 @@ import { paragraphs } from "@/lib/site";
 import { Seo, breadcrumbs } from "@/components/Seo";
 import { Reveal, MaskLine, ClipReveal, PageFade } from "@/components/Motion";
 import { Frame } from "@/components/Media";
+import { Ornament } from "@/components/Ornament";
 
 export default function Presentation() {
   const { content } = useContent();
@@ -12,13 +13,17 @@ export default function Presentation() {
   return (
     <PageFade>
       <Seo page="presentation" path="/the-presentation" jsonLd={[breadcrumbs([{ name: "The Presentation", path: "/the-presentation" }])]} />
-      <header className="shell pb-20 pt-36 text-center lg:pt-48">
+      <header className="relative isolate overflow-x-clip">
+        <Ornament name="seafan-right" from="bottom" opacity={0.5} className="bottom-0 right-0 hidden w-[15%] max-w-[240px] lg:block" />
+        <Ornament name="single-fish" from="left" opacity={0.5} flip className="left-0 top-[84px] w-[44%] lg:hidden" />
+        <div className="shell pb-20 pt-36 text-center lg:pt-48">
         <p className="eyebrow mb-8">The Unveiling</p>
         <h1 className="font-display text-[clamp(3.2rem,9vw,8.5rem)] font-light leading-[0.9]">
           <MaskLine>The</MaskLine>
           <MaskLine delay={0.12} className="italic">Presentation</MaskLine>
         </h1>
         <Reveal delay={0.3}><p className="lede mx-auto mt-12 max-w-2xl text-ink/85">{p.intro}</p></Reveal>
+        </div>
       </header>
 
       {p.showInscription && p.inscription && (

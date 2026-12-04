@@ -77,7 +77,15 @@
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
+.orn { position: absolute; z-index: -1; pointer-events: none; user-select: none; }
+.orn img { display: block; width: 100%; height: auto; }
+.orn-drift img { animation: orn-drift 18s ease-in-out infinite; }
+.orn-sway img { transform-origin: 50% 100%; animation: orn-sway 14s ease-in-out infinite; }
+@keyframes orn-drift { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-14px, -5px, 0); } }
+@keyframes orn-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(0.8deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .marquee-track { animation: none; }
+  .orn img { animation: none !important; }
 }

@@ -8,6 +8,7 @@ import { Seo, breadcrumbs } from "@/components/Seo";
 import { Reveal, MaskLine, Hairline, ClipReveal, PageFade } from "@/components/Motion";
 import { Frame, Placeholder } from "@/components/Media";
 import { Lightbox } from "@/components/Lightbox";
+import { Ornament } from "@/components/Ornament";
 import { Availability } from "@/components/Availability";
 
 const SPAN = ["lg:col-span-7 lg:row-span-2", "lg:col-span-5", "lg:col-span-5"];
@@ -146,12 +147,16 @@ export default function Ichthys() {
         </div>
       </section>
 
-      <section className="shell grid gap-10 py-24 lg:grid-cols-12 lg:py-36" data-testid="product-description">
+      <section className="relative isolate overflow-x-clip" data-testid="product-description">
+        <Ornament name="ruffle-school" from="right" opacity={0.5} className="right-0 top-3 w-[48%] sm:w-[30%] lg:top-4 lg:w-[17%]" />
+        <Ornament name="reef-coral" from="bottom" opacity={0.55} className="bottom-0 left-0 hidden w-[22%] max-w-[340px] lg:block" />
+        <div className="shell grid gap-10 py-24 lg:grid-cols-12 lg:py-36">
         <p className="eyebrow lg:col-span-3">The Creation</p>
         <div className="space-y-8 lg:col-span-8">
           {paragraphs(p.description).map((t, i) => (
             <Reveal key={i} delay={i * 0.08}><p className={i === 0 ? "lede text-ink" : "body-copy text-lg"}>{t}</p></Reveal>
           ))}
+        </div>
         </div>
       </section>
 

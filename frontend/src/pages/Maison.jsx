@@ -4,6 +4,7 @@ import { useContent } from "@/lib/content";
 import { abs, mediaUrl, paragraphs } from "@/lib/site";
 import { Seo, breadcrumbs } from "@/components/Seo";
 import { Reveal, MaskLine, Hairline, PageFade } from "@/components/Motion";
+import { Ornament } from "@/components/Ornament";
 
 export default function Maison() {
   const { content } = useContent();
@@ -12,14 +13,19 @@ export default function Maison() {
   return (
     <PageFade>
       <Seo page="maison" path="/the-maison" jsonLd={[about, breadcrumbs([{ name: "The Maison", path: "/the-maison" }])]} />
-      <header className="shell pb-16 pt-36 lg:pt-48">
+      <header className="relative isolate overflow-x-clip">
+        <Ornament name="pair-fish" from="right" opacity={0.55} className="right-0 top-[80px] w-[46%] sm:top-auto sm:bottom-12 sm:w-[32%] lg:w-[26%]" />
+        <div className="shell pb-16 pt-36 lg:pt-48">
         <p className="eyebrow mb-8">Maison Zair</p>
         <h1 className="font-display text-[clamp(3.2rem,9vw,8.5rem)] font-light leading-[0.9]">
           <MaskLine>The</MaskLine>
           <MaskLine delay={0.12} className="italic">Maison</MaskLine>
         </h1>
+        </div>
       </header>
-      <section className="shell grid gap-14 pb-28 lg:grid-cols-12" data-testid="maison-statement">
+      <section className="relative isolate overflow-x-clip" data-testid="maison-statement">
+        <Ornament name="ruffle-reef" from="bottom" opacity={0.5} className="bottom-0 left-0 hidden w-[19%] max-w-[300px] lg:block" />
+        <div className="shell grid gap-14 pb-28 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <Reveal><img src={mediaUrl(content.brand.symbol)} alt="The Ichthys symbol" className="w-24" loading="lazy" /></Reveal>
         </div>
@@ -27,6 +33,7 @@ export default function Maison() {
           {paragraphs(m.statement).map((t, i) => (
             <Reveal key={i} delay={i * 0.1}><p className={i === 0 ? "font-display text-[clamp(1.8rem,3.4vw,3rem)] font-light leading-snug" : "lede text-ink/85"}>{t}</p></Reveal>
           ))}
+        </div>
         </div>
       </section>
       <section className="bg-porcelain py-24 lg:py-36">

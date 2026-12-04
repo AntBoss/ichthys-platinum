@@ -1,5 +1,6 @@
 import { mediaUrl } from "@/lib/site";
 import { ClipReveal, MaskLine, Reveal } from "@/components/Motion";
+import { Ornament } from "@/components/Ornament";
 
 function Shot({ it, ratio, priority = false }) {
   const zoom = Number(it.zoom) || 1;
@@ -78,7 +79,8 @@ function rows(items) {
 export function Creation({ c }) {
   const items = Array.isArray(c.creation) ? c.creation.filter((it) => it?.src) : [];
   return (
-    <section id="the-creation" className="pb-16 pt-28 lg:pb-24 lg:pt-40" aria-labelledby="creation-title" data-testid="home-creation">
+    <section id="the-creation" className="relative isolate overflow-x-clip pb-16 pt-28 lg:pb-24 lg:pt-40" aria-labelledby="creation-title" data-testid="home-creation">
+      <Ornament name="reef-school" from="right" opacity={0.5} className="right-0 top-5 w-[60%] sm:w-[40%] lg:top-8 lg:w-[32%]" />
       <div className="shell mb-14 grid gap-6 lg:mb-20 lg:grid-cols-12">
         <Reveal className="lg:col-span-3"><p className="eyebrow">{c.creationEyebrow}</p></Reveal>
         <h2 id="creation-title" className="font-display text-[clamp(1.8rem,3.4vw,3rem)] font-light leading-snug lg:col-span-8">

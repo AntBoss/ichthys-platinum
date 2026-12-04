@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import { NAV_LEFT, NAV_RIGHT, mediaUrl } from "@/lib/site";
 import { Hairline } from "@/components/Motion";
+import { Ornament } from "@/components/Ornament";
 
 const legal = [
   { to: "/privacy-policy", label: "Privacy Policy" },
@@ -28,7 +29,8 @@ export function Footer() {
   const { content } = useContent();
   const email = content.contact.email;
   return (
-    <footer className="relative bg-porcelain pt-24" data-testid="site-footer">
+    <footer className="relative isolate overflow-x-clip bg-porcelain pt-24" data-testid="site-footer">
+      <Ornament name="school-loose" from="left" opacity={0.4} className="bottom-24 left-0 w-[64%] sm:w-[40%] lg:bottom-32 lg:w-[28%]" />
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
         <div className="grid gap-16 lg:grid-cols-12">

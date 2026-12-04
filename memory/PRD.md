@@ -50,6 +50,10 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 - Security: bcrypt + JWT httpOnly cookies, lockout, rate limiting, origin checks, security headers, noindex on API/admin.
 - Docs: /app/DEPLOYMENT.md, /app/PRELAUNCH_CHECKLIST.md.
 
+## 2026-12-04 updates
+- Homepage: Creation = 5 renderings (half-width wrist/box pair), image labels removed per owner, Story of Two Lines controls reduced to Restart only, copy edits (Sex and the City inscription homage, "a person"), marquee "CT · Ichthys", Materials glyph "PT" centred with "D", footer symbol/tagline removed.
+- Underwater ornament system: /app/frontend/src/components/Ornament.jsx + /public/ornaments/*.webp (12 transparent sepia line-art pieces: from the owner's 2 reference illustrations + 6 generated matching variations). Placed in Creation, Intro, Origins, Craft, Packaging, Closing, Footer, Ichthys description, Making Of header, Presentation header, Maison header/statement, Story page closing. Unadorned: hero, Materials, Two Lines, marquee, Contact, Legal.
+
 ## Backlog
 - P0: Owner supplies real photography/video, verified specs and legal details; final domain.
 - P1: Build-time prerendering for full SSR-equivalent HTML; self-host fonts; responsive image variants (AVIF/WebP srcset) generated on upload.

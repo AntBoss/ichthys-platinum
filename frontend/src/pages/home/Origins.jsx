@@ -1,9 +1,11 @@
 import { Reveal, MaskLine, Hairline } from "@/components/Motion";
+import { Ornament } from "@/components/Ornament";
 import { paragraphs } from "@/lib/site";
 
 export function Origins({ s }) {
   return (
-    <section className="bg-porcelain py-28 lg:py-40" aria-labelledby="origins-title" data-testid="origins-section">
+    <section className="relative isolate overflow-x-clip bg-porcelain py-28 lg:py-40" aria-labelledby="origins-title" data-testid="origins-section">
+      <Ornament name="currents" from="left" opacity={0.5} className="bottom-3 left-0 w-[85%] sm:w-[55%] lg:bottom-6 lg:w-[38%]" />
       <div className="shell grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal><p className="eyebrow mb-8">{s.originsEyebrow}</p></Reveal>

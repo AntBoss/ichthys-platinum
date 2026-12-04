@@ -7,13 +7,14 @@ import { Seo } from "@/components/Seo";
 import { Reveal, MaskLine, Hairline, ClipReveal, PageFade } from "@/components/Motion";
 import { Frame } from "@/components/Media";
 import { Marquee } from "@/components/Marquee";
+import { Ornament } from "@/components/Ornament";
 import { HeroBracelet } from "@/pages/home/HeroBracelet";
 import { Creation } from "@/pages/home/Creation";
 import { Origins } from "@/pages/home/Origins";
 import { StoryOfTwoLines } from "@/pages/home/StoryOfTwoLines";
 
 const MATERIALS = [
-  { n: "I", glyph: "PT", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
+  { n: "I", glyph: "PT", shift: "-0.25em", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
   { n: "II", glyph: "D", title: "D Colour Marquise Diamonds", text: "Approximately 2.1 carats total of HPHT laboratory-grown marquise-cut diamonds, FL to VVS2." },
   { n: "III", glyph: "32", title: "Natural Pavé Diamonds", text: "Thirty-two natural diamonds of approximately 1.1–1.3 mm trace the Ichthys symbol." },
   { n: "IV", glyph: "1/1", title: "Pièce Unique", text: "A single creation, conceived for one person and existing as a piece entirely its own." },
@@ -21,7 +22,10 @@ const MATERIALS = [
 
 function Intro({ c }) {
   return (
-    <section className="shell flex flex-col items-center py-32 text-center lg:py-48" data-testid="home-intro">
+    <section className="relative isolate overflow-x-clip" data-testid="home-intro">
+      <Ornament name="single-fish" from="left" opacity={0.55} className="left-0 top-8 w-[46%] sm:w-[30%] lg:top-24 lg:w-[20%]" />
+      <Ornament name="ruffle-coral" from="bottom" opacity={0.5} flip className="bottom-0 right-0 hidden w-[17%] max-w-[280px] lg:block" />
+      <div className="shell flex flex-col items-center py-32 text-center lg:py-48">
       <Reveal><p className="eyebrow mb-10">{c.introEyebrow}</p></Reveal>
       <h2 className="font-display text-[clamp(2.4rem,5.4vw,5rem)] font-light leading-[1.02]">
         <MaskLine inView>{c.introTitle}</MaskLine>
@@ -31,6 +35,7 @@ function Intro({ c }) {
         {paragraphs(c.introText).map((t, i) => (
           <Reveal key={i} delay={0.2 + i * 0.1}><p className={i === 0 ? "lede text-ink" : "body-copy text-lg"}>{t}</p></Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -51,9 +56,9 @@ function Materials() {
           {MATERIALS.map((m, i) => (
             <li key={m.n} className="group relative" data-testid={`material-${i}`}>
               <Hairline delay={i * 0.08} className="!bg-ink/20" />
-              <Reveal delay={i * 0.06} className="grid grid-cols-[3.5rem_1fr] items-baseline gap-x-6 py-10 sm:grid-cols-[4rem_12rem_1fr] sm:py-12">
+              <Reveal delay={i * 0.06} className="grid grid-cols-[3.5rem_1fr] items-baseline gap-x-6 py-10 sm:grid-cols-[4rem_10rem_1fr] sm:py-12">
                 <span className="text-xs tracking-[0.3em] text-stone">{m.n}</span>
-                <span className={`col-start-2 font-display font-light text-bordeaux transition-transform duration-700 group-hover:translate-x-2 sm:col-start-auto ${m.glyph.length > 3 ? "text-5xl sm:text-[3.4rem]" : "text-6xl sm:text-7xl"}`}>{m.glyph}</span>
+                <span className="col-start-2 font-display text-6xl font-light text-bordeaux transition-transform duration-700 group-hover:translate-x-2 sm:col-start-auto sm:text-7xl" style={m.shift ? { marginLeft: m.shift } : undefined}>{m.glyph}</span>
                 <div className="col-start-2 mt-4 sm:col-start-auto sm:mt-0">
                   <h3 className="font-display text-2xl sm:text-3xl">{m.title}</h3>
                   <p className="body-copy mt-3 max-w-md">{m.text}</p>
@@ -69,7 +74,9 @@ function Materials() {
 
 function Craft({ c }) {
   return (
-    <section className="shell py-28 lg:py-44" data-testid="home-craft">
+    <section className="relative isolate overflow-x-clip" data-testid="home-craft">
+      <Ornament name="pair-fish" from="right" opacity={0.55} className="right-0 top-6 w-[50%] sm:w-[34%] lg:top-14 lg:w-[24%]" />
+      <div className="shell py-28 lg:py-44">
       <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <div>
         <Reveal><p className="eyebrow mb-8">The Making Of</p></Reveal>
@@ -86,13 +93,15 @@ function Craft({ c }) {
       <ClipReveal>
         <Frame src={c.craftMedia} poster={c.craftPoster} alt="Production footage of The Ichthys" label="Production footage of The Ichthys at the bench" ratio="aspect-[4/5] sm:aspect-[21/9]" />
       </ClipReveal>
+      </div>
     </section>
   );
 }
 
 function Packaging({ c, inscription }) {
   return (
-    <section className="bg-porcelain py-28 lg:py-40" data-testid="home-packaging">
+    <section className="relative isolate overflow-x-clip bg-porcelain py-28 lg:py-40" data-testid="home-packaging">
+      <Ornament name="coral-left" from="bottom" opacity={0.55} className="bottom-0 left-0 hidden w-[10%] max-w-[170px] lg:block" />
       <div className="shell grid items-center gap-14 lg:grid-cols-12">
         <ClipReveal className="lg:col-span-5 lg:col-start-2">
           <Frame src={c.packagingImage} alt="The Maison Zair presentation box" label="The presentation box, softly lit, lid open" ratio="aspect-[4/5]" />
@@ -119,7 +128,9 @@ function Packaging({ c, inscription }) {
 function Closing({ symbol, signature }) {
   const parts = (signature || "").split(/(?<=\.)\s+/);
   return (
-    <section className="shell flex flex-col items-center py-32 text-center lg:py-48" data-testid="home-closing">
+    <section className="relative isolate overflow-x-clip" data-testid="home-closing">
+      <Ornament name="reef-drift" from="right" opacity={0.7} className="-right-2 bottom-0 w-[72%] sm:w-[46%] lg:w-[38%]" />
+      <div className="shell flex flex-col items-center py-32 text-center lg:py-48">
       <Reveal><img src={mediaUrl(symbol)} alt="The Ichthys symbol" className="w-28 sm:w-36" loading="lazy" decoding="async" /></Reveal>
       <h2 className="mt-14 font-display text-[clamp(2.2rem,5.5vw,5rem)] font-light leading-[1.05]">
         <MaskLine inView>{parts.slice(0, 2).join(" ")}</MaskLine>
@@ -128,6 +139,7 @@ function Closing({ symbol, signature }) {
       <Reveal delay={0.3} className="mt-14">
         <Link to="/contact" className="btn-maison" data-testid="closing-enquire-btn">Private Enquiry</Link>
       </Reveal>
+      </div>
     </section>
   );
 }
