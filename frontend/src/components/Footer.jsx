@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import { NAV_LEFT, NAV_RIGHT, mediaUrl } from "@/lib/site";
 import { Hairline } from "@/components/Motion";
-import { Ornament } from "@/components/Ornament";
+import { FooterSchool } from "@/components/FooterSchool";
 
 const legal = [
   { to: "/privacy-policy", label: "Privacy Policy" },
@@ -30,7 +30,6 @@ export function Footer() {
   const email = content.contact.email;
   return (
     <footer className="relative isolate overflow-x-clip bg-porcelain pt-24" data-testid="site-footer">
-      <Ornament name="school-loose" from="left" opacity={0.4} className="bottom-24 left-0 w-[64%] sm:w-[40%] lg:bottom-32 lg:w-[28%]" />
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
         <div className="grid gap-16 lg:grid-cols-12">
@@ -52,10 +51,10 @@ export function Footer() {
             </Col>
           </div>
         </div>
-        <div className="mt-24 overflow-hidden">
-          <img src={mediaUrl(content.brand.logo)} alt="" aria-hidden="true" className="mx-auto w-full max-w-[1100px] opacity-[0.07]" loading="lazy" decoding="async" />
+        <div className="mt-8">
+          <FooterSchool logoSrc={mediaUrl(content.brand.logo)} />
         </div>
-        <Hairline className="mt-10" />
+        <Hairline className="mt-2" />
         <div className="flex flex-col gap-3 py-8 text-xs tracking-[0.12em] text-stone sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} Maison Zair. All rights reserved.</p>
           <p>The Ichthys · Pièce Unique</p>
