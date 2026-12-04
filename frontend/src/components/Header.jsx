@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EASE, NAV_LEFT, NAV_RIGHT, mediaUrl } from "@/lib/site";
 import { useContent } from "@/lib/content";
 
@@ -42,6 +42,26 @@ function MobileMenu({ open, onClose }) {
   );
 }
 
+function HeaderFish({ path }) {
+  const reduce = useReducedMotion();
+  if (reduce) return null;
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <motion.img
+        key={path}
+        src="/ornaments/single-fish.webp"
+        alt=""
+        draggable="false"
+        className="absolute inset-y-0 left-0 my-auto w-[150px] lg:w-[200px]"
+        initial={{ x: "-220px", y: 0, opacity: 0 }}
+        animate={{ x: ["-220px", "20vw", "50vw", "80vw", "105vw"], y: [0, -4, 3, -3, 0], opacity: [0, 0.75, 0.75, 0.75, 0] }}
+        transition={{ delay: 0.6, duration: 8, ease: "easeInOut", times: [0, 0.2, 0.5, 0.8, 1] }}
+        data-testid="header-fish"
+      />
+    </div>
+  );
+}
+
 export function Header() {
   const { content } = useContent();
   const [open, setOpen] = useState(false);
@@ -73,7 +93,8 @@ export function Header() {
           scrolled || open ? "bg-ivory/90 backdrop-blur-md border-b border-b-hairline/70" : "bg-transparent border-b border-b-transparent"
         }`}
       >
-        <div className="shell grid h-[72px] grid-cols-[1fr_auto_1fr] items-center lg:h-[84px]">
+        <HeaderFish path={pathname} />
+        <div className="shell relative grid h-[72px] grid-cols-[1fr_auto_1fr] items-center lg:h-[84px]">
           <nav aria-label="Primary left" className="hidden items-center gap-9 lg:flex">
             {NAV_LEFT.map((it) => (
               <NavLink key={it.to} to={it.to} className={linkCls} data-testid={`nav-${slug(it.label)}`}>{it.label}</NavLink>

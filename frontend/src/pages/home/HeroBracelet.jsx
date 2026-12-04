@@ -47,19 +47,6 @@ export function HeroBracelet({ c, product, tagline }) {
             data-testid="hero-image"
           />
         </motion.div>
-        {!reduce && (
-          <motion.img
-            src="/ornaments/single-fish.webp"
-            alt=""
-            aria-hidden="true"
-            draggable="false"
-            className="pointer-events-none absolute left-0 top-[2%] z-10 w-[38%] mix-blend-multiply sm:w-[26%] lg:top-[4%] lg:w-[17%]"
-            initial={{ x: "-45vw", y: 0, opacity: 0 }}
-            animate={{ x: ["-45vw", "10vw", "45vw", "80vw", "110vw"], y: [0, -14, 6, -10, 0], opacity: [0, 0.7, 0.7, 0.7, 0] }}
-            transition={{ delay: 1.2, duration: 9, ease: "easeInOut", times: [0, 0.2, 0.5, 0.8, 1] }}
-            data-testid="hero-fish"
-          />
-        )}
       </div>
 
       <motion.div
