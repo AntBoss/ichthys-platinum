@@ -16,6 +16,8 @@ const HIS_START = 3.4;
 const UNION = 6.8;
 const PAVE = 9.8;
 const END = 11.6;
+// Diamond positions on the pendant photograph (% of image box) and sparkle size in px.
+const SPARKS = [[13, 53, 16], [26, 50, 13], [40, 73, 18], [52, 28, 14], [60, 45, 13], [68, 28, 26], [82, 36, 15], [88, 22, 13]];
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
 const stageOf = (v) => (v >= PAVE ? 4 : v >= UNION ? 3 : v >= HIS_START ? 2 : v > 0 ? 1 : 0);
@@ -107,7 +109,17 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
             <AnimatePresence>
               {stage >= 4 && (
                 <motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 2, ease: EASE }} data-testid="two-lines-pave">
-                  {pave ? <img src={pave} alt="The Ichthys in platinum: the marquise body framed by natural pavé diamonds, with its two-leaf tail" className="h-full w-full object-contain" /> : <PaveIllustration width={W} height={H} />}
+                  {pave ? (
+                    <div className="relative mx-auto h-full" style={{ aspectRatio: "1283 / 1193" }}>
+                      <img src={pave} alt="The Ichthys in platinum: the marquise body framed by natural pavé diamonds, with its two-leaf tail" className="h-full w-full object-contain" />
+                      <span className="pave-glint" style={{ WebkitMaskImage: `url("${pave}")`, maskImage: `url("${pave}")` }} aria-hidden="true" data-testid="two-lines-pave-glint"><i /></span>
+                      {SPARKS.map(([x, y, sz]) => (
+                        <svg key={`${x}-${y}`} viewBox="-10 -10 20 20" className="pave-spark" style={{ left: `${x}%`, top: `${y}%`, width: sz, height: sz, animationDelay: `${(1.6 + 9 * (0.06 + 0.52 * (x / 100))).toFixed(2)}s` }} aria-hidden="true">
+                          <path d="M0,-10 L1.4,-1.4 L10,0 L1.4,1.4 L0,10 L-1.4,1.4 L-10,0 L-1.4,-1.4 Z" fill="#fff" />
+                        </svg>
+                      ))}
+                    </div>
+                  ) : <PaveIllustration width={W} height={H} />}
                 </motion.div>
               )}
             </AnimatePresence>

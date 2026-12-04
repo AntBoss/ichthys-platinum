@@ -88,4 +88,35 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .marquee-track { animation: none; }
   .orn img { animation: none !important; }
+  .pave-glint i, .pave-spark { animation: none !important; opacity: 0; }
+}
+
+/* Slow glint travelling across the pendant: the band is clipped to the pendant's own silhouette. */
+.pave-glint {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; mix-blend-mode: screen; mix-blend-mode: plus-lighter;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+}
+.pave-glint i {
+  position: absolute; top: -20%; bottom: -20%; left: 0; width: 30%;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,250,240,0.18) 32%, rgba(255,255,255,0.55) 50%, rgba(255,250,240,0.18) 68%, rgba(255,255,255,0) 100%);
+  transform: translateX(-120%) skewX(-12deg); opacity: 0;
+  animation: pave-glint 9s cubic-bezier(0.45, 0, 0.25, 1) 1.6s infinite;
+}
+.pave-spark {
+  position: absolute; pointer-events: none; transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(255,255,255,0.9));
+  animation: pave-spark 9s ease-in-out infinite;
+}
+@keyframes pave-spark {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+  4% { transform: translate(-50%, -50%) scale(1) rotate(25deg); opacity: 1; }
+  10% { transform: translate(-50%, -50%) scale(0) rotate(50deg); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(0) rotate(50deg); opacity: 0; }
+}
+@keyframes pave-glint {
+  0% { transform: translateX(-120%) skewX(-12deg); opacity: 0; }
+  6% { opacity: 1; }
+  52% { opacity: 1; }
+  58% { transform: translateX(320%) skewX(-12deg); opacity: 0; }
+  100% { transform: translateX(320%) skewX(-12deg); opacity: 0; }
 }
