@@ -165,7 +165,20 @@ export function FooterSchool({ logoSrc }) {
           const cur = pointer.current;
           let tx = 0;
           let ty = 0;
-          const w = cur ? 1 : 0;
+          // Startled by a click: each fish darts away from the splash at its own moment, speed
+          // and angle, then regains composure and swims back to the food.
+          const startled = f.startleEnd > t;
+          if (startled && t >= f.startleAt && !f.kicked) {
+            f.kicked = true;
+            const ex = x + f.ox - f.spx;
+            const ey = y + f.oy - f.spy;
+            const d = Math.hypot(ex, ey) || 1;
+            const ux = ex / d;
+            const uy = ey / d;
+            f.vx += (ux * Math.cos(f.spin) - uy * Math.sin(f.spin)) * f.burst;
+            f.vy += (ux * Math.sin(f.spin) + uy * Math.cos(f.spin)) * f.burst * 0.75;
+          }
+          const w = cur && !startled ? 1 : 0;
           if (cur) {
             const excited = cur.fed && performance.now() - cur.fed < 1600 ? 1.6 : 1;
             const a = t * (2.1 + f.beat * 0.8) * excited * (f.seed > Math.PI ? 1 : -1) + f.seed;
@@ -173,8 +186,9 @@ export function FooterSchool({ logoSrc }) {
             tx = cur.x + Math.cos(a) * ring - x;
             ty = cur.y + Math.sin(a) * ring * 0.75 - y;
           }
-          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * 3);
+          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * (startled ? 9 : 3));
           const k = f.pull;
+          const home = startled ? 0.25 : 1;
           // Only fish keep a sliver of space from each other (never from the cursor).
           let sx = 0;
           let sy = 0;
@@ -191,13 +205,13 @@ export function FooterSchool({ logoSrc }) {
               }
             });
           }
-          const fx = (1 - k) * -9 * f.ox + k * 22 * (tx - f.ox) - (5 + k * 3) * f.vx + sx * k;
-          const fy = (1 - k) * -9 * f.oy + k * 22 * (ty - f.oy) - (5 + k * 3) * f.vy + sy * k;
+          const fx = (1 - k) * -9 * home * f.ox + k * 22 * (tx - f.ox) - (5 + k * 3) * f.vx + sx * k;
+          const fy = (1 - k) * -9 * home * f.oy + k * 22 * (ty - f.oy) - (5 + k * 3) * f.vy + sy * k;
           f.vx += fx * dt;
           f.vy += fy * dt;
           // Speed limit keeps every rush fluid (no jumps or teleporting).
           const sp = Math.hypot(f.vx, f.vy);
-          const vmax = fishW * 11;
+          const vmax = fishW * (startled ? 16 : 11);
           if (sp > vmax) {
             f.vx *= vmax / sp;
             f.vy *= vmax / sp;
@@ -244,6 +258,15 @@ export function FooterSchool({ logoSrc }) {
         while (clicks.current.length) {
           const c = clicks.current.shift();
           ripples.push({ x: c.x, y: c.y, born: t, ph: Math.random() * TAU });
+          school.forEach((f) => {
+            f.startleAt = t + Math.random() * 0.16;
+            f.startleEnd = f.startleAt + 0.5 + Math.random() * 0.45;
+            f.spx = c.x;
+            f.spy = c.y;
+            f.burst = fishW * (6 + Math.random() * 5);
+            f.spin = (Math.random() - 0.5) * 1.1;
+            f.kicked = false;
+          });
         }
         for (let i = ripples.length - 1; i >= 0; i -= 1) if (t - ripples[i].born > 2.4) ripples.splice(i, 1);
         ripples.forEach((rp) => {
