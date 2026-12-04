@@ -14,7 +14,7 @@ import { Origins } from "@/pages/home/Origins";
 import { StoryOfTwoLines } from "@/pages/home/StoryOfTwoLines";
 
 const MATERIALS = [
-  { n: "I", glyph: "PT", shift: "-0.25em", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
+  { n: "I", glyph: "PT", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
   { n: "II", glyph: "D", title: "D Colour Marquise Diamonds", text: "Approximately 2.1 carats total of HPHT laboratory-grown marquise-cut diamonds, FL to VVS2." },
   { n: "III", glyph: "32", title: "Natural Pavé Diamonds", text: "Thirty-two natural diamonds of approximately 1.1–1.3 mm trace the Ichthys symbol." },
   { n: "IV", glyph: "1/1", title: "Pièce Unique", text: "A single creation, conceived for one person and existing as a piece entirely its own." },
@@ -56,10 +56,9 @@ function Materials() {
           {MATERIALS.map((m, i) => (
             <li key={m.n} className="group relative" data-testid={`material-${i}`}>
               <Hairline delay={i * 0.08} className="!bg-ink/20" />
-              <Reveal delay={i * 0.06} className="grid grid-cols-[3.5rem_1fr] items-baseline gap-x-6 py-10 sm:grid-cols-[4rem_10rem_1fr] sm:py-12">
-                <span className="text-xs tracking-[0.3em] text-stone">{m.n}</span>
-                <span className="col-start-2 font-display text-6xl font-light text-bordeaux transition-transform duration-700 group-hover:translate-x-2 sm:col-start-auto sm:text-7xl" style={m.shift ? { marginLeft: m.shift } : undefined}>{m.glyph}</span>
-                <div className="col-start-2 mt-4 sm:col-start-auto sm:mt-0">
+              <Reveal delay={i * 0.06} className="grid grid-cols-1 gap-x-6 py-10 sm:grid-cols-[10rem_1fr] sm:items-center sm:py-12">
+                <span className="font-display text-6xl font-light leading-none text-bordeaux transition-transform duration-700 group-hover:translate-x-2 sm:text-center sm:text-7xl">{m.glyph}</span>
+                <div className="mt-4 sm:mt-0">
                   <h3 className="font-display text-2xl sm:text-3xl">{m.title}</h3>
                   <p className="body-copy mt-3 max-w-md">{m.text}</p>
                 </div>
