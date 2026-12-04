@@ -70,13 +70,28 @@ export function FooterSchool({ logoSrc }) {
   const front = useRef(null);
   const logoRef = useRef(null);
   const pointer = useRef(null);
+  const clicks = useRef([]);
   const track = (e) => {
     const r = wrap.current.getBoundingClientRect();
-    pointer.current = { ...pointer.current, x: e.clientX - r.left, y: e.clientY - r.top };
+    pointer.current = { ...pointer.current, x: e.clientX - r.left, y: e.clientY - r.top, keep: null };
   };
-  const scatter = (e) => {
+  // A click (or tap) drops "food": a ripple spreads and the school crowds in more eagerly.
+  const feed = (e) => {
     track(e);
-    pointer.current.click = performance.now();
+    pointer.current.fed = performance.now();
+    clicks.current.push({ x: pointer.current.x, y: pointer.current.y });
+  };
+  // Touch has no hover: keep the food where it was tapped for a few seconds.
+  const leave = (e) => {
+    if (e.pointerType === "mouse") {
+      pointer.current = null;
+      return;
+    }
+    const id = performance.now();
+    if (pointer.current) pointer.current.keep = id;
+    setTimeout(() => {
+      if (pointer.current?.keep === id) pointer.current = null;
+    }, 3500);
   };
 
   useEffect(() => {
@@ -87,6 +102,7 @@ export function FooterSchool({ logoSrc }) {
     logo.src = logoSrc;
     const school = makeSchool(7 + Math.floor(Math.random() * 3));
     const currents = [];
+    const ripples = [];
     let raf = 0;
     let running = false;
     let last = performance.now();
@@ -143,41 +159,23 @@ export function FooterSchool({ logoSrc }) {
           const y = cy + rr * tilt * 0.5 * z + lh * (f.lift + 0.12 * Math.sin(t * 0.45 + f.seed));
           const dx = -Math.sin(th);
           const dy = tilt * 0.5 * Math.cos(th);
-          // Drawn to the cursor like food: nearby fish gather in close and circle it tightly,
-          // each on its own quick, slightly wobbling loop; away from it, a damped spring returns
-          // them to the circle. A click scatters them for a moment before curiosity wins again.
+          // The cursor is food: every fish in the pond rushes to it, crowds in very close and keeps
+          // circling it, jostling on small, irregular loops. Without the cursor, a damped spring
+          // eases each fish back into its circle around the logo.
           const cur = pointer.current;
-          if (cur?.click && cur.click !== f.clicked) {
-            f.clicked = cur.click;
-            const ex = x + f.ox - cur.x;
-            const ey = y + f.oy - cur.y;
-            const d = Math.hypot(ex, ey) || 1;
-            if (d < fishW * 8) {
-              const spin = (Math.random() - 0.5) * 1.2;
-              const ux = ex / d;
-              const uy = ey / d;
-              const burst = 520 + Math.random() * 380;
-              f.vx += (ux * Math.cos(spin) - uy * Math.sin(spin)) * burst;
-              f.vy += (ux * Math.sin(spin) + uy * Math.cos(spin)) * burst * 0.8;
-              f.calm = t + 0.7 + Math.random() * 0.7;
-              f.pull = 0;
-            }
-          }
-          let w = 0;
           let tx = 0;
           let ty = 0;
-          if (cur && !(f.calm > t)) {
-            const d = Math.hypot(x + f.ox - cur.x, y + f.oy - cur.y);
-            const reach = fishW * 7;
-            w = d < reach ? (1 - d / reach) ** 0.35 : 0;
-            const a = t * (1.6 + f.beat * 0.6) * (f.seed > Math.PI ? 1 : -1) + f.seed;
-            const ring = fishW * (0.32 + f.rad * 0.3 + 0.1 * Math.sin(t * 1.7 + f.seed));
+          const w = cur ? 1 : 0;
+          if (cur) {
+            const excited = cur.fed && performance.now() - cur.fed < 1600 ? 1.6 : 1;
+            const a = t * (2.1 + f.beat * 0.8) * excited * (f.seed > Math.PI ? 1 : -1) + f.seed;
+            const ring = fishW * (0.12 + f.rad * 0.22 + 0.08 * Math.sin(t * 2.3 + f.seed) + 0.05 * Math.sin(t * 5.1 + f.seed * 3));
             tx = cur.x + Math.cos(a) * ring - x;
-            ty = cur.y + Math.sin(a) * ring * 0.7 - y;
+            ty = cur.y + Math.sin(a) * ring * 0.75 - y;
           }
-          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * 4);
+          f.pull = (f.pull ?? 0) + (w - (f.pull ?? 0)) * Math.min(1, dt * 3);
           const k = f.pull;
-          // Gentle personal space so curious fish never pile on top of one another.
+          // Only fish keep a sliver of space from each other (never from the cursor).
           let sx = 0;
           let sy = 0;
           if (k > 0.05) {
@@ -186,26 +184,37 @@ export function FooterSchool({ logoSrc }) {
               const ex = f.lx - o.lx;
               const ey = (f.ly - o.ly) * 1.6;
               const d = Math.hypot(ex, ey) || 1;
-              const room = fishW * 0.5;
+              const room = fishW * 0.32;
               if (d < room) {
-                sx += (ex / d) * (1 - d / room) * 700;
-                sy += (ey / d) * (1 - d / room) * 500;
+                sx += (ex / d) * (1 - d / room) * 260;
+                sy += (ey / d) * (1 - d / room) * 180;
               }
             });
           }
-          const fx = (1 - k) * -9 * f.ox + k * 16 * (tx - f.ox) - (5 + k * 2) * f.vx + sx * k;
-          const fy = (1 - k) * -9 * f.oy + k * 16 * (ty - f.oy) - (5 + k * 2) * f.vy + sy * k;
+          const fx = (1 - k) * -9 * f.ox + k * 22 * (tx - f.ox) - (5 + k * 3) * f.vx + sx * k;
+          const fy = (1 - k) * -9 * f.oy + k * 22 * (ty - f.oy) - (5 + k * 3) * f.vy + sy * k;
           f.vx += fx * dt;
           f.vy += fy * dt;
+          // Speed limit keeps every rush fluid (no jumps or teleporting).
+          const sp = Math.hypot(f.vx, f.vy);
+          const vmax = fishW * 11;
+          if (sp > vmax) {
+            f.vx *= vmax / sp;
+            f.vy *= vmax / sp;
+          }
           f.ox += f.vx * dt;
           f.oy += f.vy * dt;
-          // Heading follows the fish's real motion (orbit + curiosity).
+          // Heading follows the fish's real motion, smoothed so turns are graceful.
           const hx = dx * R * 0.2 + f.vx;
           const hy = dy * R * 0.2 + f.vy;
           const hn = Math.hypot(hx, hy) || 1;
+          const ease = Math.min(1, dt * 6);
+          f.hx = (f.hx ?? hx / hn) + (hx / hn - (f.hx ?? hx / hn)) * ease;
+          f.hy = (f.hy ?? hy / hn) + (hy / hn - (f.hy ?? hy / hn)) * ease;
+          const hm = Math.hypot(f.hx, f.hy) || 1;
           f.lx = x + f.ox;
           f.ly = y + f.oy;
-          return { f, x: x + f.ox, y: y + f.oy, z: z + k * (1 - z) * 0.9, dx: hx / hn, dy: hy / hn };
+          return { f, x: x + f.ox, y: y + f.oy, z: z + k * (1 - z) * 0.9, dx: f.hx / hm, dy: f.hy / hm };
         });
 
         // Occasionally a current forms in a fish's wake, then lives on its own.
@@ -230,6 +239,36 @@ export function FooterSchool({ logoSrc }) {
         }
         for (let i = currents.length - 1; i >= 0; i -= 1) if (t - currents[i].born > currents[i].life) currents.splice(i, 1);
         currents.forEach((c) => drawCurrent(c.front ? fctx : bctx, c, t));
+
+        // Feeding ripples: delicate rings of wavy water lines expanding from each click.
+        while (clicks.current.length) {
+          const c = clicks.current.shift();
+          ripples.push({ x: c.x, y: c.y, born: t, ph: Math.random() * TAU });
+        }
+        for (let i = ripples.length - 1; i >= 0; i -= 1) if (t - ripples[i].born > 2.4) ripples.splice(i, 1);
+        ripples.forEach((rp) => {
+          [0, 0.28, 0.6].forEach((delay, j) => {
+            const age = (t - rp.born - delay) / 1.7;
+            if (age <= 0 || age >= 1) return;
+            const e = 1 - (1 - age) ** 3;
+            const rad = fishW * (0.25 + 2.4 * e) * (1 - j * 0.12);
+            fctx.save();
+            fctx.globalAlpha = 0.55 * (1 - age) ** 1.4;
+            fctx.strokeStyle = INK;
+            fctx.lineWidth = 0.8;
+            fctx.beginPath();
+            for (let s = 0; s <= 64; s += 1) {
+              const an = (s / 64) * TAU;
+              const wob = 1 + 0.035 * Math.sin(an * 5 + rp.ph + t * 2.2) + 0.02 * Math.sin(an * 9 - t * 3);
+              const px = rp.x + Math.cos(an) * rad * wob;
+              const py = rp.y + Math.sin(an) * rad * 0.42 * wob;
+              if (s === 0) fctx.moveTo(px, py);
+              else fctx.lineTo(px, py);
+            }
+            fctx.stroke();
+            fctx.restore();
+          });
+        });
 
         placed
           .sort((a, b) => a.z - b.z)
@@ -283,7 +322,7 @@ export function FooterSchool({ logoSrc }) {
   }, [reduce, logoSrc]);
 
   return (
-    <div ref={wrap} onPointerMove={track} onPointerDown={scatter} onPointerLeave={() => { pointer.current = null; }} className="relative translate-y-6 py-16 sm:translate-y-12 sm:py-20" data-testid="footer-school">
+    <div ref={wrap} onPointerMove={track} onPointerDown={feed} onPointerLeave={leave} className="relative translate-y-6 py-16 sm:translate-y-12 sm:py-20" data-testid="footer-school">
       {!reduce && <canvas ref={back} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-testid="footer-school-back" />}
       <img ref={logoRef} src={logoSrc} alt="" aria-hidden="true" className="relative z-10 mx-auto w-full max-w-[1100px] opacity-[0.07]" loading="lazy" decoding="async" />
       {!reduce && <canvas ref={front} className="pointer-events-none absolute inset-0 z-20 h-full w-full" aria-hidden="true" data-testid="footer-school-front" />}
