@@ -31,12 +31,11 @@ export function Footer() {
     <footer className="relative bg-porcelain pt-24" data-testid="site-footer">
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
+        <div className="mb-20 flex justify-center">
+          <img src={mediaUrl(content.brand.symbol)} alt="The Ichthys symbol" className="w-44 sm:w-56" loading="lazy" decoding="async" data-testid="footer-symbol" />
+        </div>
         <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <img src={mediaUrl(content.brand.symbol)} alt="The Ichthys symbol" className="w-20" loading="lazy" decoding="async" />
-            <p className="mt-8 max-w-sm font-display text-2xl italic leading-snug text-ink">{content.brand.tagline}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 lg:col-span-8 lg:col-start-3">
             <Col title="The Creation">{[NAV_LEFT[0], { to: "/the-story-of-two-lines", label: "The Story of Two Lines" }, ...NAV_LEFT.slice(1)].map((n) => <Item key={n.to} {...n} />)}</Col>
             <Col title="The Maison">
               {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}

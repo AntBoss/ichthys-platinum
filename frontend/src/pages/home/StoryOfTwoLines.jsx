@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
-import { ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw } from "lucide-react";
 import { EASE, mediaUrl, paragraphs } from "@/lib/site";
 import { MaskLine, Reveal } from "@/components/Motion";
 import { PaveIllustration } from "@/pages/home/PaveIllustration";
@@ -16,8 +16,6 @@ const HIS_START = 3.4;
 const UNION = 6.8;
 const PAVE = 9.8;
 const END = 11.6;
-const JUMP = [DRAW, HIS_START + DRAW, 9.0, END];
-const SLOW = 2.4;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
 const stageOf = (v) => (v >= PAVE ? 4 : v >= UNION ? 3 : v >= HIS_START ? 2 : v > 0 ? 1 : 0);
@@ -54,36 +52,19 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
   const herLen = useTransform(t, (v) => ease(clamp(v / DRAW)));
   const hisLen = useTransform(t, (v) => ease(clamp((v - HIS_START) / DRAW)));
   const [stage, setStage] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [slow, setSlow] = useState(false);
   const pave = mediaUrl(s.paveImage);
-  const STAGES = [s.herLabel, s.hisLabel, s.unionLabel, s.paveLabel];
   const Heading = asPage ? "h1" : "h2";
 
   useMotionValueEvent(t, "change", (v) => setStage(stageOf(v)));
 
-  const start = (factor) => {
+  const start = () => {
     controls.current?.stop();
     if (t.get() >= END) t.set(0);
-    setPlaying(true);
-    controls.current = animate(t, END, { duration: (END - t.get()) * factor, ease: "linear", onComplete: () => setPlaying(false) });
-  };
-  const pause = () => {
-    controls.current?.stop();
-    setPlaying(false);
-  };
-  const toggleSlow = () => {
-    const next = !slow;
-    setSlow(next);
-    if (playing) start(next ? SLOW : 1);
-  };
-  const jump = (i) => {
-    pause();
-    t.set(JUMP[i]);
+    controls.current = animate(t, END, { duration: END - t.get(), ease: "linear" });
   };
   const replay = () => {
     t.set(0);
-    start(slow ? SLOW : 1);
+    start();
   };
 
   useEffect(() => {
@@ -93,7 +74,7 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
     }
     if (inView && !started.current) {
       started.current = true;
-      start(1);
+      start();
     }
     return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,32 +116,11 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
             <motion.p className="font-display text-xl italic text-ink sm:text-3xl" initial={false} animate={{ opacity: stage >= 3 ? 1 : 0 }} transition={{ duration: 1.4, ease: EASE }} data-testid="two-lines-signature">
               {stage >= 4 ? s.paveCaption : s.signature}
             </motion.p>
-            {stage >= 4 && <p className="mt-2 text-[0.62rem] uppercase tracking-[0.24em] text-stone" data-testid="pave-conceptual-label">{pave ? s.paveImageKind : s.paveConceptualNote}</p>}
           </div>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-5xl flex-col gap-6 border-t border-hairline pt-6 lg:flex-row lg:items-center lg:justify-between">
-          <ol className="flex flex-wrap gap-x-7 gap-y-3" aria-label="Moments of the sequence">
-            {STAGES.map((label, i) => (
-              <li key={label}>
-                <button type="button" onClick={() => jump(i)} aria-current={stage === i + 1 ? "step" : undefined} className={`${ctrl} ${stage >= i + 1 ? "text-bordeaux" : "text-stone"}`} data-testid={`two-lines-step-${i + 1}`}>
-                  {String(i + 1).padStart(2, "0")} · {label}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="flex flex-wrap items-center gap-6">
-            <button type="button" onClick={toggleSlow} aria-pressed={slow} className={`${ctrl} ${slow ? "text-bordeaux" : "text-ink"}`} data-testid="two-lines-slow">
-              <span className={`h-2 w-2 rotate-45 border border-current ${slow ? "bg-bordeaux" : ""}`} aria-hidden="true" /> Slow viewing
-            </button>
-            {playing ? (
-              <button type="button" onClick={pause} className={`${ctrl} text-ink`} data-testid="two-lines-pause"><Pause className="h-3.5 w-3.5" strokeWidth={1.2} /> Pause</button>
-            ) : stage >= 4 ? (
-              <button type="button" onClick={replay} className={`${ctrl} text-ink`} data-testid="two-lines-replay"><RotateCcw className="h-3.5 w-3.5" strokeWidth={1.2} /> Replay</button>
-            ) : (
-              <button type="button" onClick={() => start(slow ? SLOW : 1)} className={`${ctrl} text-ink`} data-testid="two-lines-play"><Play className="h-3.5 w-3.5" strokeWidth={1.2} /> Continue</button>
-            )}
-          </div>
+        <div className="mx-auto mt-10 flex max-w-5xl justify-center">
+          <button type="button" onClick={replay} className={`${ctrl} text-ink`} data-testid="two-lines-replay"><RotateCcw className="h-3.5 w-3.5" strokeWidth={1.2} /> Restart</button>
         </div>
 
         <div className="mx-auto mt-24 grid max-w-5xl gap-10 lg:grid-cols-12">

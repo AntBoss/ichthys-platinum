@@ -15,7 +15,6 @@ function Shot({ it, ratio, priority = false }) {
           style={{ objectPosition: it.focus || "50% 50%", transform: `scale(${zoom})`, transformOrigin: it.focus || "50% 50%" }}
         />
       </div>
-      {it.kind && <figcaption className="absolute bottom-3 left-3 bg-ivory/85 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.24em] text-stone">{it.kind}</figcaption>}
     </figure>
   );
 }

@@ -35,7 +35,6 @@ export function Origins({ s }) {
             <div className="mt-6 space-y-5">
               {paragraphs(s.traditionText).map((t, i) => <Reveal key={i} delay={i * 0.08}><p className="body-copy text-lg">{t}</p></Reveal>)}
             </div>
-            <p className="mt-6 text-xs tracking-[0.08em] text-stone" data-testid="tradition-note">{s.traditionNote}</p>
           </div>
         </div>
       </div>

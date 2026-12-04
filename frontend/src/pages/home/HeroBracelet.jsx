@@ -55,7 +55,7 @@ export function HeroBracelet({ c, product, tagline }) {
         transition={{ delay: 1.5, duration: 1.2, ease: EASE }}
         className="shell relative z-20 flex flex-col items-start gap-6 py-10 lg:absolute lg:inset-x-0 lg:bottom-12 lg:flex-row lg:items-end lg:justify-between lg:py-0"
       >
-        <span className="bg-ivory/85 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.26em] text-stone">{c.heroImageKind}</span>
+        <span aria-hidden="true" />
         <div className="flex flex-col items-start gap-5 lg:items-end">
           <p className="max-w-xs font-display text-xl italic text-ink lg:text-right">{tagline}</p>
           <Link to="/the-ichthys" className="link-line" data-testid="hero-discover-cta">
