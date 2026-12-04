@@ -25,64 +25,70 @@ function wave(w, amp, k, ph) {
   return d;
 }
 
-// A fresh, sparse set of currents for every page view: 3-5 lines, well spaced, alternating
-// between an upper and a lower band so the fish's own lane stays open.
-const MAX_VISIBLE = 2;
+// A fresh set of currents for every page view: 5-8 lines alternating between an upper and a
+// lower band, so the fish's own lane stays open. Each successive line is born a little closer
+// to the fish (smaller wake offset, nearer its lane) than the one before, then stays, gently
+// flowing, until the fish has left the header.
+const MIN_SPACING = 90;
 function makeCurrents() {
   const r = Math.random;
-  const count = 3 + Math.floor(r() * 3);
-  const span = 0.84 / count;
+  const count = 5 + Math.floor(r() * 4);
+  const span = 0.78 / count;
   let upper = r() < 0.5;
   return Array.from({ length: count }, (_, i) => {
-    upper = r() < 0.75 ? !upper : upper;
-    const w = 110 + r() * 120;
+    const t = count > 1 ? i / (count - 1) : 1;
+    upper = r() < 0.8 ? !upper : upper;
+    const w = 100 + r() * 110;
     const k = 0.7 + r() * 0.8;
     const ph = r() * Math.PI * 2;
-    const a = 2.5 + r() * 3.5;
+    const a = 3 + r() * 3.5;
+    const band = 12 * t + (r() - 0.5) * 5;
     return {
-      at: 0.08 + span * i + r() * span * 0.55,
+      at: 0.1 + span * i + r() * span * 0.5,
+      behind: 170 - 140 * t + (r() - 0.5) * 30,
       w,
-      top: `${upper ? 12 + r() * 14 : 74 + r() * 12}%`,
-      lag: r() * 0.3,
-      dur: 4.8 + r() * 2.2,
-      gap: 1.1 + r() * 1.6,
-      drift: 10 + r() * 22,
-      peak: 0.34 + r() * 0.2,
-      d: [wave(w, a * 0.35, k, ph), wave(w, a, k, ph + 0.9), wave(w, a * 0.7, k * 1.1, ph + 1.9), wave(w, a * 0.3, k, ph + 2.6)],
+      top: `${upper ? 14 + band : 86 - band}%`,
+      gap: 0.35 + r() * 0.5,
+      draw: 1.8 + r() * 0.8,
+      flow: 3.6 + r() * 2.4,
+      drift: 6 + r() * 10,
+      peak: 0.6 + r() * 0.15,
+      d: [wave(w, a * 0.45, k, ph), wave(w, a, k, ph + 0.9), wave(w, a * 0.7, k * 1.1, ph + 1.9)],
     };
   });
 }
 
-function Current({ c, show, rtl }) {
-  const at = rtl ? 1 - c.at : c.at;
+function Current({ c, spawnX, rtl, gone }) {
   const dir = rtl ? -1 : 1;
-  const t = { duration: c.dur, delay: c.lag, ease: "easeInOut", times: [0, 0.32, 0.68, 1] };
+  if (spawnX == null) return null;
   return (
     <motion.svg
       viewBox={`0 0 ${c.w.toFixed(0)} 30`}
       className="absolute h-[30px] overflow-visible"
-      style={{ left: `calc(${at * 100}% - ${c.w / 2}px)`, top: c.top, width: c.w, scaleX: dir, marginTop: -15 }}
-      initial={{ x: 0 }}
-      animate={show ? { x: [0, c.drift * dir] } : undefined}
-      transition={{ duration: c.dur + c.lag, ease: "easeOut" }}
+      style={{ left: spawnX - c.w / 2, top: c.top, width: c.w, scaleX: dir, marginTop: -15 }}
+      initial={{ x: 0, opacity: 0 }}
+      animate={gone ? { opacity: 0 } : { opacity: 1, x: [0, c.drift * dir, c.drift * 0.4 * dir] }}
+      transition={
+        gone
+          ? { duration: 0.9, ease: "easeOut" }
+          : { opacity: { duration: 1.2, ease: "easeOut" }, x: { duration: c.flow * 1.6, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" } }
+      }
+      data-testid="header-current"
     >
-      {show && (
-        <motion.path
-          fill="none"
-          stroke={INK}
-          strokeWidth="0.7"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-          initial={{ d: c.d[0], pathLength: 0, pathOffset: 0, opacity: 0 }}
-          animate={{
-            d: c.d,
-            pathLength: [0, 0.62, 0.5, 0.08],
-            pathOffset: [0, 0.06, 0.36, 0.92],
-            opacity: [0, c.peak, c.peak * 0.85, 0],
-          }}
-          transition={t}
-        />
-      )}
+      <motion.path
+        fill="none"
+        stroke={INK}
+        strokeWidth="0.9"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+        opacity={c.peak}
+        initial={{ d: c.d[0], pathLength: 0 }}
+        animate={{ d: c.d, pathLength: 1 }}
+        transition={{
+          pathLength: { duration: c.draw, ease: [0.22, 1, 0.36, 1] },
+          d: { duration: c.flow, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
+        }}
+      />
     </motion.svg>
   );
 }
@@ -149,24 +155,33 @@ function Swim({ vw, rtl }) {
   const x = useTransform(p, (v) => (rtl ? vw - v * (vw + fishW * 2) : -fishW + v * (vw + fishW * 2)));
   const opacity = useTransform(p, [0, 0.08, 0.9, 1], [0, 0.85, 0.85, 0]);
   const [currents] = useState(makeCurrents);
-  const [shown, setShown] = useState(() => currents.map(() => false));
-  const sched = useRef({ next: 0, ends: [] });
-  // Distance the fish's head has travelled into the header, whichever way it swims.
-  const reached = (c) => (rtl ? vw - x.get() : x.get() + fishW) >= c.at * vw;
+  const [spawns, setSpawns] = useState(() => currents.map(() => null));
+  const [gone, setGone] = useState(false);
+  const sched = useRef({ next: 0, last: null });
+  // Distance the fish's head has travelled into the header, whichever way it swims; a line waits
+  // until its wake position (behind the fish) is inside the header.
+  const reached = (c) => (rtl ? vw - x.get() : x.get() + fishW) >= Math.max(c.at * vw, c.behind + fishW + 20);
 
-  // Lines appear in order, only once the fish reaches them, never more than MAX_VISIBLE at once,
-  // and each waits an irregular pause after the previous one so earlier lines can dissolve.
+  // Lines appear in order as the fish progresses, each born in its wake a little closer to it
+  // than the last, with irregular pauses and a minimum spacing between them. They stay until
+  // the fish has completely left the header, then all fade away together.
   useMotionValueEvent(p, "change", () => {
-    const i = shown.indexOf(false);
+    const centre = x.get() + fishW / 2;
+    if (!gone && (rtl ? x.get() + fishW <= 0 : x.get() >= vw)) {
+      setGone(true);
+      return;
+    }
+    if (gone) return;
+    const i = spawns.indexOf(null);
     if (i < 0 || !reached(currents[i])) return;
     const now = performance.now() / 1000;
     const s = sched.current;
-    s.ends = s.ends.filter((e) => e > now);
-    if (now < s.next || s.ends.length >= MAX_VISIBLE) return;
     const c = currents[i];
-    s.ends.push(now + c.lag + c.dur);
+    const at = centre - (rtl ? -1 : 1) * c.behind;
+    if (now < s.next || (s.last != null && Math.abs(at - s.last) < MIN_SPACING)) return;
     s.next = now + c.gap;
-    setShown((prev) => prev.map((v, k) => v || k === i));
+    s.last = at;
+    setSpawns((prev) => prev.map((v, k) => (k === i ? at : v)));
   });
 
   useEffect(() => {
@@ -176,7 +191,7 @@ function Swim({ vw, rtl }) {
 
   return (
     <>
-      {currents.map((c, i) => <Current key={i} c={c} show={shown[i]} rtl={rtl} />)}
+      {currents.map((c, i) => <Current key={i} c={c} spawnX={spawns[i]} rtl={rtl} gone={gone} />)}
       <motion.div
         className="absolute inset-y-0 left-0 flex items-center"
         style={{ x, opacity, width: fishW, scaleX: rtl ? -1 : 1 }}
