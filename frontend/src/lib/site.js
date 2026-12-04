@@ -7,6 +7,7 @@ export const ASSETS = {
   logo: "https://customer-assets-eiarnc6j.emergentagent.net/job_e426bfc4-378c-4ddf-b03f-f4ed5508cbf6/artifacts/f1bfd361e5e91f73_ZAIR%20Elegant%20Serif%20Logo.webp",
   symbol: "https://customer-assets-eiarnc6j.emergentagent.net/job_e426bfc4-378c-4ddf-b03f-f4ed5508cbf6/artifacts/701c2b031cfe82d2_Bold%20Black%20Ichthys%20Fish%20Symbol.png",
   render: "https://customer-assets-eiarnc6j.emergentagent.net/job_e426bfc4-378c-4ddf-b03f-f4ed5508cbf6/artifacts/c82d4a0eb18eb8be_Chloe%20Icthys%20Diagonal%20Rendering.jpg",
+  bracelet: "https://customer-assets-eiarnc6j.emergentagent.net/job_ichthys-platinum--39qb730y/artifacts/ef3cecaab208a52a_image.png",
 };
 
 export const AVAILABILITY = ["Private Enquiry", "Private Collection", "Available", "Reserved", "Acquired", "Not for Sale"];

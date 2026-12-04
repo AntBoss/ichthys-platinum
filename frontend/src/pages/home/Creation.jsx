@@ -1,0 +1,67 @@
+import { mediaUrl } from "@/lib/site";
+import { ClipReveal, MaskLine, Reveal } from "@/components/Motion";
+
+function Shot({ it, ratio, priority = false }) {
+  const zoom = Number(it.zoom) || 1;
+  return (
+    <figure className={`group relative w-full overflow-hidden ${it.contain ? "bg-porcelain" : "bg-[#F4EBEB]"} ${ratio}`}>
+      <div className="absolute inset-0 transition-transform duration-[2200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
+        <img
+          src={mediaUrl(it.src)}
+          alt={it.alt}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className={`h-full w-full ${it.contain ? "object-contain mix-blend-multiply" : "object-cover"}`}
+          style={{ objectPosition: it.focus || "50% 50%", transform: `scale(${zoom})`, transformOrigin: it.focus || "50% 50%" }}
+        />
+      </div>
+      {it.kind && <figcaption className="absolute bottom-3 left-3 bg-ivory/85 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.24em] text-stone">{it.kind}</figcaption>}
+    </figure>
+  );
+}
+
+function Full({ it, i }) {
+  return (
+    <div className="py-6 lg:py-10" data-testid={`creation-item-${i}`}>
+      <ClipReveal><Shot it={it} ratio="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" /></ClipReveal>
+      {it.title && (
+        <div className="shell mt-5 flex items-baseline justify-between gap-6">
+          <p className="font-display text-xl italic text-ink">{it.title}</p>
+          <span className="text-[0.62rem] uppercase tracking-[0.26em] text-stone">{String(i + 1).padStart(2, "0")}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Split({ it, i, reverse }) {
+  return (
+    <div className="shell grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-24" data-testid={`creation-item-${i}`}>
+      <ClipReveal className={`lg:col-span-6 ${reverse ? "lg:order-2 lg:col-start-7" : ""}`}>
+        <Shot it={it} ratio="aspect-[4/5] lg:aspect-square" />
+      </ClipReveal>
+      <div className={`lg:col-span-4 ${reverse ? "lg:order-1 lg:col-start-2" : "lg:col-start-8"}`}>
+        <p className="text-[0.62rem] uppercase tracking-[0.3em] text-stone">{String(i + 1).padStart(2, "0")}</p>
+        <h3 className="mt-5 font-display text-4xl font-light leading-tight sm:text-5xl"><MaskLine inView>{it.title}</MaskLine></h3>
+        {it.text && <Reveal delay={0.15}><p className="body-copy mt-6 max-w-sm">{it.text}</p></Reveal>}
+      </div>
+    </div>
+  );
+}
+
+export function Creation({ c }) {
+  const items = Array.isArray(c.creation) ? c.creation.filter((it) => it?.src) : [];
+  return (
+    <section id="the-creation" className="pb-16 pt-28 lg:pb-24 lg:pt-40" aria-labelledby="creation-title" data-testid="home-creation">
+      <div className="shell mb-14 grid gap-6 lg:mb-20 lg:grid-cols-12">
+        <Reveal className="lg:col-span-3"><p className="eyebrow">{c.creationEyebrow}</p></Reveal>
+        <h2 id="creation-title" className="font-display text-[clamp(1.8rem,3.4vw,3rem)] font-light leading-snug lg:col-span-8">
+          <MaskLine inView>{c.creationIntro}</MaskLine>
+        </h2>
+      </div>
+      {items.map((it, i) =>
+        it.layout === "full" ? <Full key={i} it={it} i={i} /> : <Split key={i} it={it} i={i} reverse={it.layout === "split-reverse"} />,
+      )}
+    </section>
+  );
+}

@@ -1,6 +1,7 @@
 import { ASSETS } from "@/lib/site";
 
 const R = ASSETS.render;
+const B = ASSETS.bracelet;
 
 export const DEFAULT_CONTENT = {
   brand: {
@@ -39,10 +40,21 @@ export const DEFAULT_CONTENT = {
     paveConceptualNote: "Conceptual illustration · not the actual setting",
   },
   home: {
-    heroImage: R,
-    heroImageAlt: "CAD rendering of The Ichthys bracelet: marquise-cut diamonds held in platinum prongs",
-    heroImageKind: "CAD rendering",
-    introEyebrow: "For One Person",
+    heroImage: B,
+    heroImageAlt: "Rendering of The Ichthys bracelet: three marquise-cut diamonds in platinum settings on a platinum cable chain",
+    heroImageKind: "Rendering",
+    heroTitle: "The Ichthys",
+    creationEyebrow: "The Creation",
+    creationIntro: "Platinum, marquise-cut diamonds and natural pavé, composed as a single piece.",
+    creation: [
+      { layout: "full", src: B, alt: "The Ichthys bracelet on its platinum cable chain, rendering", kind: "Rendering", title: "The Ichthys", text: "", focus: "72% 28%", zoom: "1.2" },
+      { layout: "split", src: B, alt: "Close view of the principal marquise-cut diamond held in platinum claws, rendering", kind: "Rendering · detail", title: "The Principal Marquise", text: "D colour, Flawless to VVS2, held in slender platinum claws.", focus: "64% 32%", zoom: "1.55" },
+      { layout: "split-reverse", src: B, alt: "Detail of natural diamond pavé set in platinum beneath the marquise, rendering", kind: "Rendering · detail", title: "Natural Pavé", text: "Natural diamonds, set closely in platinum to bring depth and delicacy.", focus: "62% 56%", zoom: "1.8" },
+      { layout: "full", src: R, alt: "The Ichthys seen from a second angle, CAD rendering", kind: "CAD rendering", title: "A second perspective", text: "", focus: "50% 50%", zoom: "1", contain: true },
+      { layout: "split", src: B, alt: "Platinum settings and cable chain of The Ichthys, rendering", kind: "Rendering · detail", title: "Platinum Settings & Cable Chain", text: "Sculpted platinum terminals meet a fine platinum cable chain.", focus: "30% 72%", zoom: "1.6" },
+    ],
+    materialsImage: B,
+    introEyebrow: "The Story Behind the Creation",
     introTitle: "Conceived for one,",
     introTitleItalic: "and for no one else.",
     introText:
@@ -77,6 +89,7 @@ export const DEFAULT_CONTENT = {
       { label: "Edition", value: "Pièce Unique" },
     ],
     gallery: [
+      { label: "The bracelet on its cable chain", src: B, alt: "Rendering of The Ichthys: three marquise-cut diamonds in platinum settings on a platinum cable chain", kind: "Rendering" },
       { label: "Principal setting", src: R, alt: "CAD rendering of The Ichthys showing three marquise-cut diamonds in platinum prongs", kind: "CAD rendering" },
       { label: "Full bracelet, front view", src: "", alt: "The Ichthys bracelet, front view", kind: "Photograph" },
       { label: "Rear view", src: "", alt: "The Ichthys bracelet, rear view", kind: "Photograph" },

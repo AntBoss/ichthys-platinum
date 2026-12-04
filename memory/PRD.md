@@ -17,6 +17,11 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 - The owner managing content, media, availability and enquiries.
 - Search engines and AI assistants extracting accurate facts.
 
+## Implemented (2026-12-04, iteration 4: bracelet-first homepage)
+- New studio rendering (owner upload, public asset) as full-bleed hero with masked typography (Maison Zair / The Ichthys / Pièce Unique), slow scale-in, scroll + pointer parallax.
+- Homepage order: Hero → The Creation (5 editable full-width/split shots, crops of the two owner renderings, labelled) → Materials & Details → The Story Behind the Creation (typographic) → ἸΧΘΥΣ origins → The Story of Two Lines → marquee → The Making Of → The Presentation → In brief → Closing.
+- New rendering added as first product gallery image; hero image preloaded.
+
 ## Implemented (2026-12-04, iteration 3)
 - Pavé stage: conceptual SVG illustration of 32 stones placed along the exact emblem centrelines on a platinum version of the original strokes, labelled "Conceptual illustration · not the actual setting"; replaced automatically by Admin → Story → Pavé Image upload.
 - Dedicated page /the-story-of-two-lines (Article + Breadcrumb JSON-LD, own share image story-og.jpg, Web Share / copy-link button, in sitemap and footer; product page links to it).
