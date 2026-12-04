@@ -52,7 +52,7 @@ export const DEFAULT_CONTENT = {
     creationEyebrow: "The Creation",
     creationIntro: "Platinum, marquise-cut diamonds and natural pavé, composed as a single piece.",
     creation: [
-      { layout: "half", src: WR, alt: "The Ichthys bracelet worn on a woman's wrist, conceptual rendering", kind: "Conceptual rendering", title: "On the wrist", text: "", focus: "50% 45%", zoom: "1" },
+      { layout: "half", src: WR, alt: "The Ichthys bracelet worn on a woman's wrist, conceptual rendering", kind: "Conceptual rendering", title: "On the wrist", text: "", focus: "50% 30%", zoom: "1" },
       { layout: "half", src: BX, alt: "The Ichthys bracelet resting on the ivory suede cushion of its open presentation box, conceptual rendering", kind: "Conceptual rendering", title: "At rest, in its box", text: "", focus: "50% 40%", zoom: "1" },
       { layout: "split", src: B, alt: "Close view of the principal marquise-cut diamond held in platinum claws, rendering", kind: "Rendering · detail", title: "The Principal Marquise", text: "D colour, Flawless to VVS2, held in slender platinum claws.", focus: "64% 32%", zoom: "1.55" },
       { layout: "split-reverse", src: PV, alt: "The reverse of The Ichthys: natural diamond pavé tracing the outline of the Ichthys in platinum, resting on ivory suede, conceptual rendering", kind: "Conceptual rendering", title: "The Pavé Ichthys", text: "Thirty-two natural diamonds trace the outline of the Ichthys in platinum.", focus: "55% 50%", zoom: "1" },
