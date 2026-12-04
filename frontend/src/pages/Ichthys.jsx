@@ -155,6 +155,25 @@ export default function Ichthys() {
         </div>
       </section>
 
+      <section className="bg-porcelain" data-testid="product-meaning">
+        <div className="shell grid items-center gap-12 py-24 lg:grid-cols-12 lg:py-32">
+          <Reveal className="lg:col-span-5">
+            <img src="/emblem/ichthys-burgundy.png" alt="The Maison Zair Ichthys emblem, drawn by two hands" className="w-full max-w-md" loading="lazy" decoding="async" />
+          </Reveal>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="eyebrow mb-6">The Meaning</p>
+            <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-light leading-tight">
+              <MaskLine inView>Two lines. Two hands.</MaskLine>
+              <MaskLine inView delay={0.1} className="italic text-bordeaux">One faith. One creation.</MaskLine>
+            </h2>
+            <Reveal delay={0.2}><p className="body-copy mt-8 max-w-lg text-lg">Its emblem continues an early Christian tradition, in which one person drew a curved line and another completed the fish. The upper arc was drawn by her, the lower by its creator.</p></Reveal>
+            <Reveal delay={0.3} className="mt-10">
+              <Link to="/#the-story-of-two-lines" className="link-line" data-testid="product-story-link">The Story of Two Lines <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <Gallery items={p.gallery} onOpen={openAt} />
       <Specs specs={p.specs} />
       <section className="shell grid gap-6 py-16 lg:grid-cols-12" aria-labelledby="brief-title">

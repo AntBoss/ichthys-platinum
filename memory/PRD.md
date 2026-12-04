@@ -17,6 +17,12 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 - The owner managing content, media, availability and enquiries.
 - Search engines and AI assistants extracting accurate facts.
 
+## Implemented (2026-12-04, iteration 2: personal & Christian storytelling)
+- Emblem split pixel-exactly into "Her line" (upper arc) and "His line" (lower arc) → /public/emblem/*.png (union == original; no redrawing).
+- Home: new ἸΧΘΥΣ origins section (acrostic, Roman-era persecution context, "line in the sand" presented as tradition with disclaimer) and "The Story of Two Lines" animated sequence (her line → his line → union + signature → pavé stage; uploadable pavé macro image, replay, reduced-motion static).
+- Copy reworked across Home intro, materials, closing (signature "Two lines. Two hands. One faith. One creation."), marquee, product description/summary/FAQ (+3 questions), Making Of chapters I/II/VII, Presentation, Maison, SEO, llms.txt, noscript. The girl remains unnamed.
+- Product page "The Meaning" block linking to /#the-story-of-two-lines. GFS Didot added for Greek glyphs.
+
 ## Implemented (2026-12-04)
 - Editorial site: kinetic hero (masked line reveal, marquise-clipped CAD render, pointer 3D tilt + scroll parallax, drawn burgundy outline), slow marquee, intro, materials, craft preview, packaging preview with inscription, closing.
 - The Ichthys page: hero + key facts, availability badge, enquiry CTA, gallery (10 slots + 360 placeholder) with lightbox, specs accordion with "Pending verification" markers, FAQ (8 Q&As), in-brief summary.

@@ -1,18 +1,21 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useContent } from "@/lib/content";
-import { abs, mediaUrl } from "@/lib/site";
+import { abs, mediaUrl, paragraphs } from "@/lib/site";
 import { Seo } from "@/components/Seo";
 import { Reveal, MaskLine, Hairline, ClipReveal, PageFade } from "@/components/Motion";
 import { Frame } from "@/components/Media";
 import { Marquee } from "@/components/Marquee";
 import { Hero } from "@/pages/home/Hero";
+import { Origins } from "@/pages/home/Origins";
+import { TwoLines } from "@/pages/home/TwoLines";
 
 const MATERIALS = [
   { n: "I", glyph: "Pt", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
   { n: "II", glyph: "D", title: "D Colour Marquise Diamonds", text: "Approximately 2.1 carats total of HPHT laboratory-grown marquise-cut diamonds, FL to VVS2." },
   { n: "III", glyph: "32", title: "Natural Pavé Diamonds", text: "Thirty-two natural diamonds of approximately 1.1–1.3 mm trace the Ichthys symbol." },
-  { n: "IV", glyph: "1/1", title: "Pièce Unique", text: "A single creation, conceived to exist as a piece entirely its own." },
+  { n: "IV", glyph: "1/1", title: "Pièce Unique", text: "A single creation, conceived for one person and existing as a piece entirely its own." },
 ];
 
 function Intro({ c }) {
@@ -24,10 +27,12 @@ function Intro({ c }) {
       <div className="flex flex-col justify-center lg:col-span-5 lg:col-start-8">
         <Reveal><p className="eyebrow mb-8">{c.introEyebrow}</p></Reveal>
         <h2 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] font-light leading-[1.02]">
-          <MaskLine inView>An ancient symbol,</MaskLine>
-          <MaskLine inView delay={0.12} className="italic text-bordeaux">reimagined.</MaskLine>
+          <MaskLine inView>{c.introTitle}</MaskLine>
+          <MaskLine inView delay={0.12} className="italic text-bordeaux">{c.introTitleItalic}</MaskLine>
         </h2>
-        <Reveal delay={0.2}><p className="lede mt-10 text-ink/85">{c.introText}</p></Reveal>
+        {paragraphs(c.introText).map((t, i) => (
+          <Reveal key={i} delay={0.2 + i * 0.08}><p className={i === 0 ? "lede mt-10 text-ink" : "body-copy mt-6 text-lg"}>{t}</p></Reveal>
+        ))}
         <Reveal delay={0.3} className="mt-12">
           <Link to="/the-ichthys" className="link-line" data-testid="intro-discover-link">The Ichthys <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
         </Reveal>
@@ -118,14 +123,16 @@ function Packaging({ c, inscription }) {
   );
 }
 
-function Closing({ c, symbol }) {
+function Closing({ c, symbol, signature }) {
+  const parts = (signature || "").split(/(?<=\.)\s+/);
   return (
     <section className="shell flex flex-col items-center py-32 text-center lg:py-48" data-testid="home-closing">
       <Reveal><img src={mediaUrl(symbol)} alt="The Ichthys symbol" className="w-28 sm:w-36" loading="lazy" decoding="async" /></Reveal>
       <h2 className="mt-14 font-display text-[clamp(2.2rem,5.5vw,5rem)] font-light leading-[1.05]">
-        <MaskLine inView>One creation.</MaskLine>
-        <MaskLine inView delay={0.12} className="italic">Singular in its expression.</MaskLine>
+        <MaskLine inView>{parts.slice(0, 2).join(" ")}</MaskLine>
+        <MaskLine inView delay={0.12} className="italic text-bordeaux">{parts.slice(2).join(" ")}</MaskLine>
       </h2>
+      <Reveal delay={0.25}><p className="mt-10 font-display text-xl italic text-stone sm:text-2xl">{c.closing}</p></Reveal>
       <Reveal delay={0.3} className="mt-14">
         <Link to="/contact" className="btn-maison" data-testid="closing-enquire-btn">Private Enquiry</Link>
       </Reveal>
@@ -135,7 +142,13 @@ function Closing({ c, symbol }) {
 
 export default function Home() {
   const { content } = useContent();
-  const { home, brand, product, presentation } = content;
+  const { home, brand, product, presentation, story } = content;
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return undefined;
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }), 400);
+    return () => clearTimeout(t);
+  }, [hash]);
   const org = { "@context": "https://schema.org", "@type": "WebPage", name: content.seo.home.title, url: abs("/"), about: { "@type": "Organization", name: "Maison Zair" }, description: brand.summary };
   return (
     <PageFade>
@@ -143,6 +156,8 @@ export default function Home() {
       <Hero c={{ ...home, tagline: brand.tagline }} product={product} />
       <Marquee />
       <Intro c={home} />
+      <Origins s={story} />
+      <TwoLines s={story} />
       <Materials image={home.introImage} />
       <Craft c={home} />
       <Packaging c={home} inscription={presentation.showInscription ? presentation.inscription : ""} />
@@ -152,7 +167,7 @@ export default function Home() {
           <p className="body-copy lg:col-span-8" data-testid="home-summary">{brand.summary}</p>
         </div>
       </section>
-      <Closing c={home} symbol={brand.symbol} />
+      <Closing c={home} symbol={brand.symbol} signature={story.signature} />
     </PageFade>
   );
 }

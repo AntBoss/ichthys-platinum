@@ -48,7 +48,7 @@
   }
   ::selection { background: var(--bordeaux); color: var(--ivory); }
   :focus-visible { outline: 1px solid var(--bordeaux); outline-offset: 4px; }
-  h1, h2, h3, h4 { font-family: "Cormorant Garamond", Didot, Georgia, serif; font-weight: 400; }
+  h1, h2, h3, h4 { font-family: "Cormorant Garamond", "GFS Didot", Didot, Georgia, serif; font-weight: 400; }
 }
 
 @layer components {

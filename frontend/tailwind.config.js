@@ -10,7 +10,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Didot', 'Georgia', 'serif'],
+        display: ['"Cormorant Garamond"', '"GFS Didot"', 'Didot', 'Georgia', 'serif'],
         sans: ['Jost', 'system-ui', 'sans-serif'],
       },
       borderRadius: {

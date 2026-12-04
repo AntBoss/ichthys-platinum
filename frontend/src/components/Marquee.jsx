@@ -1,6 +1,6 @@
 import { ASSETS } from "@/lib/site";
 
-const WORDS = ["Maison Zair", "The Ichthys", "Pièce Unique", "Platinum", "Marquise", "Natural Pavé", "Rendered in Light"];
+const WORDS = ["Maison Zair", "ἸΧΘΥΣ", "Two Lines", "Two Hands", "One Faith", "One Creation", "Pièce Unique"];
 
 export function Marquee() {
   const row = (hidden) => (
@@ -14,7 +14,7 @@ export function Marquee() {
     </div>
   );
   return (
-    <section aria-label="Maison Zair — The Ichthys, Pièce Unique" className="marquee overflow-hidden border-y border-hairline py-8 sm:py-10" data-testid="editorial-marquee">
+    <section aria-label="Two lines. Two hands. One faith. One creation." className="marquee overflow-hidden border-y border-hairline py-8 sm:py-10" data-testid="editorial-marquee">
       <div className="marquee-track">
         {row(false)}
         {row(true)}
