@@ -74,7 +74,7 @@ export function Header() {
           scrolled || open ? "bg-ivory/90 backdrop-blur-md border-b border-b-hairline/70" : "bg-transparent border-b border-b-transparent"
         }`}
       >
-        <HeaderFish key={pathname} />
+        <HeaderFish key={pathname} path={pathname} />
         <div className="shell relative grid h-[72px] grid-cols-[1fr_auto_1fr] items-center lg:h-[84px]">
           <nav aria-label="Primary left" className="hidden items-center gap-9 lg:flex">
             {NAV_LEFT.map((it) => (
