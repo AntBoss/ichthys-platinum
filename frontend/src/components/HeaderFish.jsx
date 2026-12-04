@@ -8,12 +8,6 @@ const SWIM_EASE = [0.45, 0.05, 0.8, 0.55];
 
 /* ---------- Water currents: independent lines that emerge, flow and dissolve ---------- */
 
-// Deterministic pseudo-random so every visit is choreographed, never chaotic.
-const rand = (seed) => () => {
-  seed = (seed * 16807) % 2147483647;
-  return (seed - 1) / 2147483646;
-};
-
 // A gentle wave as a smooth cubic path (Catmull-Rom → Bézier). Same command structure
 // for every variant, so the curve can morph fluidly between keyframes.
 function wave(w, amp, k, ph) {
@@ -31,26 +25,33 @@ function wave(w, amp, k, ph) {
   return d;
 }
 
-const CURRENTS = (() => {
-  const r = rand(7);
-  const spots = [0.06, 0.15, 0.22, 0.31, 0.4, 0.47, 0.56, 0.64, 0.72, 0.8, 0.88, 0.95];
-  return spots.map((at) => {
-    const w = 110 + r() * 140;
+// A fresh, sparse set of currents for every page view: 3-5 lines, well spaced, alternating
+// between an upper and a lower band so the fish's own lane stays open.
+const MAX_VISIBLE = 2;
+function makeCurrents() {
+  const r = Math.random;
+  const count = 3 + Math.floor(r() * 3);
+  const span = 0.84 / count;
+  let upper = r() < 0.5;
+  return Array.from({ length: count }, (_, i) => {
+    upper = r() < 0.75 ? !upper : upper;
+    const w = 110 + r() * 120;
     const k = 0.7 + r() * 0.8;
     const ph = r() * Math.PI * 2;
     const a = 2.5 + r() * 3.5;
     return {
-      at,
+      at: 0.08 + span * i + r() * span * 0.55,
       w,
-      top: `${10 + r() * 66}%`,
-      lag: 0.15 + r() * 0.9,
-      dur: 4.8 + r() * 2.6,
+      top: `${upper ? 12 + r() * 14 : 74 + r() * 12}%`,
+      lag: r() * 0.3,
+      dur: 4.8 + r() * 2.2,
+      gap: 1.1 + r() * 1.6,
       drift: 10 + r() * 22,
-      peak: 0.38 + r() * 0.24,
+      peak: 0.34 + r() * 0.2,
       d: [wave(w, a * 0.35, k, ph), wave(w, a, k, ph + 0.9), wave(w, a * 0.7, k * 1.1, ph + 1.9), wave(w, a * 0.3, k, ph + 2.6)],
     };
   });
-})();
+}
 
 function Current({ c, show, rtl }) {
   const at = rtl ? 1 - c.at : c.at;
@@ -147,12 +148,25 @@ function Swim({ vw, rtl }) {
   const p = useMotionValue(0);
   const x = useTransform(p, (v) => (rtl ? vw - v * (vw + fishW * 2) : -fishW + v * (vw + fishW * 2)));
   const opacity = useTransform(p, [0, 0.08, 0.9, 1], [0, 0.85, 0.85, 0]);
-  const [shown, setShown] = useState(() => CURRENTS.map(() => false));
+  const [currents] = useState(makeCurrents);
+  const [shown, setShown] = useState(() => currents.map(() => false));
+  const sched = useRef({ next: 0, ends: [] });
   // Distance the fish's head has travelled into the header, whichever way it swims.
   const reached = (c) => (rtl ? vw - x.get() : x.get() + fishW) >= c.at * vw;
 
+  // Lines appear in order, only once the fish reaches them, never more than MAX_VISIBLE at once,
+  // and each waits an irregular pause after the previous one so earlier lines can dissolve.
   useMotionValueEvent(p, "change", () => {
-    if (CURRENTS.some((c, i) => !shown[i] && reached(c))) setShown(CURRENTS.map(reached));
+    const i = shown.indexOf(false);
+    if (i < 0 || !reached(currents[i])) return;
+    const now = performance.now() / 1000;
+    const s = sched.current;
+    s.ends = s.ends.filter((e) => e > now);
+    if (now < s.next || s.ends.length >= MAX_VISIBLE) return;
+    const c = currents[i];
+    s.ends.push(now + c.lag + c.dur);
+    s.next = now + c.gap;
+    setShown((prev) => prev.map((v, k) => v || k === i));
   });
 
   useEffect(() => {
@@ -162,7 +176,7 @@ function Swim({ vw, rtl }) {
 
   return (
     <>
-      {CURRENTS.map((c, i) => <Current key={i} c={c} show={shown[i]} rtl={rtl} />)}
+      {currents.map((c, i) => <Current key={i} c={c} show={shown[i]} rtl={rtl} />)}
       <motion.div
         className="absolute inset-y-0 left-0 flex items-center"
         style={{ x, opacity, width: fishW, scaleX: rtl ? -1 : 1 }}
