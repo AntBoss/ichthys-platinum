@@ -25,34 +25,38 @@ function wave(w, amp, k, ph) {
   return d;
 }
 
-// A fresh set of currents for every page view: 5-8 lines alternating between an upper and a
-// lower band, so the fish's own lane stays open. Each successive line is born a little closer
-// to the fish (smaller wake offset, nearer its lane) than the one before, then stays, gently
-// flowing, until the fish has left the header.
-const MIN_SPACING = 90;
+// A fresh set of currents for every page view: 7-10 lines spread over four bands (two framing
+// the header's edges, two hugging the typography), keeping the fish's own lane open. Each line
+// is born just behind the fish (progressively closer), flows on its own, then dissolves while
+// newer lines form; once the fish has left the header, any remaining lines vanish quickly.
+const MIN_SPACING = 60;
+const BANDS = [[14, 24], [30, 38], [62, 70], [76, 86]];
 function makeCurrents(vw) {
   const r = Math.random;
   // Narrow headers (phones) get proportionally shorter lines, wake offsets and spacing.
   const s = Math.min(1, vw / 1200);
   const ws = Math.max(0.55, s);
-  const count = 5 + Math.floor(r() * 4);
-  const span = 0.78 / count;
-  let upper = r() < 0.5;
+  const count = 9 + Math.floor(r() * 4);
+  let prev = -1;
   return Array.from({ length: count }, (_, i) => {
     const t = count > 1 ? i / (count - 1) : 1;
-    upper = r() < 0.8 ? !upper : upper;
-    const w = (100 + r() * 110) * ws;
+    // Favour the two bands around the typography; never repeat the previous band.
+    let b;
+    do b = r() < 0.6 ? 1 + Math.floor(r() * 2) : (r() < 0.5 ? 0 : 3);
+    while (b === prev);
+    prev = b;
+    const [lo, hi] = BANDS[b];
+    const w = (90 + r() * 100) * ws;
     const k = 0.7 + r() * 0.8;
     const ph = r() * Math.PI * 2;
     const a = 3 + r() * 3.5;
-    const band = 12 * t + (r() - 0.5) * 5;
     return {
-      at: 0.1 + span * i + r() * span * 0.5,
-      behind: (170 - 140 * t + (r() - 0.5) * 30) * s,
+      behind: Math.max(6, (60 - 45 * t + (r() - 0.5) * 16) * s),
       w,
-      top: `${upper ? 14 + band : 86 - band}%`,
-      gap: 0.35 + r() * 0.5,
-      draw: 1.8 + r() * 0.8,
+      top: `${lo + r() * (hi - lo)}%`,
+      gap: (130 + r() * 70) * s,
+      life: 2.8 + r() * 1.2,
+      draw: 1.6 + r() * 0.7,
       flow: 3.6 + r() * 2.4,
       drift: 6 + r() * 10,
       peak: 0.6 + r() * 0.15,
@@ -61,7 +65,7 @@ function makeCurrents(vw) {
   });
 }
 
-function Current({ c, spawnX, rtl, gone }) {
+function Current({ c, spawnX, rtl, gone, exitDelay }) {
   const dir = rtl ? -1 : 1;
   if (spawnX == null) return null;
   return (
@@ -70,11 +74,11 @@ function Current({ c, spawnX, rtl, gone }) {
       className="absolute h-[30px] overflow-visible"
       style={{ left: spawnX - c.w / 2, top: c.top, width: c.w, scaleX: dir, marginTop: -15 }}
       initial={{ x: 0, opacity: 0 }}
-      animate={gone ? { opacity: 0 } : { opacity: 1, x: [0, c.drift * dir, c.drift * 0.4 * dir] }}
+      animate={gone ? { opacity: 0 } : { opacity: [0, 1, 1, 0], x: [0, c.drift * dir, c.drift * 0.4 * dir] }}
       transition={
         gone
-          ? { duration: 0.9, ease: "easeOut" }
-          : { opacity: { duration: 1.2, ease: "easeOut" }, x: { duration: c.flow * 1.6, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" } }
+          ? { duration: 0.45, delay: exitDelay, ease: "easeOut" }
+          : { opacity: { duration: c.life, times: [0, 0.25, 0.65, 1], ease: "easeInOut" }, x: { duration: c.flow * 1.6, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" } }
       }
       data-testid="header-current"
     >
@@ -161,17 +165,23 @@ function Swim({ vw, rtl }) {
   const spacing = MIN_SPACING * Math.min(1, vw / 1200);
   const [spawns, setSpawns] = useState(() => currents.map(() => null));
   const [gone, setGone] = useState(false);
-  const sched = useRef({ next: 0, last: null });
+  const sched = useRef({ next: 0, last: null, born: [] });
+  const [exitDelays, setExitDelays] = useState([]);
   // Distance the fish's head has travelled into the header, whichever way it swims; a line waits
   // until its wake position (behind the fish) is inside the header.
-  const reached = (c) => (rtl ? vw - x.get() : x.get() + fishW) >= Math.max(c.at * vw, c.behind + fishW * 0.6 + 10);
+  const reached = (c) => (rtl ? vw - x.get() : x.get() + fishW) >= Math.max(vw * 0.06, c.behind + fishW * 0.6 + 10);
 
   // Lines appear in order as the fish progresses, each born in its wake a little closer to it
-  // than the last, with irregular pauses and a minimum spacing between them. They stay until
-  // the fish has completely left the header, then all fade away together.
+  // than the last, with irregular pauses and a minimum spacing between them. Each dissolves after
+  // its own lifetime; any still visible fade quickly once the fish has completely left the header.
   useMotionValueEvent(p, "change", () => {
     const centre = x.get() + fishW / 2;
     if (!gone && (rtl ? x.get() + fishW <= 0 : x.get() >= vw)) {
+      // Lines still alive dissolve one after another, in the order they appeared.
+      const now = performance.now() / 1000;
+      const born = sched.current.born;
+      let rank = 0;
+      setExitDelays(currents.map((c, k) => (born[k] != null && now - born[k] < c.life ? 0.16 * rank++ : 0)));
       setGone(true);
       return;
     }
@@ -182,9 +192,11 @@ function Swim({ vw, rtl }) {
     const s = sched.current;
     const c = currents[i];
     const at = centre - (rtl ? -1 : 1) * c.behind;
-    if (now < s.next || (s.last != null && Math.abs(at - s.last) < spacing)) return;
-    s.next = now + c.gap;
+    if (s.last != null && Math.abs(at - s.last) < Math.max(spacing, currents[i - 1]?.gap ?? 0)) return;
+    if (now < s.next) return;
+    s.next = now + 0.3;
     s.last = at;
+    s.born[i] = now;
     setSpawns((prev) => prev.map((v, k) => (k === i ? at : v)));
   });
 
@@ -195,7 +207,7 @@ function Swim({ vw, rtl }) {
 
   return (
     <>
-      {currents.map((c, i) => <Current key={i} c={c} spawnX={spawns[i]} rtl={rtl} gone={gone} />)}
+      {currents.map((c, i) => <Current key={i} c={c} spawnX={spawns[i]} rtl={rtl} gone={gone} exitDelay={exitDelays[i] || 0} />)}
       <motion.div
         className="absolute inset-y-0 left-0 flex items-center"
         style={{ x, opacity, width: fishW, scaleX: rtl ? -1 : 1 }}
