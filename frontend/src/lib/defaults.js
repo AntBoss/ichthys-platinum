@@ -74,7 +74,8 @@ export const DEFAULT_CONTENT = {
     packagingTitle: "The Presentation",
     packagingText:
       "The inscription is a quiet homage to Sex and the City. The idea for The Ichthys was first conceived while watching the series with her, side by side, one episode at a time.\n\n“I couldn’t help but wonder…” is the most repeated and most iconic phrase of the show. Carrie Bradshaw types it at her laptop as each new column begins, and by one widely shared fan count she says it, or a close variation of it, more than forty times across the six seasons.\n\nShe reaches for it most when her heart is already a step ahead of her: when she is beginning to feel something for someone, or quietly imagining a life beside them. Inside the box, the words keep that same meaning. They are the moment before a feeling is spoken aloud, the moment of wondering what a life together might look like.",
-    packagingImage: "",
+    packagingImage: "https://customer-assets-eiarnc6j.emergentagent.net/job_ichthys-platinum--39qb730y/artifacts/ede0d4575c0f0fc3_Gemini_Generated_Image_pggpz8pggpz8pggp.webp",
+    packagingImageClosed: "https://customer-assets-eiarnc6j.emergentagent.net/job_ichthys-platinum--39qb730y/artifacts/67b10f96f35102d9_Gemini_Generated_Image_6ohkgm6ohkgm6ohk.webp",
     closing: "One creation. Singular in its expression.",
   },
   product: {

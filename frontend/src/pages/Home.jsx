@@ -102,9 +102,14 @@ function Packaging({ c, inscription }) {
     <section className="relative isolate overflow-x-clip bg-porcelain py-28 lg:py-40" data-testid="home-packaging">
       <Ornament name="coral-left" from="bottom" opacity={0.55} className="bottom-0 left-0 hidden w-[10%] max-w-[170px] lg:block" />
       <div className="shell grid items-center gap-14 lg:grid-cols-12">
-        <ClipReveal className="lg:col-span-5 lg:col-start-2">
-          <Frame src={c.packagingImage} alt="The Maison Zair presentation box" label="The presentation box, softly lit, lid open" ratio="aspect-[4/5]" />
-        </ClipReveal>
+        <div className="grid gap-4 sm:grid-cols-5 sm:gap-5 lg:col-span-6 lg:col-start-1">
+          <ClipReveal className="sm:col-span-3">
+            <Frame src={c.packagingImage} alt="The Maison Zair presentation box open, the bracelet resting on its burgundy velvet cushion beneath the inscription I couldn't help but wonder" label="The presentation box, lid open" ratio="aspect-[4/5]" />
+          </ClipReveal>
+          <ClipReveal className="ml-auto w-2/3 sm:col-span-2 sm:ml-0 sm:mt-28 sm:w-auto lg:mt-40">
+            <Frame src={c.packagingImageClosed} alt="The Maison Zair presentation box closed, burgundy velvet with the Ichthys symbol on its lid" label="The presentation box, closed" ratio="aspect-[4/5]" />
+          </ClipReveal>
+        </div>
         <div className="lg:col-span-5 lg:col-start-8">
           <Reveal><p className="eyebrow mb-8">{c.packagingTitle}</p></Reveal>
           {inscription && (
