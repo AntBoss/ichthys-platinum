@@ -17,6 +17,10 @@ React (CRA/craco) + Tailwind + framer-motion + Lenis + react-helmet-async; FastA
 - The owner managing content, media, availability and enquiries.
 - Search engines and AI assistants extracting accurate facts.
 
+## Implemented (2026-12-04, iteration 6)
+- Generated wrist and in-box conceptual renderings (from owner renderings as reference, labelled "Conceptual rendering"); added to product gallery.
+- The Creation reduced to exactly 5 renderings: slate (full width) → wrist + box (side-by-side half-width pair, staggered) → principal marquise (half-width split) → pavé Ichthys (half-width split). New "half" layout value in Admin → Home → Creation.
+
 ## Implemented (2026-12-04, iteration 5)
 - Added two owner-supplied images (AI-generated per filenames, labelled "Conceptual rendering"): slate view (Creation full-bleed #2, product gallery #2) and suede pavé-Ichthys view (Creation split "The Pavé Ichthys", product gallery pavé slot, final stage of The Story of Two Lines).
 

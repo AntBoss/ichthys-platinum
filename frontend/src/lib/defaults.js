@@ -4,6 +4,8 @@ const R = ASSETS.render;
 const B = ASSETS.bracelet;
 const PV = ASSETS.pave;
 const SL = ASSETS.slate;
+const WR = ASSETS.wrist;
+const BX = ASSETS.box;
 
 export const DEFAULT_CONTENT = {
   brand: {
@@ -50,12 +52,11 @@ export const DEFAULT_CONTENT = {
     creationEyebrow: "The Creation",
     creationIntro: "Platinum, marquise-cut diamonds and natural pavé, composed as a single piece.",
     creation: [
-      { layout: "full", src: B, alt: "The Ichthys bracelet on its platinum cable chain, rendering", kind: "Rendering", title: "The Ichthys", text: "", focus: "72% 28%", zoom: "1.2" },
       { layout: "full", src: SL, alt: "The principal marquise composition of The Ichthys in platinum, shown on dark slate, conceptual rendering", kind: "Conceptual rendering", title: "In shadow and light", text: "", focus: "50% 50%", zoom: "1", dark: true },
+      { layout: "half", src: WR, alt: "The Ichthys bracelet worn on a woman's wrist, conceptual rendering", kind: "Conceptual rendering", title: "On the wrist", text: "", focus: "50% 45%", zoom: "1" },
+      { layout: "half", src: BX, alt: "The Ichthys bracelet resting on the ivory suede cushion of its open presentation box, conceptual rendering", kind: "Conceptual rendering", title: "At rest, in its box", text: "", focus: "50% 40%", zoom: "1" },
       { layout: "split", src: B, alt: "Close view of the principal marquise-cut diamond held in platinum claws, rendering", kind: "Rendering · detail", title: "The Principal Marquise", text: "D colour, Flawless to VVS2, held in slender platinum claws.", focus: "64% 32%", zoom: "1.55" },
       { layout: "split-reverse", src: PV, alt: "The reverse of The Ichthys: natural diamond pavé tracing the outline of the Ichthys in platinum, resting on ivory suede, conceptual rendering", kind: "Conceptual rendering", title: "The Pavé Ichthys", text: "Thirty-two natural diamonds trace the outline of the Ichthys in platinum.", focus: "55% 50%", zoom: "1" },
-      { layout: "full", src: R, alt: "The Ichthys seen from a second angle, CAD rendering", kind: "CAD rendering", title: "A second perspective", text: "", focus: "50% 50%", zoom: "1", contain: true },
-      { layout: "split", src: B, alt: "Platinum settings and cable chain of The Ichthys, rendering", kind: "Rendering · detail", title: "Platinum Settings & Cable Chain", text: "Sculpted platinum terminals meet a fine platinum cable chain.", focus: "30% 72%", zoom: "1.6" },
     ],
     materialsImage: B,
     introEyebrow: "The Story Behind the Creation",
@@ -103,8 +104,8 @@ export const DEFAULT_CONTENT = {
       { label: "Platinum craftsmanship", src: "", alt: "Detail of the platinum craftsmanship", kind: "Photograph" },
       { label: "Pavé Ichthys symbol", src: PV, alt: "The 32 natural pavé diamonds tracing the Ichthys in platinum", kind: "Conceptual rendering" },
       { label: "Cable chain & attachment", src: "", alt: "Platinum cable chain and attachment detail", kind: "Photograph" },
-      { label: "On the wrist", src: "", alt: "The Ichthys bracelet worn on a wrist", kind: "Photograph" },
-      { label: "In its presentation box", src: "", alt: "The Ichthys bracelet resting in its presentation box", kind: "Photograph" },
+      { label: "On the wrist", src: WR, alt: "The Ichthys bracelet worn on a wrist", kind: "Conceptual rendering" },
+      { label: "In its presentation box", src: BX, alt: "The Ichthys bracelet resting in its presentation box", kind: "Conceptual rendering" },
     ],
     spinFrames: "",
     specs: [

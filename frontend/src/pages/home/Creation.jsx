@@ -49,6 +49,34 @@ function Split({ it, i, reverse }) {
   );
 }
 
+function Pair({ items, start }) {
+  return (
+    <div className="shell grid gap-10 py-10 sm:grid-cols-2 sm:gap-5 lg:gap-8 lg:py-16" data-testid={`creation-pair-${start}`}>
+      {items.map((it, k) => (
+        <div key={k} className={k === 1 ? "sm:mt-24 lg:mt-40" : ""} data-testid={`creation-item-${start + k}`}>
+          <ClipReveal><Shot it={it} ratio="aspect-[4/5]" /></ClipReveal>
+          <div className="mt-5 flex items-baseline justify-between gap-6">
+            <p className="font-display text-xl italic text-ink">{it.title}</p>
+            <span className="text-[0.62rem] uppercase tracking-[0.26em] text-stone">{String(start + k + 1).padStart(2, "0")}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function rows(items) {
+  const out = [];
+  for (let i = 0; i < items.length; i += 1) {
+    if (items[i].layout === "half") {
+      const pair = items[i + 1]?.layout === "half" ? [items[i], items[i + 1]] : [items[i]];
+      out.push({ type: "pair", items: pair, start: i });
+      i += pair.length - 1;
+    } else out.push({ type: items[i].layout, it: items[i], start: i });
+  }
+  return out;
+}
+
 export function Creation({ c }) {
   const items = Array.isArray(c.creation) ? c.creation.filter((it) => it?.src) : [];
   return (
@@ -59,8 +87,8 @@ export function Creation({ c }) {
           <MaskLine inView>{c.creationIntro}</MaskLine>
         </h2>
       </div>
-      {items.map((it, i) =>
-        it.layout === "full" ? <Full key={i} it={it} i={i} /> : <Split key={i} it={it} i={i} reverse={it.layout === "split-reverse"} />,
+      {rows(items).map((r) =>
+        r.type === "pair" ? <Pair key={r.start} items={r.items} start={r.start} /> : r.type === "full" ? <Full key={r.start} it={r.it} i={r.start} /> : <Split key={r.start} it={r.it} i={r.start} reverse={r.type === "split-reverse"} />,
       )}
     </section>
   );
