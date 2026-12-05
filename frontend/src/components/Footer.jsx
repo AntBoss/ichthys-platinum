@@ -5,7 +5,6 @@ import { Hairline } from "@/components/Motion";
 import { FooterSchool } from "@/components/FooterSchool";
 
 const legal = [
-  { to: "/privacy-policy", label: "Privacy Policy" },
   { to: "/terms-of-service", label: "Terms of Service" },
   { to: "/cookie-policy", label: "Cookie Policy", onClick: () => window.dispatchEvent(new Event("mz:cookie-preferences")) },
 ];

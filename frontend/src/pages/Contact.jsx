@@ -69,7 +69,7 @@ function EnquiryForm({ version }) {
       </div>
       <label htmlFor="consent" className="flex items-start gap-4 text-sm leading-relaxed sm:col-span-2">
         <input id="consent" type="checkbox" className="mt-1 h-4 w-4 accent-[#651C32]" checked={form.consent} onChange={set("consent")} data-testid="enquiry-consent" />
-        <span>I have read the <Link to="/privacy-policy" className="underline underline-offset-4 hover:text-bordeaux">Privacy Policy</Link> and agree that Maison Zair may use these details to respond to my enquiry.</span>
+        <span>I have read the <Link to="/terms-of-service#privacy" className="underline underline-offset-4 hover:text-bordeaux">Privacy Policy</Link> and agree that Maison Zair may use these details to respond to my enquiry.</span>
       </label>
       <div className="flex flex-col gap-4 sm:col-span-2">
         <p aria-live="polite" className="text-sm text-bordeaux" data-testid="enquiry-error">{state.error}</p>

@@ -44,7 +44,7 @@ export default function App() {
             {["/the-ichthys", "/the-making-of", "/the-presentation"].map((p) => <Route key={p} path={p} element={<Navigate to="/" replace />} />)}
             <Route path="/the-maison" element={<Maison />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy-policy" element={<Legal doc="privacy" />} />
+            <Route path="/privacy-policy" element={<Navigate to="/terms-of-service#privacy" replace />} />
             <Route path="/terms-of-service" element={<Legal doc="terms" />} />
             <Route path="/cookie-policy" element={<Legal doc="cookies" />} />
             <Route path="*" element={<NotFound />} />
