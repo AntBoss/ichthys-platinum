@@ -12,6 +12,7 @@ import { Creation } from "@/pages/home/Creation";
 import { Origins } from "@/pages/home/Origins";
 import { StoryOfTwoLines } from "@/pages/home/StoryOfTwoLines";
 import { BoxOpening } from "@/pages/home/BoxOpening";
+import { PersonalSignature } from "@/pages/home/PersonalSignature";
 
 const MATERIALS = [
   { n: "I", glyph: "PT", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
@@ -158,6 +159,7 @@ export default function Home() {
       <Origins s={story} />
       <StoryOfTwoLines s={story} />
       <Marquee />
+      <PersonalSignature />
       <Craft c={home} />
       <Packaging c={home} inscription={presentation.showInscription ? presentation.inscription : ""} />
       <Closing symbol={brand.symbol} signature={story.signature} />
