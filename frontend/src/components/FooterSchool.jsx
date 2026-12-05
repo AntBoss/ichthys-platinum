@@ -23,7 +23,7 @@ export function drawFish(ctx, img, w, phase) {
 }
 
 /* A delicate current: a short wave that draws itself in, flows, then dissolves. */
-function drawCurrent(ctx, c, t) {
+export function drawCurrent(ctx, c, t) {
   const age = (t - c.born) / c.life;
   if (age <= 0 || age >= 1) return;
   const env = age < 0.3 ? age / 0.3 : age > 0.65 ? (1 - age) / 0.35 : 1;
@@ -33,7 +33,7 @@ function drawCurrent(ctx, c, t) {
   ctx.rotate(c.angle);
   ctx.globalAlpha = c.alpha * env;
   ctx.strokeStyle = INK;
-  ctx.lineWidth = 0.8;
+  ctx.lineWidth = c.lw ?? 0.8;
   ctx.lineCap = "round";
   ctx.beginPath();
   for (let i = 0; i <= 24; i += 1) {

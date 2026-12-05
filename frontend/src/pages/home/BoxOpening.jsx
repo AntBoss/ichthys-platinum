@@ -19,27 +19,35 @@ export const TapHint = ({ label, testId = "box-opening-hint" }) => (
   </motion.span>
 );
 
-// Once the box is fully open, a small school appears around the pendant, swims up out of the box,
-// then curves down the page to join the school circling ZAIR. Only once per page load.
+// Once the box is fully open, 3–5 fish scatter up and out from the pendant, explore for a moment,
+// then curve down the page to join the school circling ZAIR. Only once per page load.
 const rnd = (a, b) => a + Math.random() * (b - a);
 let released = false;
 const makeMigrants = (r) => {
-  const left = r.left + window.scrollX;
-  const top = r.top + window.scrollY;
-  return Array.from({ length: 4 + Math.floor(Math.random() * 4) }, () => {
+  const sx = window.scrollX;
+  const sy = window.scrollY;
+  const W = window.innerWidth;
+  const n = 3 + Math.floor(Math.random() * 3);
+  // At most one or two fish venture off screen; the rest explore within view.
+  const away = Math.random() < 0.7 ? 1 + Math.floor(Math.random() * Math.min(2, n - 2)) : 0;
+  return Array.from({ length: n }, (_, i) => {
     const ox = rnd(-0.11, 0.11);
-    const side = (Math.sign(ox) || 1) * (Math.random() < 0.85 ? 1 : -1);
+    const side = (Math.sign(ox) || 1) * (Math.random() < 0.8 ? 1 : -1);
+    const x = sx + r.left + r.width * (0.5 + ox);
+    const y = sy + r.top + r.height * (0.57 + rnd(-0.07, 0.05));
+    const off = i < away;
+    const wx = off ? sx + (side > 0 ? W + 160 : -160) : Math.max(sx + 50, Math.min(sx + W - 50, x + side * r.width * rnd(0.3, 1.1)));
+    const wy = Math.max(sy + 110, y - r.height * rnd(off ? 0.2 : 0.3, off ? 0.5 : 0.8));
     return {
-      x: left + r.width * (0.5 + ox),
-      y: top + r.height * (0.57 + rnd(-0.07, 0.05)),
-      heading: -Math.PI / 2 + side * rnd(0.3, 0.85),
-      exit: { x: left + r.width * (0.5 + side * rnd(0.55, 1)), y: top - rnd(40, 180) },
-      boxTop: top,
+      x, y, side,
+      heading: Math.atan2(wy - y, wx - x) + rnd(-0.25, 0.25),
+      explore: { x: wx, y: wy },
+      boxMid: sy + r.top + r.height / 2,
       w: r.width * rnd(0.09, 0.14),
-      age: 0, reveal: rnd(0, 0.5), go: rnd(1.1, 2), speed: 0,
-      cruise: rnd(0.85, 1.2), turn: rnd(1.9, 2.8), beat: rnd(0.85, 1.2),
-      seed: rnd(0, 6.28), phase: rnd(0, 6.28),
-      stage: "exit", blend: 0, joined: false, alpha: 0,
+      age: 0, reveal: rnd(0, 0.35), roam: rnd(1.4, 2.6), speed: rnd(110, 210),
+      pace: rnd(240, 520), cruise: rnd(0.85, 1.2), turn: rnd(1.6, 2.4), beat: rnd(0.85, 1.2),
+      seed: rnd(0, 6.28), phase: rnd(0, 6.28), trailAt: rnd(0.1, 0.4),
+      stage: "explore", blend: 0, joined: false, alpha: 0,
     };
   });
 };
