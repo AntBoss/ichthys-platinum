@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { EASE, mediaUrl, paragraphs } from "@/lib/site";
 import { MaskLine, Reveal } from "@/components/Motion";
@@ -15,7 +15,7 @@ const DRAW = 2.8;
 const HIS_START = 3.4;
 const UNION = 6.8;
 const PAVE = 9.8;
-const END = 11.6;
+const END = 13.4;
 // Diamond positions on the pendant photograph (% of image box) and sparkle size in px.
 const SPARKS = [[6, 58, 13], [20, 51, 15], [34, 88, 14], [40, 69, 16], [53, 49, 14], [62, 18, 13], [66, 41, 14], [67, 32, 26], [84, 23, 14]];
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -54,6 +54,17 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
   const t = useMotionValue(0);
   const herLen = useTransform(t, (v) => ease(clamp(v / DRAW)));
   const hisLen = useTransform(t, (v) => ease(clamp((v - HIS_START) / DRAW)));
+  // Emblem → pendant: a slow overlapping dissolve. The emblem softens and recedes while the pendant settles in from a gentle blur.
+  const emblemFade = useTransform(t, (v) => ease(clamp((v - PAVE) / 2.2)));
+  const paveIn = useTransform(t, (v) => ease(clamp((v - PAVE - 0.7) / 2.6)));
+  const emblemOpacity = useTransform(emblemFade, (v) => 1 - v);
+  const emblemScale = useTransform(emblemFade, (v) => 1 - 0.06 * v);
+  const emblemBlur = useTransform(emblemFade, (v) => `blur(${(v * 6).toFixed(2)}px)`);
+  const paveOpacity = paveIn;
+  const paveScale = useTransform(paveIn, (v) => 1.05 - 0.05 * v);
+  const paveBlur = useTransform(paveIn, (v) => `blur(${((1 - v) * 8).toFixed(2)}px)`);
+  const signatureOpacity = useTransform(t, [UNION, UNION + 1.4, PAVE, PAVE + 1.1], [0, 1, 1, 0]);
+  const captionOpacity = useTransform(t, [PAVE + 1.3, PAVE + 2.8], [0, 1]);
   const [stage, setStage] = useState(0);
   const pave = mediaUrl(s.paveImage);
   const Heading = asPage ? "h1" : "h2";
@@ -102,33 +113,32 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
           <Label show={stage >= 2 && stage < 3} className="bottom-20 left-[30%] sm:bottom-6 sm:left-[36%]" testid="label-his-line">{s.hisLabel}</Label>
 
           <div className="relative" style={{ aspectRatio: `${W} / ${H}` }}>
-            <motion.svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" role="img" aria-label="The Maison Zair Ichthys emblem: the upper arc drawn by her, the lower arc drawn by its creator" initial={false} animate={{ opacity: stage >= 4 ? 0 : 1 }} transition={{ duration: 1.8, ease: EASE }}>
+            <motion.svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" role="img" aria-label="The Maison Zair Ichthys emblem: the upper arc drawn by her, the lower arc drawn by its creator" initial={false} style={{ opacity: emblemOpacity, scale: emblemScale, filter: emblemBlur }}>
               <Arc id={`her-${uid}`} d={HER} src="/emblem/her-line.png?v=7" length={herLen} />
               <Arc id={`his-${uid}`} d={HIS} src="/emblem/his-line.png?v=7" length={hisLen} />
             </motion.svg>
-            <AnimatePresence>
-              {stage >= 4 && (
-                <motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 2, ease: EASE }} data-testid="two-lines-pave">
-                  {pave ? (
-                    <div className="relative mx-auto h-full" style={{ aspectRatio: "1280 / 1186" }}>
-                      <img src={pave} alt="The Ichthys in platinum: the marquise body framed by natural pavé diamonds, with its two-leaf tail" className="h-full w-full object-contain" />
+            <motion.div className="pointer-events-none absolute inset-0" style={{ opacity: paveOpacity, scale: paveScale, filter: paveBlur }} data-testid="two-lines-pave">
+              {pave ? (
+                <div className="relative mx-auto h-full" style={{ aspectRatio: "1280 / 1186" }}>
+                  <img src={pave} alt="The Ichthys in platinum: the marquise body framed by natural pavé diamonds, with its two-leaf tail" className="h-full w-full object-contain" />
+                  {stage >= 4 && (
+                    <>
                       <span className="pave-glint" style={{ WebkitMaskImage: `url("${pave}")`, maskImage: `url("${pave}")` }} aria-hidden="true" data-testid="two-lines-pave-glint"><i /></span>
                       {SPARKS.map(([x, y, sz]) => (
                         <svg key={`${x}-${y}`} viewBox="-10 -10 20 20" className="pave-spark" style={{ left: `${x}%`, top: `${y}%`, width: sz, height: sz, animationDelay: `${(1.6 + 9 * (0.06 + 0.52 * (x / 100))).toFixed(2)}s` }} aria-hidden="true">
                           <path d="M0,-10 L1.4,-1.4 L10,0 L1.4,1.4 L0,10 L-1.4,1.4 L-10,0 L-1.4,-1.4 Z" fill="#fff" />
                         </svg>
                       ))}
-                    </div>
-                  ) : <PaveIllustration width={W} height={H} />}
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    </>
+                  )}
+                </div>
+              ) : <PaveIllustration width={W} height={H} />}
+            </motion.div>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 text-center" aria-live="polite">
-            <motion.p className="font-display text-xl italic text-ink sm:text-3xl" initial={false} animate={{ opacity: stage >= 3 ? 1 : 0 }} transition={{ duration: 1.4, ease: EASE }} data-testid="two-lines-signature">
-              {stage >= 4 ? s.paveCaption : s.signature}
-            </motion.p>
+          <div className="absolute inset-x-0 bottom-0 grid text-center" aria-live="polite">
+            <motion.p className="col-start-1 row-start-1 font-display text-xl italic text-ink sm:text-3xl" style={{ opacity: signatureOpacity }} aria-hidden={stage >= 4} data-testid="two-lines-signature">{s.signature}</motion.p>
+            <motion.p className="col-start-1 row-start-1 font-display text-xl italic text-ink sm:text-3xl" style={{ opacity: captionOpacity }} aria-hidden={stage < 4} data-testid="two-lines-pave-caption">{s.paveCaption}</motion.p>
           </div>
         </div>
 

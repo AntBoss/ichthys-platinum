@@ -29,6 +29,7 @@ export function BoxOpening({ open, closed }) {
   const closedBlur = useTransform(p, (v) => `blur(${(v * 3).toFixed(2)}px)`);
   const bar = useTransform(p, [0, 1], ["0%", "100%"]);
   const [tapClosed, setTapClosed] = useState(false);
+  const [verb] = useState(() => (typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches ? "Click" : "Tap"));
   const openUrl = mediaUrl(open);
   const closedUrl = mediaUrl(closed);
 
@@ -52,7 +53,7 @@ export function BoxOpening({ open, closed }) {
       <button type="button" onClick={toggle} aria-label={tapClosed ? "Open the presentation box" : "Close the presentation box"} className="relative block aspect-[4/5] w-full overflow-hidden bg-porcelain focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bordeaux cursor-pointer" data-testid="box-opening-toggle">
         <motion.img src={closedUrl} alt={CLOSED_ALT} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ scale: closedScale, filter: closedBlur }} data-testid="box-opening-closed" />
         <motion.img src={openUrl} alt={OPEN_ALT} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: openOpacity, scale: openScale }} data-testid="box-opening-open" />
-        <TapHint key={tapClosed ? "open" : "close"} label={tapClosed ? "Tap to open" : "Tap to close"} />
+        <TapHint key={tapClosed ? "open" : "close"} label={`${verb} to ${tapClosed ? "open" : "close"}`} />
       </button>
       <div className="mt-5 flex items-center gap-4 text-[0.66rem] uppercase tracking-[0.26em] text-stone" aria-hidden="true">
         <span>Closed</span>
