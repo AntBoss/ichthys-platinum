@@ -3,8 +3,16 @@ import { getMigrants, inFlight, subscribe } from "@/lib/escapedFish";
 import { useReducedMotion } from "framer-motion";
 
 const INK = "#8A6E55";
-const FISH_SRC = "/ornaments/fish-solo.webp";
+export const FISH_SRC = "/ornaments/fish-solo.webp";
 const TAU = Math.PI * 2;
+
+/* How the school draws a fish heading (dx, dy) at depth z: tilt, edge-on turn, size and opacity. */
+export function schoolPose(dx, dy, z) {
+  const depth = 0.78 + 0.26 * z;
+  const turn = Math.sign(dx || 1) * Math.max(0.14, Math.abs(dx));
+  const rot = Math.max(-0.35, Math.min(0.35, Math.atan2(dy, Math.abs(dx) + 0.35))) * Math.sign(dx || 1);
+  return { rot, sx: turn * depth, sy: depth, alpha: 0.42 + 0.4 * (z + 1) / 2 };
+}
 
 /* The original engraving, bent by a travelling body wave (head steady, tail sweeping). */
 export function drawFish(ctx, img, w, phase) {
@@ -156,15 +164,10 @@ export function FooterSchool({ logoSrc }) {
         const fishW = Math.max(40, Math.min(100, lw * 0.085));
         adopt();
         // Each newcomer is welcomed: the school briefly quickens and gathers into a tighter swirl.
-        school.forEach((f) => {
-          if (f.mig && f.mig.blend > 0 && !f.greeted) {
-            f.greeted = true;
-            swirlEnd = t + 2.2;
-          }
-        });
         swirl += ((t < swirlEnd ? 1 : 0) - swirl) * Math.min(1, dt * 1.4);
         // Rhythmic, gently surging orbit.
-        orbit += dt * 0.2 * (1 + 0.18 * Math.sin(t * 0.55)) * (1 + 2.4 * swirl);
+        const spin = 0.2 * (1 + 0.18 * Math.sin(t * 0.55)) * (1 + 2.4 * swirl);
+        orbit += dt * spin;
         const wr = wrap.current.getBoundingClientRect();
         const docX = wr.left + window.scrollX;
         const docY = wr.top + window.scrollY;
@@ -187,6 +190,24 @@ export function FooterSchool({ logoSrc }) {
           const y = cy + rr * tilt * 0.5 * z + lh * (f.lift * (1 - 0.45 * swirl) + 0.12 * Math.sin(t * 0.45 + f.seed));
           const dx = -Math.sin(th);
           const dy = tilt * 0.5 * Math.cos(th);
+          const m = f.mig;
+          // A released fish swimming in from the page is taken over exactly where it is, with its
+          // own speed and heading; the school's usual spring then draws it into the circle.
+          if (m && m.handoff && !m.joined) {
+            const h = m.handoff;
+            f.ox = h.x - docX - x;
+            f.oy = h.y - docY - y;
+            f.vx = h.vx - dx * rr * spin;
+            f.vy = h.vy - dy * rr * spin;
+            const hn = Math.hypot(h.vx, h.vy) || 1;
+            f.hx = h.vx / hn;
+            f.hy = h.vy / hn;
+            f.phase = h.phase;
+            f.front = 1;
+            m.joined = true;
+            swirlEnd = t + 2.4;
+          }
+          f.front = Math.max(0, (f.front ?? 0) - dt / 3);
           // The cursor is food: every fish in the pond rushes to it, crowds in very close and keeps
           // circling it, jostling on small, irregular loops. Without the cursor, a damped spring
           // eases each fish back into its circle around the logo.
@@ -262,14 +283,15 @@ export function FooterSchool({ logoSrc }) {
           const hm = Math.hypot(f.hx, f.hy) || 1;
           f.lx = x + f.ox;
           f.ly = y + f.oy;
+          if (m && !m.joined) m.slot = { x: docX + f.lx, y: docY + f.ly, w: fishW * f.size, calm: R * spin * 1.1, at: performance.now() };
           // Startled fish stay in full view (in front of the letters) so the escape reads clearly.
-          const lift = startled ? 1 : k;
-          return { f, x: x + f.ox, y: y + f.oy, z: z + lift * (1 - z) * 0.9, dx: f.hx / hm, dy: f.hy / hm };
+          const lift = Math.max(startled ? 1 : k, f.front);
+          return { f, x: x + f.ox, y: y + f.oy, z: z + lift * (1 - z) * (0.9 + 0.1 * f.front), dx: f.hx / hm, dy: f.hy / hm };
         });
 
         // Occasionally a current forms in a fish's wake, then lives on its own.
         if (t > nextCurrent && currents.length < 5) {
-          const seen = placed.filter((q) => !q.f.mig || q.f.mig.blend > 0);
+          const seen = placed.filter((q) => !q.f.mig || q.f.mig.joined);
           const p = seen[Math.floor(Math.random() * seen.length)];
           currents.push({
             x: p.x - Math.sign(p.dx || 1) * fishW * (0.9 + Math.random() * 0.6),
@@ -335,22 +357,14 @@ export function FooterSchool({ logoSrc }) {
           .forEach(({ f, x, y, z, dx, dy }) => {
             const ctx = z > 0 ? fctx : bctx;
             f.phase += dt * TAU * f.beat * (0.9 + 0.2 * Math.sin(t * 0.55));
+            if (f.mig && !f.mig.joined) return;
             // Depth: nearer fish are larger and clearer; at the sides they turn edge-on.
-            const depth = 0.78 + 0.26 * z;
-            const turn = Math.sign(dx || 1) * Math.max(0.14, Math.abs(dx));
-            const rot = Math.max(-0.35, Math.min(0.35, Math.atan2(dy, Math.abs(dx) + 0.35))) * Math.sign(dx || 1);
-            const m = f.mig;
-            // A migrating fish's place in the circle is shared so it can swim exactly into it.
-            if (m && !m.joined) {
-              m.slot = { x: docX + x, y: docY + y, ang: Math.atan2(turn * Math.sin(rot), turn * Math.cos(rot)), w: fishW * f.size, sx: Math.abs(turn) * depth, sy: depth, phase: f.phase, at: performance.now() };
-            }
-            const arrived = m ? m.blend * m.blend * (3 - 2 * m.blend) : 1;
-            if (arrived <= 0) return;
+            const p = schoolPose(dx, dy, z);
             ctx.save();
             ctx.translate(x, y);
-            ctx.rotate(rot);
-            ctx.scale(turn * depth, depth);
-            ctx.globalAlpha = (0.42 + 0.4 * (z + 1) / 2) * arrived;
+            ctx.rotate(p.rot);
+            ctx.scale(p.sx, p.sy);
+            ctx.globalAlpha = p.alpha;
             drawFish(ctx, fish, fishW * f.size, f.phase);
             ctx.restore();
           });

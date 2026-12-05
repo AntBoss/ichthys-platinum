@@ -47,7 +47,7 @@ const makeMigrants = (r) => {
       age: 0, reveal: rnd(0, 0.35), roam: rnd(1.4, 2.6), speed: rnd(110, 210),
       pace: rnd(240, 520), cruise: rnd(0.85, 1.2), turn: rnd(1.6, 2.4), beat: rnd(0.85, 1.2),
       seed: rnd(0, 6.28), phase: rnd(0, 6.28), trailAt: rnd(0.1, 0.4),
-      stage: "explore", blend: 0, joined: false, alpha: 0,
+      stage: "explore", settle: 0, joined: false, alpha: 0,
     };
   });
 };
