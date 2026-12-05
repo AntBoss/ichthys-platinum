@@ -22,7 +22,7 @@ export function HeroBracelet({ c, product }) {
   };
 
   return (
-    <section ref={ref} onPointerMove={onMove} className="relative overflow-hidden bg-[#F4EBEB] lg:h-[100svh] lg:min-h-[680px] lg:bg-ivory" data-testid="home-hero">
+    <section ref={ref} onPointerMove={onMove} className="relative overflow-hidden bg-[#FEF2EF] lg:h-[100svh] lg:min-h-[680px]" data-testid="home-hero">
       <motion.div style={{ y: textY }} className="shell relative z-20 pb-10 pt-28 lg:absolute lg:inset-x-0 lg:top-[22%] lg:pb-0 lg:pt-0">
         <MaskLine delay={0.5}><p className="eyebrow">Maison Zair</p></MaskLine>
         <h1 className="mt-6 font-display font-light leading-[0.92] text-ink">
