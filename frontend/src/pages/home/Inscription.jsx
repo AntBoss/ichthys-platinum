@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { Reveal, MaskLine } from "@/components/Motion";
 import { TapHint } from "@/pages/home/BoxOpening";
@@ -40,13 +40,29 @@ function Loupe() {
   const sideBlur = useTransform(p, (v) => `blur(${(band(v, 0.35, 0.75) * 10).toFixed(2)}px)`);
   const sideOpacity = useTransform(p, (v) => 1 - band(v, 0.5, 0.82));
   const closeOpacity = useTransform(p, (v) => band(v, 0.48, 0.85));
-  const closeScale = useTransform(p, (v) => 1.6 - 0.6 * band(v, 0.45, 1));
+  const closeScale = useMotionValue(1.6);
+  // The close-up settles from 1.6 to 1 on the way in; on the way out it only ever shrinks.
+  // Each run starts from the scale on screen, so reversing mid-way never jumps.
+  const run = useRef({ out: false, p0: 0, s0: 1.6 });
+  useEffect(() => {
+    return p.on("change", (v) => {
+      const { out, p0, s0 } = run.current;
+      const base = out ? 1 - 0.15 * (1 - band(v, 0.45, 1)) : 1.6 - 0.6 * band(v, 0.45, 1);
+      const at = out ? 1 - 0.15 * (1 - band(p0, 0.45, 1)) : 1.6 - 0.6 * band(p0, 0.45, 1);
+      const left = out ? (p0 > 0 ? v / p0 : 0) : p0 < 1 ? (1 - v) / (1 - p0) : 0;
+      closeScale.set(base + (s0 - at) * Math.min(1, Math.max(0, left)));
+    });
+  }, [p, closeScale]);
   const closeBlur = useTransform(p, (v) => `blur(${((1 - band(v, 0.55, 1)) * 12).toFixed(2)}px)`);
   const lens = useTransform(p, (v) => Math.sin(Math.PI * v) * 0.95);
   const toggle = () => {
     const next = !zoomed;
     setZoomed(next);
-    animate(p, next ? 1 : 0, reduce ? { duration: 0 } : { duration: 2.4, ease: [0.65, 0, 0.35, 1] });
+    // While the close-up is still hidden, a run starts on its usual curve.
+    const p0 = p.get();
+    run.current = { out: !next, p0, s0: !next || p0 > 0.45 ? closeScale.get() : 1.6 };
+    if (next && p0 <= 0.45) closeScale.set(1.6);
+    animate(p, next ? 1 : 0, reduce ? { duration: 0 } : next ? { duration: 2.4, ease: [0.65, 0, 0.35, 1] } : { duration: 2.4, ease: [0.3, 0, 0.3, 1] });
   };
   return (
     <button type="button" onClick={toggle} aria-label={zoomed ? "Step back from the inscription" : "Magnify the girdle of the principal marquise"} className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-porcelain focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bordeaux" data-testid="loupe-toggle">
