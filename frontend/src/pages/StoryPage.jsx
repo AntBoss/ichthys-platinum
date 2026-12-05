@@ -59,7 +59,7 @@ export default function StoryPage() {
         </h2>
         <Reveal delay={0.25} className="mt-14 flex flex-col items-center gap-8 sm:flex-row">
           <ShareButton title="The Story of Two Lines — Maison Zair" text={s.signature} />
-          <Link to="/the-ichthys" className="link-line" data-testid="story-to-product">The Ichthys <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
+          <Link to="/" className="link-line" data-testid="story-to-product">The Ichthys <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
         </Reveal>
         </div>
       </section>

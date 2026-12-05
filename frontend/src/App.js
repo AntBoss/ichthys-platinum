@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom";
 import { ContentProvider } from "@/lib/content";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -9,10 +9,7 @@ import { MarquiseClipDef } from "@/components/Media";
 import { Toaster } from "@/components/ui/sonner";
 import Home from "@/pages/Home";
 
-const Ichthys = lazy(() => import("@/pages/Ichthys"));
 const StoryPage = lazy(() => import("@/pages/StoryPage"));
-const MakingOf = lazy(() => import("@/pages/MakingOf"));
-const Presentation = lazy(() => import("@/pages/Presentation"));
 const Maison = lazy(() => import("@/pages/Maison"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Legal = lazy(() => import("@/pages/Legal"));
@@ -43,10 +40,8 @@ export default function App() {
         <Routes>
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/the-ichthys" element={<Ichthys />} />
             <Route path="/the-story-of-two-lines" element={<StoryPage />} />
-            <Route path="/the-making-of" element={<MakingOf />} />
-            <Route path="/the-presentation" element={<Presentation />} />
+            {["/the-ichthys", "/the-making-of", "/the-presentation"].map((p) => <Route key={p} path={p} element={<Navigate to="/" replace />} />)}
             <Route path="/the-maison" element={<Maison />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy-policy" element={<Legal doc="privacy" />} />

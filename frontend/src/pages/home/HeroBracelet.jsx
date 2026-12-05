@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { Link } from "react-router-dom";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EASE, mediaUrl } from "@/lib/site";
@@ -58,9 +57,9 @@ export function HeroBracelet({ c, product, tagline }) {
         <span aria-hidden="true" />
         <div className="flex flex-col items-start gap-5 lg:items-end">
           <p className="max-w-xs font-display text-xl italic text-ink lg:text-right">{tagline}</p>
-          <Link to="/the-ichthys" className="link-line" data-testid="hero-discover-cta">
+          <a href="#the-creation" className="link-line" data-testid="hero-discover-cta">
             Discover the Creation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} />
-          </Link>
+          </a>
         </div>
       </motion.div>
 

@@ -11,8 +11,8 @@ import { Enquiries } from "@/pages/admin/Enquiries";
 import { Account } from "@/pages/admin/Account";
 
 const SECTIONS = [
-  ["product", "The Ichthys"], ["home", "Home"], ["brand", "Brand & Logos"], ["making", "The Making Of"],
-  ["presentation", "The Presentation"], ["maison", "The Maison"], ["contact", "Contact"], ["seo", "SEO"], ["legal", "Legal"],
+  ["product", "The Ichthys"], ["home", "Home"], ["brand", "Brand & Logos"],
+  ["maison", "The Maison"], ["contact", "Contact"], ["seo", "SEO"], ["legal", "Legal"],
 ];
 const TABS = [...SECTIONS, ["enquiries", "Enquiries"], ["account", "Account"]];
 

@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { useContent } from "@/lib/content";
 import { abs, mediaUrl, paragraphs } from "@/lib/site";
 import { Seo } from "@/components/Seo";
@@ -50,7 +49,6 @@ function Materials() {
           <div className="lg:sticky lg:top-32">
             <p className="eyebrow mb-6">Composition</p>
             <h2 className="font-display text-4xl font-light leading-tight sm:text-5xl">Four defining<br /><span className="italic">characteristics</span></h2>
-            <Reveal className="mt-10"><Link to="/the-ichthys" className="link-line" data-testid="materials-specs-link">Full specifications <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link></Reveal>
           </div>
         </div>
         <ol className="lg:col-span-8">
@@ -87,7 +85,6 @@ function Craft({ c }) {
         </div>
         <Reveal className="max-w-sm">
           <p className="body-copy">{c.craftText}</p>
-          <Link to="/the-making-of" className="link-line mt-8" data-testid="craft-making-of-link">The Art of Its Creation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
         </Reveal>
       </div>
       <ClipReveal>
@@ -116,9 +113,6 @@ function Packaging({ c, inscription }) {
           <div className="mt-8 max-w-md space-y-5" data-testid="packaging-text">
             {paragraphs(c.packagingText).map((t, i) => <Reveal key={i} delay={0.15 + i * 0.08}><p className="body-copy">{t}</p></Reveal>)}
           </div>
-          <Reveal delay={0.25} className="mt-10">
-            <Link to="/the-presentation" className="link-line" data-testid="packaging-link">The Presentation <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
-          </Reveal>
         </div>
       </div>
     </section>

@@ -404,7 +404,7 @@ async def indexnow(user: dict = Depends(current_admin)):
     if not key or not site:
         raise HTTPException(400, "IndexNow is not configured. Set INDEXNOW_KEY and SITE_URL once the domain is live.")
     host = site.split("//")[-1].strip("/")
-    paths = ["/", "/the-ichthys", "/the-making-of", "/the-presentation", "/the-maison", "/contact"]
+    paths = ["/", "/the-story-of-two-lines", "/the-maison", "/contact"]
     payload = {"host": host, "key": key, "keyLocation": f"{site.rstrip('/')}/{key}.txt", "urlList": [site.rstrip("/") + p for p in paths]}
     r = await run_in_threadpool(lambda: requests.post("https://api.indexnow.org/indexnow", json=payload, timeout=20))
     return {"ok": r.status_code in (200, 202), "status": r.status_code}

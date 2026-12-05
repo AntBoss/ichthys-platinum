@@ -16,11 +16,7 @@ export const ASSETS = {
 
 export const AVAILABILITY = ["Private Enquiry", "Private Collection", "Available", "Reserved", "Acquired", "Not for Sale"];
 
-export const NAV_LEFT = [
-  { to: "/the-ichthys", label: "The Ichthys" },
-  { to: "/the-making-of", label: "The Making Of" },
-  { to: "/the-presentation", label: "The Presentation" },
-];
+export const NAV_LEFT = [];
 export const NAV_RIGHT = [
   { to: "/the-maison", label: "The Maison" },
   { to: "/contact", label: "Contact" },

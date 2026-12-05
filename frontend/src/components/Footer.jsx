@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useContent } from "@/lib/content";
-import { NAV_LEFT, NAV_RIGHT, mediaUrl } from "@/lib/site";
+import { NAV_RIGHT, mediaUrl } from "@/lib/site";
 import { Hairline } from "@/components/Motion";
 import { FooterSchool } from "@/components/FooterSchool";
 
@@ -34,7 +34,7 @@ export function Footer() {
       <div className="shell">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 lg:col-span-8 lg:col-start-3">
-            <Col title="The Creation">{[NAV_LEFT[0], { to: "/the-story-of-two-lines", label: "The Story of Two Lines" }, ...NAV_LEFT.slice(1)].map((n) => <Item key={n.to} {...n} />)}</Col>
+            <Col title="The Creation">{[{ to: "/the-story-of-two-lines", label: "The Story of Two Lines" }].map((n) => <Item key={n.to} {...n} />)}</Col>
             <Col title="The Maison">
               {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}
               {email && !email.startsWith("[") && (

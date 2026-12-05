@@ -51,7 +51,7 @@ export default function Maison() {
         <Hairline />
         <div className="flex flex-col items-start gap-8 pt-14 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-3xl font-light italic">Its first creation.</p>
-          <Link to="/the-ichthys" className="link-line" data-testid="maison-to-product">The Ichthys <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
+          <Link to="/" className="link-line" data-testid="maison-to-product">The Ichthys <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
         </div>
       </section>
     </PageFade>
