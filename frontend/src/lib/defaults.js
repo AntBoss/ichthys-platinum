@@ -182,7 +182,7 @@ export const DEFAULT_CONTENT = {
     email: "[contact@zair.com]",
     phone: "",
     address: "[Registered address]",
-    responseNote: "We aim to respond within [number] business days.",
+    responseNote: "We aim to respond within 2 business days.",
   },
   seo: {
     home: { title: "Maison Zair — The Ichthys, Pièce Unique Platinum Diamond Bracelet", description: "The Ichthys by Maison Zair: a one-of-a-kind platinum bracelet created for one person, drawn from the early Christian ἸΧΘΥΣ symbol, with ≈2.1 ct D-colour HPHT laboratory-grown marquise diamonds and 32 natural pavé diamonds." },
