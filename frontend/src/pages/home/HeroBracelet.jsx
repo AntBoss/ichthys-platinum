@@ -38,7 +38,7 @@ export function HeroBracelet({ c, product }) {
             alt={c.heroImageAlt}
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-[50%_50%] lg:object-[58%_50%]"
+            className="h-full w-full object-cover object-[60%_50%] lg:object-[58%_50%]"
             initial={reduce ? false : { scale: 1.14, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 2.6, ease: EASE, delay: 0.1 }}
