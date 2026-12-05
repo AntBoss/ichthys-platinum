@@ -10,11 +10,11 @@ const legal = [
   { to: "/cookie-policy", label: "Cookie Policy" },
 ];
 
-function Col({ title, children }) {
+function Col({ title, children, right = false }) {
   return (
-    <div>
+    <div className={right ? "flex flex-col items-end text-right" : ""}>
       <p className="eyebrow mb-6">{title}</p>
-      <ul className="space-y-3 text-sm">{children}</ul>
+      <ul className={`space-y-3 text-sm ${right ? "flex flex-col items-end" : ""}`}>{children}</ul>
     </div>
   );
 }
@@ -29,7 +29,7 @@ export function Footer() {
   const { content } = useContent();
   const email = content.contact.email;
   return (
-    <footer className="relative isolate overflow-x-clip bg-porcelain pt-24" data-testid="site-footer">
+    <footer className="relative isolate overflow-x-clip bg-porcelain pt-12 sm:pt-14" data-testid="site-footer">
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
         <div className="flex justify-between gap-12">
@@ -39,18 +39,16 @@ export function Footer() {
               <li><a href={`mailto:${email}`} className="text-ink/80 hover:text-bordeaux" data-testid="footer-email">{email}</a></li>
             )}
           </Col>
-          <div className="text-right">
-            <Col title="Legal">
-              {legal.map((n) => <Item key={n.to} {...n} />)}
-              <li>
-                <button type="button" onClick={() => window.dispatchEvent(new Event("mz:cookie-preferences"))} className="text-ink/80 hover:text-bordeaux" data-testid="footer-cookie-preferences">
-                  Cookie Preferences
-                </button>
-              </li>
-            </Col>
-          </div>
+          <Col title="Legal" right>
+            {legal.map((n) => <Item key={n.to} {...n} />)}
+            <li>
+              <button type="button" onClick={() => window.dispatchEvent(new Event("mz:cookie-preferences"))} className="text-right text-ink/80 hover:text-bordeaux" data-testid="footer-cookie-preferences">
+                Cookie Preferences
+              </button>
+            </li>
+          </Col>
         </div>
-        <div className="-mt-16 sm:-mt-24">
+        <div className="-mt-4 sm:-mt-12">
           <FooterSchool logoSrc={mediaUrl(content.brand.logo)} />
         </div>
         <Hairline className="mt-2" />
