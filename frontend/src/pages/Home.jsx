@@ -80,12 +80,13 @@ function Craft({ c }) {
         <div>
         <Reveal><p className="eyebrow mb-8">The Making Of</p></Reveal>
         <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] font-light leading-none">
-          <MaskLine inView>The Art of</MaskLine>
-          <MaskLine inView delay={0.1} className="italic">Its Creation</MaskLine>
+          <MaskLine inView>From Two Lines</MaskLine>
+          <MaskLine inView delay={0.1} className="italic">to One Piece</MaskLine>
         </h2>
         </div>
         <Reveal className="max-w-sm">
           <p className="body-copy">{c.craftText}</p>
+          {c.craftSentiment && <p className="mt-4 font-display text-2xl italic text-bordeaux" data-testid="craft-sentiment">{c.craftSentiment}</p>}
         </Reveal>
       </div>
       <ClipReveal>

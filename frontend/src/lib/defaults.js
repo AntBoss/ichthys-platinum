@@ -68,7 +68,8 @@ export const DEFAULT_CONTENT = {
     introImageAlt: "Detail of the marquise-cut principal diamonds of The Ichthys, CAD rendering",
     craftTitle: "The Art of Its Creation",
     craftText:
-      "From two lines drawn by two hands to the final polish of platinum, the making of the bracelet follows every gesture that brought it into being.",
+      "What began as two lines drawn by two hands became a piece of enduring significance. From the first sketch to the final polish of platinum, every detail was shaped with purpose, every decision guided by the woman for whom it was created. Behind it all lies a simple sentiment:",
+    craftSentiment: "Life is sweeter with you.",
     craftMedia: "",
     craftPoster: "",
     packagingTitle: "The Presentation",
