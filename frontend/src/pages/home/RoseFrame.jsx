@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 const EASE = [0.22, 1, 0.36, 1];
 const GROW = 3.4;
 const DELAY = 0.5;
-const BASE = "/ornaments/rose-garland-base.webp";
+const VINE = "/ornaments/rose-garland-vine.webp";
 // The vine grows from left to right, as if it were being drawn through the words.
 const grow = {
   hidden: { clipPath: "inset(0 100% 0 0)", opacity: 0 },
@@ -14,6 +14,15 @@ const grow = {
 const WEAVE = "linear-gradient(90deg, transparent 0 22%, #000 22.5% 25%, transparent 25.5% 31%, #000 31.5% 34%, transparent 34.5% 57%, #000 57.5% 60%, transparent 60.5% 72%, #000 72.5% 75%, transparent 75.5%)";
 // The roses on the vine, as [file, left%, top%, width%, height%] of the garland. Each blooms as the vine reaches it.
 const ROSES = [["l", 1.86, 3.79, 8.64, 45.5], ["lb", 10.84, 1.9, 4.23, 25.59], ["m", 49.28, 19.91, 3.9, 22.75], ["r", 91.96, 24.64, 8.04, 46.45]];
+// Every leaf of the drawing, cut from the same illustration, as [left%, top%, width%, height%].
+const LEAVES = [[2.964, 60.664, 2.286, 6.635], [5.588, 64.455, 1.185, 10.427], [8.383, 52.133, 2.371, 18.009], [11.092, 50.237, 1.524, 15.64], [15.072, 62.085, 2.964, 12.322], [20.491, 34.123, 1.439, 11.374], [22.185, 43.602, 1.948, 6.635], [33.192, 59.242, 2.371, 23.697], [31.499, 81.517, 2.202, 13.27], [44.708, 41.706, 2.371, 18.957], [44.708, 72.512, 1.101, 9.953], [53.175, 65.403, 1.016, 12.322], [55.8, 53.081, 1.863, 9.953], [57.07, 6.635, 1.948, 16.114], [60.881, 27.488, 2.286, 15.64], [63.082, 27.962, 2.117, 8.531], [75.445, 45.972, 1.439, 12.796], [86.198, 33.175, 1.863, 18.009], [88.654, 27.488, 1.609, 18.009], [88.908, 45.972, 2.794, 9.479], [89.754, 62.559, 2.202, 8.531], [88.23, 75.355, 1.524, 12.796], [91.109, 75.355, 1.609, 13.744]];
+
+// Leaves that have fallen stay gone for the rest of the visit; only a page refresh restores them.
+const fallen = new Set();
+let hinted = false;
+
+const rand = (a, b) => a + Math.random() * (b - a);
+const pos = (l, t, w, h) => ({ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` });
 
 const Rose = ({ id, left, top, w, h, settled, open }) => (
   <motion.img
@@ -22,7 +31,7 @@ const Rose = ({ id, left, top, w, h, settled, open }) => (
     aria-hidden="true"
     draggable="false"
     className="absolute max-w-none select-none"
-    style={{ left: `${left}%`, top: `${top}%`, width: `${w}%`, height: `${h}%` }}
+    style={pos(left, top, w, h)}
     animate={settled ? (open ? "open" : "shown") : undefined}
     variants={{
       hidden: { opacity: 0, scale: 0.4, rotate: -25 },
@@ -33,47 +42,51 @@ const Rose = ({ id, left, top, w, h, settled, open }) => (
   />
 );
 
-// A line-drawn petal resting on the vine beneath the right-hand rose. Clicking or tapping the phrase lets it fall; a new one settles in its place.
-const PetalShape = (props) => (
-  <motion.svg viewBox="0 0 40 30" aria-hidden="true" className="pointer-events-none absolute left-[93.5%] top-[63%] w-[4.6%] text-bordeaux" {...props}>
-    <path d="M3,22 C6,8 22,2 36,6 C33,18 20,28 3,22 Z" fill="rgba(101,28,50,0.16)" stroke="currentColor" strokeWidth="1.1" />
-    <path d="M5,21 C14,17 24,12 33,7 M14,18 C16,15 17,13 17,10 M23,13 C25,12 27,11 28,9" fill="none" stroke="currentColor" strokeWidth="0.6" opacity="0.7" />
-  </motion.svg>
-);
-
-const FALL = {
-  opacity: [0.85, 0.85, 0.85, 0],
-  x: ["0%", "-160%", "60%", "-220%", "-90%"],
-  y: ["0%", "260%", "560%", "860%", "1150%"],
-  rotate: [-10, 25, -15, 40, 10],
+// A random, unhurried path for one falling leaf: it loosens, sways from side to side and turns as it drifts down.
+const fallPath = () => {
+  const dir = Math.random() < 0.5 ? -1 : 1;
+  const sway = rand(14, 34);
+  const turn = rand(120, 320) * dir;
+  return {
+    animate: {
+      x: [0, dir * rand(2, 6), -dir * sway * 0.6, dir * sway, -dir * sway * 0.4, dir * rand(10, 40)],
+      y: [0, rand(3, 7), rand(45, 70), rand(95, 130), rand(150, 190), rand(210, 260)],
+      rotate: [0, dir * rand(6, 14), turn * 0.35, turn * 0.6, turn * 0.85, turn],
+      opacity: [0.7, 0.75, 0.75, 0.7, 0.4, 0],
+    },
+    transition: { duration: rand(5.5, 8.5), delay: rand(0, 0.7), ease: "easeInOut", times: [0, 0.08, 0.32, 0.55, 0.8, 1] },
+  };
 };
 
-function Petal({ settled, drops }) {
-  const [falling, setFalling] = useState(0);
-  useEffect(() => {
-    if (drops > 0) setFalling(drops);
-  }, [drops]);
+function Leaf({ i, falling, onGone }) {
+  const [l, t, w, h] = LEAVES[i];
+  const path = useRef(null);
+  if (falling && !path.current) path.current = fallPath();
   return (
-    <>
-      <PetalShape
-        style={{ rotate: -10 }}
-        variants={{ hidden: { opacity: 0, scale: 0.4 }, shown: { opacity: 0.85, scale: 1, transition: { delay: DELAY + GROW * 0.9, duration: 1.4, ease: EASE } } }}
-        animate={settled ? { opacity: falling ? 0 : 0.85, scale: 1, transition: { duration: falling ? 0 : 1.6, delay: falling ? 0 : 0.8 } } : undefined}
-        data-testid="rose-petal"
-      />
-      {falling > 0 && (
-        <PetalShape
-          key={falling}
-          initial={{ opacity: 0.85, x: "0%", y: "0%", rotate: -10 }}
-          animate={FALL}
-          transition={{ duration: 6.5, ease: "easeInOut", opacity: { duration: 6.5, times: [0, 0.2, 0.75, 1] } }}
-          onAnimationComplete={() => setFalling(0)}
-          data-testid="rose-petal-falling"
-        />
-      )}
-    </>
+    <motion.img
+      src={`/ornaments/leaf-${i}.webp`}
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+      className="absolute max-w-none select-none"
+      style={{ ...pos(l, t, w, h), transformOrigin: "50% 0%" }}
+      variants={{ hidden: { opacity: 0 }, shown: { opacity: 0.7, transition: { duration: 1.2, delay: DELAY + GROW * 0.6 * ((l + w / 2) / 100) } } }}
+      animate={falling ? path.current.animate : undefined}
+      transition={falling ? path.current.transition : undefined}
+      onAnimationComplete={() => { if (falling) onGone(i); }}
+      data-testid={`rose-leaf-${i}`}
+    />
   );
 }
+
+// A faint breathing ring beside the right-hand rose, showing that the phrase can be touched.
+const Hint = () => (
+  <motion.span aria-hidden="true" className="pointer-events-none absolute left-[96%] top-[86%] h-7 w-7 -translate-x-1/2 -translate-y-1/2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }} data-testid="rose-tap-hint">
+    <span className="box-tap-ring absolute inset-0 rounded-full border border-bordeaux/35" />
+    <span className="box-tap-ring absolute inset-0 rounded-full border border-bordeaux/35 [animation-delay:1.2s]" />
+    <span className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bordeaux/40" />
+  </motion.span>
+);
 
 const box = "pointer-events-none absolute left-1/2 top-1/2 aspect-[1181/211] w-[118%] -translate-x-1/2 -translate-y-[46%]";
 
@@ -82,23 +95,47 @@ export function RoseFrame({ text }) {
   const reduce = useReducedMotion();
   const [settled, setSettled] = useState(false);
   const timer = useRef(null);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const pulse = useRef(null);
+  useEffect(() => () => { clearTimeout(timer.current); clearTimeout(pulse.current); }, []);
   const onEnter = () => {
     if (!timer.current) timer.current = setTimeout(() => setSettled(true), (DELAY + GROW + 1.6) * 1000);
   };
   const [open, setOpen] = useState(false);
-  const [drops, setDrops] = useState(0);
+  const [falling, setFalling] = useState(() => new Set());
+  const [, setGone] = useState(0);
+  const [showHint, setShowHint] = useState(!hinted);
   const touch = useRef(false);
+  const remaining = LEAVES.map((_, i) => i).filter((i) => !fallen.has(i));
+
+  const dropLeaves = () => {
+    const pool = [...remaining].sort(() => Math.random() - 0.5);
+    const picks = pool.slice(0, Math.min(pool.length, 1 + Math.floor(Math.random() * 3)));
+    picks.forEach((i) => fallen.add(i));
+    setFalling((f) => new Set([...f, ...picks]));
+  };
+  const bloomBriefly = () => {
+    setOpen(true);
+    clearTimeout(pulse.current);
+    pulse.current = setTimeout(() => setOpen(false), 1800);
+  };
   const onTap = () => {
     if (!settled) return;
+    hinted = true;
+    setShowHint(false);
     if (touch.current) setOpen((o) => !o);
-    setDrops((d) => d + 1);
+    else if (!remaining.length) bloomBriefly();
+    if (!reduce && remaining.length) dropLeaves();
   };
+  const onGone = (i) => {
+    setFalling((f) => { const n = new Set(f); n.delete(i); return n; });
+    setGone((g) => g + 1);
+  };
+
   return (
     <motion.div
       role="button"
       tabIndex={0}
-      aria-label={`${text} Let a petal fall`}
+      aria-label={`${text} Touch to let the leaves fall`}
       className="relative mx-auto mt-2 w-fit cursor-pointer px-3 py-6 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bordeaux sm:px-10"
       initial={reduce ? "shown" : "hidden"}
       whileInView="shown"
@@ -108,16 +145,17 @@ export function RoseFrame({ text }) {
       onHoverStart={(e) => { if (e.pointerType === "mouse") setOpen(true); }}
       onHoverEnd={(e) => { if (e.pointerType === "mouse") setOpen(false); }}
       onClick={onTap}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(); } }}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); touch.current = false; onTap(); } }}
       data-testid="craft-rose-frame"
     >
       <motion.div className={box} variants={{ hidden: {}, shown: {}, open: {} }}>
-        <motion.img src={BASE} alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" className="h-full w-full max-w-none select-none" variants={grow} data-testid="rose-garland" />
+        <motion.img src={VINE} alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" className="h-full w-full max-w-none select-none" variants={grow} data-testid="rose-garland" />
+        {LEAVES.map((_, i) => ((!fallen.has(i) || falling.has(i)) ? <Leaf key={i} i={i} falling={falling.has(i)} onGone={onGone} /> : null))}
         {ROSES.map(([id, left, top, w, h]) => <Rose key={id} id={id} left={left} top={top} w={w} h={h} settled={settled} open={open && !reduce} />)}
-        <Petal settled={settled || reduce} drops={reduce ? 0 : drops} />
+        {settled && showHint && !reduce && <Hint />}
       </motion.div>
       <p className="relative whitespace-nowrap font-display text-[1.6rem] italic text-bordeaux-deep [text-shadow:0_0_3px_#FAF8F4,0_0_6px_#FAF8F4,0_0_10px_#FAF8F4,0_0_16px_#FAF8F4,0_0_22px_#FAF8F4] sm:text-[2.1rem]" data-testid="craft-sentiment">{text}</p>
-      <motion.img src={BASE} alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" className={`${box} max-w-none select-none`} style={{ WebkitMaskImage: WEAVE, maskImage: WEAVE }} variants={grow} />
+      <motion.img src={VINE} alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" className={`${box} max-w-none select-none`} style={{ WebkitMaskImage: WEAVE, maskImage: WEAVE }} variants={grow} />
     </motion.div>
   );
 }
