@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { releaseFish } from "@/lib/escapedFish";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { mediaUrl } from "@/lib/site";
 import { Frame } from "@/components/Media";
@@ -35,16 +36,18 @@ const makeSchool = () => Array.from({ length: 4 + Math.floor(Math.random() * 4) 
     x: [0, dx * rnd(0.12, 0.2) + wig, dx * rnd(0.4, 0.5) - wig * 0.6, dx * rnd(0.7, 0.8) + wig * 0.4, dx],
     y: [0, dy * rnd(0.1, 0.2), dy * rnd(0.4, 0.55), dy * rnd(0.72, 0.85), dy],
     rotate: [ang * rnd(0.2, 0.5), ang + wig * 0.4, ang - wig * 0.3, ang + wig * 0.2, ang],
-    delay: rnd(0, 0.9), dur: rnd(3.6, 5.8),
+    delay: rnd(0, 0.9), dur: rnd(3.6, 5.8), beat: rnd(0.55, 0.85),
   };
 });
 
 function BoxFish({ onDone }) {
   const [fish] = useState(() => school);
   useEffect(() => {
-    const t = setTimeout(onDone, 7500);
-    return () => clearTimeout(t);
-  }, [onDone]);
+    let released = false;
+    const free = () => { if (!released) { released = true; releaseFish(fish.length); } };
+    const t = setTimeout(() => { free(); onDone(); }, 7500);
+    return () => { clearTimeout(t); free(); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 z-10 aspect-[4/5]" aria-hidden="true" data-testid="box-fish">
       {fish.map((f, i) => (
@@ -56,7 +59,9 @@ function BoxFish({ onDone }) {
           animate={{ x: f.x, y: f.y, rotate: f.rotate, opacity: [1, 1, 1, 1, 0] }}
           transition={{ duration: f.dur, delay: f.delay, ease: [0.42, 0, 0.4, 1], times: [0, 0.22, 0.5, 0.78, 1] }}
         >
-          <img src="/ornaments/fish-solo-filled.webp" alt="" draggable="false" className={`block w-full max-w-none select-none ${f.dir < 0 ? "-scale-x-100" : ""}`} />
+          <span className="fish-swim block" style={{ animationDuration: `${f.beat}s`, animationDelay: `-${f.beat * Math.random()}s` }}>
+            <img src="/ornaments/fish-solo-filled.webp" alt="" draggable="false" className={`block w-full max-w-none select-none ${f.dir < 0 ? "-scale-x-100" : ""}`} />
+          </span>
         </motion.div>
       ))}
     </div>

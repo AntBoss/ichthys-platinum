@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
+import { collectFish, joinedFish } from "@/lib/escapedFish";
 import { useReducedMotion } from "framer-motion";
 
 const INK = "#8A6E55";
 const FISH_SRC = "/ornaments/fish-solo.webp";
+const FILLED_SRC = "/ornaments/fish-solo-filled.webp";
 const TAU = Math.PI * 2;
 
 /* The original engraving, bent by a travelling body wave (head steady, tail sweeping). */
@@ -100,7 +102,9 @@ export function FooterSchool({ logoSrc }) {
     fish.src = FISH_SRC;
     const logo = new Image();
     logo.src = logoSrc;
-    const school = makeSchool(7 + Math.floor(Math.random() * 3));
+    const school = makeSchool(7 + Math.floor(Math.random() * 3) + joinedFish());
+    const filled = new Image();
+    filled.src = FILLED_SRC;
     const currents = [];
     const ripples = [];
     let raf = 0;
@@ -138,6 +142,13 @@ export function FooterSchool({ logoSrc }) {
         const R = lw * 0.5;
         const tilt = Math.max(0.42, (lh * 0.9) / R);
         const fishW = Math.max(40, Math.min(100, lw * 0.085));
+        // Newcomers from the jewellery box arrive from above, swimming down into the circle.
+        const arriving = collectFish();
+        makeSchool(arriving).forEach((f, i) => {
+          f.join = { t0: t + i * (0.5 + Math.random() * 0.7), dur: 4.2 + Math.random() * 2.4, sx: W * (0.15 + Math.random() * 0.7), sy: -fishW * (1 + Math.random()), sway: (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6) };
+          f.lag = Math.random() * TAU;
+          school.push(f);
+        });
         // Rhythmic, gently surging orbit.
         orbit += dt * 0.2 * (1 + 0.18 * Math.sin(t * 0.55));
 
@@ -234,6 +245,28 @@ export function FooterSchool({ logoSrc }) {
           const hm = Math.hypot(f.hx, f.hy) || 1;
           f.lx = x + f.ox;
           f.ly = y + f.oy;
+          if (f.join) {
+            const j = f.join;
+            const p = Math.max(0, Math.min(1, (t - j.t0) / j.dur));
+            const e = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+            const ax = f.lx - j.sx;
+            const ay = f.ly - j.sy;
+            const al = Math.hypot(ax, ay) || 1;
+            const wave = Math.sin(p * Math.PI * 2.5) * fishW * 1.4 * j.sway * (1 - e);
+            const jx = j.sx + ax * e + (-ay / al) * wave;
+            const jy = j.sy + ay * e + (ax / al) * wave;
+            const mx = jx - (f.jx ?? jx);
+            const my = jy - (f.jy ?? jy - 1);
+            const mn = Math.hypot(mx, my) || 1;
+            f.jhx = (f.jhx ?? mx / mn) + (mx / mn - (f.jhx ?? mx / mn)) * Math.min(1, dt * 5);
+            f.jhy = (f.jhy ?? my / mn) + (my / mn - (f.jhy ?? my / mn)) * Math.min(1, dt * 5);
+            f.jx = jx;
+            f.jy = jy;
+            f.solid = 1 - Math.max(0, Math.min(1, (p - 0.55) / 0.4));
+            if (p >= 1) { delete f.join; f.solid = 0; }
+            const jm = Math.hypot(f.jhx, f.jhy) || 1;
+            return { f, x: jx, y: jy, z: 1 - (1 - z) * e, dx: f.jhx / jm, dy: f.jhy / jm };
+          }
           // Startled fish stay in full view (in front of the letters) so the escape reads clearly.
           const lift = startled ? 1 : k;
           return { f, x: x + f.ox, y: y + f.oy, z: z + lift * (1 - z) * 0.9, dx: f.hx / hm, dy: f.hy / hm };
@@ -313,8 +346,12 @@ export function FooterSchool({ logoSrc }) {
             ctx.translate(x, y);
             ctx.rotate(Math.max(-0.35, Math.min(0.35, Math.atan2(dy, Math.abs(dx) + 0.35))) * Math.sign(dx || 1));
             ctx.scale(turn * depth, depth);
-            ctx.globalAlpha = 0.42 + 0.4 * (z + 1) / 2;
+            ctx.globalAlpha = (0.42 + 0.4 * (z + 1) / 2) * (1 - (f.solid ?? 0));
             drawFish(ctx, fish, fishW * f.size, f.phase);
+            if (f.solid > 0 && filled.naturalWidth) {
+              ctx.globalAlpha = f.solid;
+              drawFish(ctx, filled, fishW * f.size, f.phase);
+            }
             ctx.restore();
           });
 
