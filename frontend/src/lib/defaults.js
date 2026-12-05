@@ -45,7 +45,7 @@ export const DEFAULT_CONTENT = {
     paveConceptualNote: "Conceptual illustration · not the actual setting",
   },
   home: {
-    heroImage: "https://customer-assets-eiarnc6j.emergentagent.net/job_ichthys-platinum--39qb730y/artifacts/2e31b7bd291ba259_Gemini_Generated_Image_hermfthermftherm.webp",
+    heroImage: "https://customer-assets-eiarnc6j.emergentagent.net/job_ichthys-platinum--39qb730y/artifacts/1e9636a12b995566_Pristine%20Marquise%20Diamond%20Bracelet%20Macro.png",
     heroImageAlt: "Rendering of The Ichthys: the marquise-cut body with its pavé halo and two marquise tail stones, set in platinum on a fine cable chain",
     heroImageKind: "Rendering",
     heroTitle: "The Ichthys",
