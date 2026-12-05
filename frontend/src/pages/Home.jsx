@@ -86,10 +86,10 @@ function Craft({ c }) {
           <MaskLine inView delay={0.1} className="italic">to One Piece</MaskLine>
         </h2>
         </div>
-        <Reveal className="max-w-sm">
-          <p className="body-copy">{c.craftText}</p>
+        <div className="max-w-sm">
+          <Reveal><p className="body-copy">{c.craftText}</p></Reveal>
           {c.craftSentiment && <RoseFrame text={c.craftSentiment} />}
-        </Reveal>
+        </div>
       </div>
       <ClipReveal>
         <Frame src={c.craftMedia} poster={c.craftPoster} alt="Production footage of The Ichthys" label="Production footage of The Ichthys at the bench" ratio="aspect-[4/5] sm:aspect-[21/9]" />
