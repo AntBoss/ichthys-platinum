@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1];
 const GROW = 3.4;
 const DELAY = 0.5;
-const VINE = "/ornaments/rose-garland-vine.webp";
+const VINE = "/ornaments/rose-garland-vine-v2.webp";
 // The vine grows from left to right, as if it were being drawn through the words.
 const grow = {
   hidden: { clipPath: "inset(0 100% 0 0)", opacity: 0 },
@@ -24,23 +24,33 @@ let hinted = false;
 const rand = (a, b) => a + Math.random() * (b - a);
 const pos = (l, t, w, h) => ({ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` });
 
-const Rose = ({ id, left, top, w, h, settled, open }) => (
-  <motion.img
-    src={`/ornaments/rose-g-${id}.webp`}
-    alt=""
-    aria-hidden="true"
-    draggable="false"
-    className="absolute max-w-none select-none"
-    style={pos(left, top, w, h)}
-    animate={settled ? (open ? "open" : "shown") : undefined}
-    variants={{
-      hidden: { opacity: 0, scale: 0.4, rotate: -25 },
-      shown: { opacity: 0.7, scale: 1, rotate: 0, transition: { duration: settled ? 1.1 : 1.6, delay: settled ? 0 : DELAY + GROW * 0.55 * ((left + w / 2) / 100), ease: EASE } },
-      open: { opacity: 0.85, scale: 1.16, rotate: 6, transition: { duration: 1.1, ease: EASE } },
-    }}
-    data-testid={`rose-bloom-${id}`}
-  />
-);
+// Each touch makes every rose breathe: a soft swell and settle, each at its own moment.
+const Rose = ({ id, left, top, w, h, settled, open, beat }) => {
+  const swell = useMotionValue(1);
+  useEffect(() => {
+    if (!beat) return undefined;
+    const run = animate(swell, [1, 1.13, 0.97, 1.02, 1], { duration: 1.5, delay: Math.random() * 0.18, ease: "easeInOut", times: [0, 0.35, 0.65, 0.85, 1] });
+    return () => run.stop();
+  }, [beat, swell]);
+  return (
+    <motion.div className="absolute" style={{ ...pos(left, top, w, h), scale: swell }} data-testid={`rose-pulse-${id}`}>
+      <motion.img
+        src={`/ornaments/rose-g-${id}.webp`}
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="h-full w-full max-w-none select-none"
+        animate={settled ? (open ? "open" : "shown") : undefined}
+        variants={{
+          hidden: { opacity: 0, scale: 0.4, rotate: -25 },
+          shown: { opacity: 0.7, scale: 1, rotate: 0, transition: { duration: settled ? 1.1 : 1.6, delay: settled ? 0 : DELAY + GROW * 0.55 * ((left + w / 2) / 100), ease: EASE } },
+          open: { opacity: 0.85, scale: 1.16, rotate: 6, transition: { duration: 1.1, ease: EASE } },
+        }}
+        data-testid={`rose-bloom-${id}`}
+      />
+    </motion.div>
+  );
+};
 
 // A random, unhurried path for one falling leaf: it loosens, sways from side to side and turns as it drifts down.
 const fallPath = () => {
@@ -79,9 +89,9 @@ function Leaf({ i, falling, onGone }) {
   );
 }
 
-// A faint breathing ring beside the right-hand rose, showing that the phrase can be touched.
+// A faint breathing ring centred just beneath the phrase, showing that it can be touched.
 const Hint = () => (
-  <motion.span aria-hidden="true" className="pointer-events-none absolute left-[96%] top-[86%] h-7 w-7 -translate-x-1/2 -translate-y-1/2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }} data-testid="rose-tap-hint">
+  <motion.span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[calc(100%+0.35rem)] h-7 w-7 -translate-x-1/2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }} data-testid="rose-tap-hint">
     <span className="box-tap-ring absolute inset-0 rounded-full border border-bordeaux/35" />
     <span className="box-tap-ring absolute inset-0 rounded-full border border-bordeaux/35 [animation-delay:1.2s]" />
     <span className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bordeaux/40" />
@@ -95,14 +105,13 @@ export function RoseFrame({ text }) {
   const reduce = useReducedMotion();
   const [settled, setSettled] = useState(false);
   const timer = useRef(null);
-  const pulse = useRef(null);
-  useEffect(() => () => { clearTimeout(timer.current); clearTimeout(pulse.current); }, []);
+  useEffect(() => () => { clearTimeout(timer.current); }, []);
   const onEnter = () => {
     if (!timer.current) timer.current = setTimeout(() => setSettled(true), (DELAY + GROW + 1.6) * 1000);
   };
   const [open, setOpen] = useState(false);
   const [falling, setFalling] = useState(() => new Set());
-  const [, setGone] = useState(0);
+  const [beat, setBeat] = useState(0);
   const [showHint, setShowHint] = useState(!hinted);
   const touch = useRef(false);
   const remaining = LEAVES.map((_, i) => i).filter((i) => !fallen.has(i));
@@ -113,22 +122,16 @@ export function RoseFrame({ text }) {
     picks.forEach((i) => fallen.add(i));
     setFalling((f) => new Set([...f, ...picks]));
   };
-  const bloomBriefly = () => {
-    setOpen(true);
-    clearTimeout(pulse.current);
-    pulse.current = setTimeout(() => setOpen(false), 1800);
-  };
   const onTap = () => {
     if (!settled) return;
     hinted = true;
     setShowHint(false);
     if (touch.current) setOpen((o) => !o);
-    else if (!remaining.length) bloomBriefly();
+    if (!reduce) setBeat((b) => b + 1);
     if (!reduce && remaining.length) dropLeaves();
   };
   const onGone = (i) => {
     setFalling((f) => { const n = new Set(f); n.delete(i); return n; });
-    setGone((g) => g + 1);
   };
 
   return (
@@ -151,11 +154,11 @@ export function RoseFrame({ text }) {
       <motion.div className={box} variants={{ hidden: {}, shown: {}, open: {} }}>
         <motion.img src={VINE} alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" className="h-full w-full max-w-none select-none" variants={grow} data-testid="rose-garland" />
         {LEAVES.map((_, i) => ((!fallen.has(i) || falling.has(i)) ? <Leaf key={i} i={i} falling={falling.has(i)} onGone={onGone} /> : null))}
-        {ROSES.map(([id, left, top, w, h]) => <Rose key={id} id={id} left={left} top={top} w={w} h={h} settled={settled} open={open && !reduce} />)}
-        {settled && showHint && !reduce && <Hint />}
+        {ROSES.map(([id, left, top, w, h]) => <Rose key={id} id={id} left={left} top={top} w={w} h={h} settled={settled} open={open && !reduce} beat={beat} />)}
       </motion.div>
       <p className="relative whitespace-nowrap font-display text-[1.6rem] italic text-bordeaux-deep [text-shadow:0_0_3px_#FAF8F4,0_0_6px_#FAF8F4,0_0_10px_#FAF8F4,0_0_16px_#FAF8F4,0_0_22px_#FAF8F4] sm:text-[2.1rem]" data-testid="craft-sentiment">{text}</p>
       <motion.img src={VINE} alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" className={`${box} max-w-none select-none`} style={{ WebkitMaskImage: WEAVE, maskImage: WEAVE }} variants={grow} />
+      {settled && showHint && !reduce && <Hint />}
     </motion.div>
   );
 }
