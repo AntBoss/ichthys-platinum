@@ -18,17 +18,17 @@ export const TapHint = ({ label, testId = "box-opening-hint" }) => (
   </motion.span>
 );
 
-// The box rests open; a tap closes it and a second tap opens it again.
+// The box rests closed; a tap opens it and a second tap closes it again.
 export function BoxOpening({ open, closed }) {
   const reduce = useReducedMotion();
-  const shut = useMotionValue(0);
+  const shut = useMotionValue(1);
   const p = useTransform(shut, (c) => 1 - c);
   const openOpacity = useTransform(p, [0, 1], [0, 1]);
   const openScale = useTransform(p, [0, 1], [1.05, 1]);
   const closedScale = useTransform(p, [0, 1], [1, 1.03]);
   const closedBlur = useTransform(p, (v) => `blur(${(v * 3).toFixed(2)}px)`);
   const bar = useTransform(p, [0, 1], ["0%", "100%"]);
-  const [tapClosed, setTapClosed] = useState(false);
+  const [tapClosed, setTapClosed] = useState(true);
   const [verb] = useState(() => (typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches ? "Click" : "Tap"));
   const openUrl = mediaUrl(open);
   const closedUrl = mediaUrl(closed);
