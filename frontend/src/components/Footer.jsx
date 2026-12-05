@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import { NAV_RIGHT, mediaUrl } from "@/lib/site";
 import { Hairline } from "@/components/Motion";
@@ -27,11 +27,13 @@ const Item = ({ to, label, onClick }) => (
 export function Footer() {
   const { content } = useContent();
   const email = content.contact.email;
+  const showLinks = useLocation().pathname !== "/";
   return (
     <footer className="relative isolate overflow-x-clip bg-porcelain pt-12 sm:pt-14" data-testid="site-footer">
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
-        <div className="flex justify-center gap-16 sm:gap-32 lg:gap-40">
+        {showLinks && (
+          <div className="flex justify-center gap-16 sm:gap-32 lg:gap-40" data-testid="footer-links">
           <Col title="The Maison">
             {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}
             {email && !email.startsWith("[") && (
@@ -41,8 +43,9 @@ export function Footer() {
           <Col title="Legal">
             {legal.map((n) => <Item key={n.to} {...n} />)}
           </Col>
-        </div>
-        <div className="-mt-4 sm:-mt-12">
+          </div>
+        )}
+        <div className={showLinks ? "-mt-4 sm:-mt-12" : "-mt-16 sm:-mt-36"}>
           <FooterSchool logoSrc={mediaUrl(content.brand.logo)} />
         </div>
         <Hairline className="mt-2" />
