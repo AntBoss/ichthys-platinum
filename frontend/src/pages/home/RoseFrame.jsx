@@ -159,6 +159,8 @@ export function RoseFrame({ text }) {
       <p className="relative whitespace-nowrap font-display text-[1.6rem] italic text-bordeaux-deep [text-shadow:0_0_3px_#FAF8F4,0_0_6px_#FAF8F4,0_0_10px_#FAF8F4,0_0_16px_#FAF8F4,0_0_22px_#FAF8F4] sm:text-[2.1rem]" data-testid="craft-sentiment">{text}</p>
       <motion.img src={VINE} alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" className={`${box} max-w-none select-none`} style={{ WebkitMaskImage: WEAVE, maskImage: WEAVE }} variants={grow} />
       {settled && showHint && !reduce && <Hint />}
+      {/* Invisible extension of the touch area so the whole hint below the phrase is tappable. */}
+      <span aria-hidden="true" className="absolute inset-x-0 top-full h-6" data-testid="rose-tap-area" />
     </motion.div>
   );
 }
