@@ -153,7 +153,7 @@ export default function Home() {
   return (
     <PageFade>
       <Seo page="home" path="/" image={home.heroImage} jsonLd={[org]} />
-      <HeroBracelet c={home} product={product} tagline={brand.tagline} />
+      <HeroBracelet c={home} product={product} />
       <Creation c={home} />
       <Materials />
       <Intro c={home} />

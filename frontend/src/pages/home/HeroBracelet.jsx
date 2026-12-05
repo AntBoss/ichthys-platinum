@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { EASE, mediaUrl } from "@/lib/site";
 import { MaskLine } from "@/components/Motion";
 
-export function HeroBracelet({ c, product, tagline }) {
+export function HeroBracelet({ c, product }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -46,18 +46,6 @@ export function HeroBracelet({ c, product, tagline }) {
           />
         </motion.div>
       </div>
-
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 1.2, ease: EASE }}
-        className="shell relative z-20 flex flex-col items-start gap-6 py-10 lg:absolute lg:inset-x-0 lg:bottom-12 lg:flex-row lg:items-end lg:justify-between lg:py-0"
-      >
-        <span aria-hidden="true" />
-        <div className="flex flex-col items-start gap-5 lg:items-end">
-          <p className="max-w-xs font-display text-xl italic text-ink lg:text-right">{tagline}</p>
-        </div>
-      </motion.div>
 
       <motion.span
         aria-hidden="true"
