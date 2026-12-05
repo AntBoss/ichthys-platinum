@@ -7,7 +7,7 @@ import { FooterSchool } from "@/components/FooterSchool";
 const legal = [
   { to: "/privacy-policy", label: "Privacy Policy" },
   { to: "/terms-of-service", label: "Terms of Service" },
-  { to: "/cookie-policy", label: "Cookie Policy" },
+  { to: "/cookie-policy", label: "Cookie Policy", onClick: () => window.dispatchEvent(new Event("mz:cookie-preferences")) },
 ];
 
 function Col({ title, children, right = false }) {
@@ -19,9 +19,9 @@ function Col({ title, children, right = false }) {
   );
 }
 
-const Item = ({ to, label }) => (
+const Item = ({ to, label, onClick }) => (
   <li>
-    <Link to={to} className="text-ink/80 transition-colors duration-500 hover:text-bordeaux" data-testid={`footer-link-${to.replace(/\//g, "") || "home"}`}>{label}</Link>
+    <Link to={to} onClick={onClick} className="text-ink/80 transition-colors duration-500 hover:text-bordeaux" data-testid={`footer-link-${to.replace(/\//g, "") || "home"}`}>{label}</Link>
   </li>
 );
 
@@ -32,7 +32,7 @@ export function Footer() {
     <footer className="relative isolate overflow-x-clip bg-porcelain pt-12 sm:pt-14" data-testid="site-footer">
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
-        <div className="flex justify-between gap-12">
+        <div className="mx-auto flex max-w-xl justify-between gap-12">
           <Col title="The Maison">
             {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}
             {email && !email.startsWith("[") && (
@@ -41,11 +41,6 @@ export function Footer() {
           </Col>
           <Col title="Legal" right>
             {legal.map((n) => <Item key={n.to} {...n} />)}
-            <li>
-              <button type="button" onClick={() => window.dispatchEvent(new Event("mz:cookie-preferences"))} className="text-right text-ink/80 hover:text-bordeaux" data-testid="footer-cookie-preferences">
-                Cookie Preferences
-              </button>
-            </li>
           </Col>
         </div>
         <div className="-mt-4 sm:-mt-12">
