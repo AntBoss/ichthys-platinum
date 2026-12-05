@@ -14,6 +14,7 @@ import { StoryOfTwoLines } from "@/pages/home/StoryOfTwoLines";
 import { BoxOpening } from "@/pages/home/BoxOpening";
 import { PersonalSignature } from "@/pages/home/PersonalSignature";
 import { Inscription } from "@/pages/home/Inscription";
+import { RoseFrame } from "@/pages/home/RoseFrame";
 
 const MATERIALS = [
   { n: "I", glyph: "PT", title: "Platinum", text: "Platinum throughout the metal construction, from setting to cable chain." },
@@ -87,7 +88,7 @@ function Craft({ c }) {
         </div>
         <Reveal className="max-w-sm">
           <p className="body-copy">{c.craftText}</p>
-          {c.craftSentiment && <p className="mt-4 font-display text-2xl italic text-bordeaux" data-testid="craft-sentiment">{c.craftSentiment}</p>}
+          {c.craftSentiment && <RoseFrame text={c.craftSentiment} />}
         </Reveal>
       </div>
       <ClipReveal>
