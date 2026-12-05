@@ -10,6 +10,26 @@ const GIRDLE = "59.5% 45%";
 const face = "absolute inset-0 h-full w-full object-cover";
 const band = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 
+// The words appear one letter at a time, each struck with a brief glow, as though a laser were writing them.
+function Inscribed({ text }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <span className="text-bordeaux">{text}</span>;
+  return (
+    <motion.span className="text-bordeaux" aria-label={text} initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.6 }} transition={{ staggerChildren: 0.085, delayChildren: 0.5 }} data-testid="inscription-words">
+      {text.split(" ").map((word, w, words) => (
+        <span key={w} className="whitespace-nowrap">
+          {[...word].map((ch, i) => (
+            <motion.span key={i} aria-hidden="true" className="inline-block" variants={{ hidden: { opacity: 0, filter: "blur(3px)" }, shown: { opacity: 1, filter: "blur(0px)", textShadow: ["0 0 0px rgba(255,214,214,0)", "0 0 10px rgba(201,90,110,0.9)", "0 0 0px rgba(255,214,214,0)"] } }} transition={{ duration: 0.9, ease: "easeOut" }}>
+              {ch}
+            </motion.span>
+          ))}
+          {w < words.length - 1 && " "}
+        </span>
+      ))}
+    </motion.span>
+  );
+}
+
 // A jeweller's loupe: the side profile is magnified into the girdle until the inscription resolves out of the blur.
 function Loupe() {
   const reduce = useReducedMotion();
@@ -53,7 +73,7 @@ export function Inscription() {
           </h2>
           <Reveal delay={0.15}>
             <p className="body-copy mt-8" data-testid="inscription-text">
-              The principal marquise diamond was sent directly to the International Gemological Institute (IGI) in New York City to have four words permanently inscribed upon its girdle: <span className="text-bordeaux">I LOVE YOU MUNCHKIN.</span>
+              The principal marquise diamond was sent directly to the International Gemological Institute (IGI) in New York City to have four words permanently inscribed upon its girdle: <Inscribed text="I LOVE YOU MUNCHKIN." />
             </p>
             <p className="body-copy mt-6">
               Invisible to the naked eye, yet forever etched into the diamond itself, the inscription carries a message intended for her alone. Should there ever come a moment of doubt, she need only look down at her wrist to know.
