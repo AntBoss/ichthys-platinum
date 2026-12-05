@@ -91,7 +91,7 @@ function Leaf({ i, falling, onGone }) {
 
 // A faint breathing ring centred just beneath the phrase, showing that it can be touched.
 const Hint = () => (
-  <motion.span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[calc(100%+0.35rem)] h-7 w-7 -translate-x-1/2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }} data-testid="rose-tap-hint">
+  <motion.span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[calc(100%-0.6rem)] h-7 w-7 -translate-x-1/2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }} data-testid="rose-tap-hint">
     <span className="box-tap-ring absolute inset-0 rounded-full border border-bordeaux/35" />
     <span className="box-tap-ring absolute inset-0 rounded-full border border-bordeaux/35 [animation-delay:1.2s]" />
     <span className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bordeaux/40" />
