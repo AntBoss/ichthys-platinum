@@ -32,15 +32,14 @@ export function Footer() {
     <footer className="relative isolate overflow-x-clip bg-porcelain pt-24" data-testid="site-footer">
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
-        <div className="grid gap-16 lg:grid-cols-12">
-          <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 lg:col-span-8 lg:col-start-3">
-            <Col title="The Creation">{[{ to: "/the-story-of-two-lines", label: "The Story of Two Lines" }].map((n) => <Item key={n.to} {...n} />)}</Col>
-            <Col title="The Maison">
-              {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}
-              {email && !email.startsWith("[") && (
-                <li><a href={`mailto:${email}`} className="text-ink/80 hover:text-bordeaux" data-testid="footer-email">{email}</a></li>
-              )}
-            </Col>
+        <div className="flex justify-between gap-12">
+          <Col title="The Maison">
+            {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}
+            {email && !email.startsWith("[") && (
+              <li><a href={`mailto:${email}`} className="text-ink/80 hover:text-bordeaux" data-testid="footer-email">{email}</a></li>
+            )}
+          </Col>
+          <div className="text-right">
             <Col title="Legal">
               {legal.map((n) => <Item key={n.to} {...n} />)}
               <li>
@@ -51,7 +50,7 @@ export function Footer() {
             </Col>
           </div>
         </div>
-        <div className="mt-8">
+        <div className="-mt-16 sm:-mt-24">
           <FooterSchool logoSrc={mediaUrl(content.brand.logo)} />
         </div>
         <Hairline className="mt-2" />
