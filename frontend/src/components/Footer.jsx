@@ -10,11 +10,11 @@ const legal = [
   { to: "/cookie-policy", label: "Cookie Policy", onClick: () => window.dispatchEvent(new Event("mz:cookie-preferences")) },
 ];
 
-function Col({ title, children, right = false }) {
+function Col({ title, children }) {
   return (
-    <div className={right ? "flex flex-col items-end text-right" : ""}>
+    <div>
       <p className="eyebrow mb-6">{title}</p>
-      <ul className={`space-y-3 text-sm ${right ? "flex flex-col items-end" : ""}`}>{children}</ul>
+      <ul className="space-y-3 text-sm">{children}</ul>
     </div>
   );
 }
@@ -32,14 +32,14 @@ export function Footer() {
     <footer className="relative isolate overflow-x-clip bg-porcelain pt-12 sm:pt-14" data-testid="site-footer">
       <div className="absolute inset-x-0 top-0 h-px bg-bordeaux/60" />
       <div className="shell">
-        <div className="mx-auto flex max-w-xl justify-between gap-12">
+        <div className="flex justify-center gap-16 sm:gap-32 lg:gap-40">
           <Col title="The Maison">
             {NAV_RIGHT.map((n) => <Item key={n.to} {...n} />)}
             {email && !email.startsWith("[") && (
               <li><a href={`mailto:${email}`} className="text-ink/80 hover:text-bordeaux" data-testid="footer-email">{email}</a></li>
             )}
           </Col>
-          <Col title="Legal" right>
+          <Col title="Legal">
             {legal.map((n) => <Item key={n.to} {...n} />)}
           </Col>
         </div>
