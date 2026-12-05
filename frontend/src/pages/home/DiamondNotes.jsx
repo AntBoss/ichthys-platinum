@@ -60,7 +60,7 @@ function ClarityArt() {
 }
 
 const NOTES = [
-  { Art: ShapeArt, title: "Marquise", text: "2.10 carats in three stones" },
+  { Art: ShapeArt, title: "Marquise", text: "2.10 carats in three stones", extra: "2.32 carats total weight" },
   { Art: ColourArt, title: "Colour · D", text: "The highest grade, entirely colourless" },
   { Art: ClarityArt, title: "Clarity · FL & VVS2", text: "Flawless body, VVS2 tails" },
 ];
@@ -68,13 +68,14 @@ const NOTES = [
 export function DiamondNotes() {
   return (
     <ul className="mt-10 max-w-sm shrink-0 space-y-6 border-t border-hairline pt-8 xl:mt-8 xl:w-64 xl:border-l xl:border-t-0 xl:pl-10 xl:pt-0" data-testid="diamond-notes">
-      {NOTES.map(({ Art, title, text }, i) => (
+      {NOTES.map(({ Art, title, text, extra }, i) => (
         <Reveal key={title} delay={0.1 + i * 0.08}>
           <li className="flex items-center gap-5 xl:flex-col xl:items-start xl:gap-2" data-testid={`diamond-note-${i}`}>
             <Art />
             <div>
               <p className="text-xs uppercase tracking-[0.24em] text-bordeaux">{title}</p>
               <p className="mt-1 text-sm text-ink/80">{text}</p>
+              {extra && <p className="text-sm text-ink/80" data-testid={`diamond-note-${i}-extra`}>{extra}</p>}
             </div>
           </li>
         </Reveal>
