@@ -156,7 +156,7 @@ export default function Home() {
       <Materials />
       <Intro c={home} />
       <Origins s={story} />
-      <StoryOfTwoLines s={story} showPageLink />
+      <StoryOfTwoLines s={story} />
       <Marquee />
       <Craft c={home} />
       <Packaging c={home} inscription={presentation.showInscription ? presentation.inscription : ""} />

@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { EASE, mediaUrl, paragraphs } from "@/lib/site";
 import { MaskLine, Reveal } from "@/components/Motion";
 import { PaveIllustration } from "@/pages/home/PaveIllustration";
@@ -44,7 +43,7 @@ const Label = ({ show, children, className, testid }) => (
 
 const ctrl = "inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.26em] transition-colors hover:text-bordeaux";
 
-export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
+export function StoryOfTwoLines({ s, asPage = false }) {
   const ref = useRef(null);
   const controls = useRef(null);
   const started = useRef(false);
@@ -152,11 +151,6 @@ export function StoryOfTwoLines({ s, asPage = false, showPageLink = false }) {
             {paragraphs(s.text).map((p, i) => (
               <Reveal key={i} delay={i * 0.08}><p className={i === 0 ? "lede text-ink" : "body-copy text-lg"}>{p}</p></Reveal>
             ))}
-            {showPageLink && (
-              <Reveal className="pt-6">
-                <Link to="/the-story-of-two-lines" className="link-line" data-testid="two-lines-page-link">The full story <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} /></Link>
-              </Reveal>
-            )}
           </div>
         </div>
       </div>
