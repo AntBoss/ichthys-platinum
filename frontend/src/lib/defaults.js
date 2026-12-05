@@ -45,8 +45,8 @@ export const DEFAULT_CONTENT = {
     paveConceptualNote: "Conceptual illustration · not the actual setting",
   },
   home: {
-    heroImage: B,
-    heroImageAlt: "Rendering of The Ichthys bracelet: three marquise-cut diamonds in platinum settings on a platinum cable chain",
+    heroImage: "https://customer-assets-eiarnc6j.emergentagent.net/job_ichthys-platinum--39qb730y/artifacts/2e31b7bd291ba259_Gemini_Generated_Image_hermfthermftherm.webp",
+    heroImageAlt: "Rendering of The Ichthys: the marquise-cut body with its pavé halo and two marquise tail stones, set in platinum on a fine cable chain",
     heroImageKind: "Rendering",
     heroTitle: "The Ichthys",
     creationEyebrow: "The Creation",
