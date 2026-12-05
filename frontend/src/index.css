@@ -140,13 +140,6 @@
   45% { transform: translate(-50%, -50%) scale(1) rotate(30deg); opacity: 1; }
   100% { transform: translate(-50%, -50%) scale(0) rotate(60deg); opacity: 0; }
 }
-.fish-swim { animation: fish-swim 0.7s ease-in-out infinite; transform-origin: 40% 50%; }
-@keyframes fish-swim {
-  0%, 100% { transform: skewY(0deg) scaleX(1); }
-  25% { transform: skewY(3.5deg) scaleX(0.97); }
-  75% { transform: skewY(-3.5deg) scaleX(0.97); }
-}
-@media (prefers-reduced-motion: reduce) { .fish-swim { animation: none; } }
 .box-tap-ring { animation: box-tap-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 @keyframes box-tap-ring {
   0% { transform: scale(0.4); opacity: 0.9; }

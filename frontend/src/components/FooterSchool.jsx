@@ -1,14 +1,13 @@
 import { useEffect, useRef } from "react";
-import { collectFish, joinedFish } from "@/lib/escapedFish";
+import { getMigrants, inFlight, subscribe } from "@/lib/escapedFish";
 import { useReducedMotion } from "framer-motion";
 
 const INK = "#8A6E55";
 const FISH_SRC = "/ornaments/fish-solo.webp";
-const FILLED_SRC = "/ornaments/fish-solo-filled.webp";
 const TAU = Math.PI * 2;
 
 /* The original engraving, bent by a travelling body wave (head steady, tail sweeping). */
-function drawFish(ctx, img, w, phase) {
+export function drawFish(ctx, img, w, phase) {
   const sw = img.naturalWidth;
   const sh = img.naturalHeight;
   const s = w / sw;
@@ -102,9 +101,22 @@ export function FooterSchool({ logoSrc }) {
     fish.src = FISH_SRC;
     const logo = new Image();
     logo.src = logoSrc;
-    const school = makeSchool(7 + Math.floor(Math.random() * 3) + joinedFish());
-    const filled = new Image();
-    filled.src = FILLED_SRC;
+    const school = makeSchool(7 + Math.floor(Math.random() * 3));
+    // Fish released from the jewellery box each get a place in the circle, shown once they arrive.
+    const known = new Set();
+    const adopt = () => {
+      getMigrants().forEach((m) => {
+        if (known.has(m)) return;
+        known.add(m);
+        const [f] = makeSchool(1);
+        f.lag = Math.random() * TAU;
+        f.mig = m;
+        school.push(f);
+      });
+    };
+    adopt();
+    let swirl = 0;
+    let swirlEnd = 0;
     const currents = [];
     const ripples = [];
     let raf = 0;
@@ -142,15 +154,20 @@ export function FooterSchool({ logoSrc }) {
         const R = lw * 0.5;
         const tilt = Math.max(0.42, (lh * 0.9) / R);
         const fishW = Math.max(40, Math.min(100, lw * 0.085));
-        // Newcomers from the jewellery box arrive from above, swimming down into the circle.
-        const arriving = collectFish();
-        makeSchool(arriving).forEach((f, i) => {
-          f.join = { t0: t + i * (0.5 + Math.random() * 0.7), dur: 4.2 + Math.random() * 2.4, sx: W * (0.15 + Math.random() * 0.7), sy: -fishW * (1 + Math.random()), sway: (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6) };
-          f.lag = Math.random() * TAU;
-          school.push(f);
+        adopt();
+        // Each newcomer is welcomed: the school briefly quickens and gathers into a tighter swirl.
+        school.forEach((f) => {
+          if (f.mig && f.mig.blend > 0 && !f.greeted) {
+            f.greeted = true;
+            swirlEnd = t + 2.2;
+          }
         });
+        swirl += ((t < swirlEnd ? 1 : 0) - swirl) * Math.min(1, dt * 1.4);
         // Rhythmic, gently surging orbit.
-        orbit += dt * 0.2 * (1 + 0.18 * Math.sin(t * 0.55));
+        orbit += dt * 0.2 * (1 + 0.18 * Math.sin(t * 0.55)) * (1 + 2.4 * swirl);
+        const wr = wrap.current.getBoundingClientRect();
+        const docX = wr.left + window.scrollX;
+        const docY = wr.top + window.scrollY;
 
         const bctx = back.current.getContext("2d");
         const fctx = front.current.getContext("2d");
@@ -164,10 +181,10 @@ export function FooterSchool({ logoSrc }) {
         const placed = school.map((f) => {
           // Each fish drifts a little ahead or behind, wider or tighter, in its own rhythm.
           const th = orbit - f.lag + 0.06 * Math.sin(t * 0.37 + f.seed);
-          const rr = R * (f.rad + 0.05 * Math.sin(t * 0.29 + f.seed * 2));
+          const rr = R * (f.rad + 0.05 * Math.sin(t * 0.29 + f.seed * 2)) * (1 - 0.17 * swirl);
           const z = Math.sin(th);
           const x = cx + rr * Math.cos(th);
-          const y = cy + rr * tilt * 0.5 * z + lh * (f.lift + 0.12 * Math.sin(t * 0.45 + f.seed));
+          const y = cy + rr * tilt * 0.5 * z + lh * (f.lift * (1 - 0.45 * swirl) + 0.12 * Math.sin(t * 0.45 + f.seed));
           const dx = -Math.sin(th);
           const dy = tilt * 0.5 * Math.cos(th);
           // The cursor is food: every fish in the pond rushes to it, crowds in very close and keeps
@@ -245,28 +262,6 @@ export function FooterSchool({ logoSrc }) {
           const hm = Math.hypot(f.hx, f.hy) || 1;
           f.lx = x + f.ox;
           f.ly = y + f.oy;
-          if (f.join) {
-            const j = f.join;
-            const p = Math.max(0, Math.min(1, (t - j.t0) / j.dur));
-            const e = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
-            const ax = f.lx - j.sx;
-            const ay = f.ly - j.sy;
-            const al = Math.hypot(ax, ay) || 1;
-            const wave = Math.sin(p * Math.PI * 2.5) * fishW * 1.4 * j.sway * (1 - e);
-            const jx = j.sx + ax * e + (-ay / al) * wave;
-            const jy = j.sy + ay * e + (ax / al) * wave;
-            const mx = jx - (f.jx ?? jx);
-            const my = jy - (f.jy ?? jy - 1);
-            const mn = Math.hypot(mx, my) || 1;
-            f.jhx = (f.jhx ?? mx / mn) + (mx / mn - (f.jhx ?? mx / mn)) * Math.min(1, dt * 5);
-            f.jhy = (f.jhy ?? my / mn) + (my / mn - (f.jhy ?? my / mn)) * Math.min(1, dt * 5);
-            f.jx = jx;
-            f.jy = jy;
-            f.solid = 1 - Math.max(0, Math.min(1, (p - 0.55) / 0.4));
-            if (p >= 1) { delete f.join; f.solid = 0; }
-            const jm = Math.hypot(f.jhx, f.jhy) || 1;
-            return { f, x: jx, y: jy, z: 1 - (1 - z) * e, dx: f.jhx / jm, dy: f.jhy / jm };
-          }
           // Startled fish stay in full view (in front of the letters) so the escape reads clearly.
           const lift = startled ? 1 : k;
           return { f, x: x + f.ox, y: y + f.oy, z: z + lift * (1 - z) * 0.9, dx: f.hx / hm, dy: f.hy / hm };
@@ -274,7 +269,8 @@ export function FooterSchool({ logoSrc }) {
 
         // Occasionally a current forms in a fish's wake, then lives on its own.
         if (t > nextCurrent && currents.length < 5) {
-          const p = placed[Math.floor(Math.random() * placed.length)];
+          const seen = placed.filter((q) => !q.f.mig || q.f.mig.blend > 0);
+          const p = seen[Math.floor(Math.random() * seen.length)];
           currents.push({
             x: p.x - Math.sign(p.dx || 1) * fishW * (0.9 + Math.random() * 0.6),
             y: p.y + (Math.random() - 0.5) * fishW * 0.5,
@@ -342,16 +338,20 @@ export function FooterSchool({ logoSrc }) {
             // Depth: nearer fish are larger and clearer; at the sides they turn edge-on.
             const depth = 0.78 + 0.26 * z;
             const turn = Math.sign(dx || 1) * Math.max(0.14, Math.abs(dx));
+            const rot = Math.max(-0.35, Math.min(0.35, Math.atan2(dy, Math.abs(dx) + 0.35))) * Math.sign(dx || 1);
+            const m = f.mig;
+            // A migrating fish's place in the circle is shared so it can swim exactly into it.
+            if (m && !m.joined) {
+              m.slot = { x: docX + x, y: docY + y, ang: Math.atan2(turn * Math.sin(rot), turn * Math.cos(rot)), w: fishW * f.size, sx: Math.abs(turn) * depth, sy: depth, phase: f.phase, at: performance.now() };
+            }
+            const arrived = m ? m.blend * m.blend * (3 - 2 * m.blend) : 1;
+            if (arrived <= 0) return;
             ctx.save();
             ctx.translate(x, y);
-            ctx.rotate(Math.max(-0.35, Math.min(0.35, Math.atan2(dy, Math.abs(dx) + 0.35))) * Math.sign(dx || 1));
+            ctx.rotate(rot);
             ctx.scale(turn * depth, depth);
-            ctx.globalAlpha = (0.42 + 0.4 * (z + 1) / 2) * (1 - (f.solid ?? 0));
+            ctx.globalAlpha = (0.42 + 0.4 * (z + 1) / 2) * arrived;
             drawFish(ctx, fish, fishW * f.size, f.phase);
-            if (f.solid > 0 && filled.naturalWidth) {
-              ctx.globalAlpha = f.solid;
-              drawFish(ctx, filled, fishW * f.size, f.phase);
-            }
             ctx.restore();
           });
 
@@ -363,8 +363,11 @@ export function FooterSchool({ logoSrc }) {
           bctx.globalCompositeOperation = "source-over";
         }
       }
+      // Off screen the pond rests, unless released fish are still on their way to it.
+      if (!visible && !inFlight()) running = false;
       if (running) raf = requestAnimationFrame(frame);
     };
+    let visible = false;
 
     const start = () => {
       if (running) return;
@@ -380,9 +383,14 @@ export function FooterSchool({ logoSrc }) {
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(wrap.current);
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: "120px" });
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) start();
+    }, { rootMargin: "120px" });
     io.observe(wrap.current);
+    const unsubscribe = subscribe(start);
     return () => {
+      unsubscribe();
       stop();
       ro.disconnect();
       io.disconnect();

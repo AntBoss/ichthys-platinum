@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom
 import { ContentProvider } from "@/lib/content";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { MigratingFish } from "@/components/MigratingFish";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { MarquiseClipDef } from "@/components/Media";
@@ -26,6 +27,7 @@ function PublicLayout() {
         <Suspense fallback={<div className="min-h-screen" />}><Outlet /></Suspense>
       </main>
       <Footer />
+      <MigratingFish />
       <CookieConsent />
     </>
   );
